@@ -1,0 +1,8 @@
+{
+  "name": "Budderfly Collection",
+  "description": "Homegrown Couture — Luxury organic cotton apparel and small-batch botanical fashion, Est. 2020.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
