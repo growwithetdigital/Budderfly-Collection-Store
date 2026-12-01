@@ -30,3 +30,8 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+.section-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}

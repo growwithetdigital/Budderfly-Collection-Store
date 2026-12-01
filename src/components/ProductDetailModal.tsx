@@ -23,7 +23,6 @@ export function ProductDetailModal({
 }: ProductDetailModalProps) {
   const [selectedSize, setSelectedSize] = useState<string>('M');
   const [selectedColorIndex, setSelectedColorIndex] = useState<number>(0);
-  const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [addedFeedback, setAddedFeedback] = useState<boolean>(false);
   const [compAddedId, setCompAddedId] = useState<string | null>(null);
 
@@ -31,7 +30,6 @@ export function ProductDetailModal({
     if (product) {
       setSelectedSize(product.sizes.includes('M') ? 'M' : product.sizes[0]);
       setSelectedColorIndex(0);
-      setActiveImageIndex(0);
       setAddedFeedback(false);
       setCompAddedId(null);
     }
@@ -49,7 +47,7 @@ export function ProductDetailModal({
   if (!product) return null;
 
   const activeColor = product.colors[selectedColorIndex] || product.colors[0];
-  const activeImage = product.images[activeImageIndex] || product.images[0];
+  const activeImage = product.images[0];
   const complementary = getComplementaryProducts(
     product.complementaryIds,
     [product.id],
@@ -114,42 +112,22 @@ export function ProductDetailModal({
             <div className="aspect-[3/4] w-full overflow-hidden bg-[#E7E2D8]">
               <ResilientImage
                 src={activeImage.src}
+                srcSm={activeImage.srcSm}
+                sizes="(max-width: 1024px) 92vw, 500px"
                 alt={activeImage.alt}
-                cropMode={activeImage.cropMode}
                 focalPosition={activeImage.focalPosition}
+                priority
                 title={product.name}
               />
             </div>
-
-            {product.images.length > 1 && (
-              <div className="mt-4 grid grid-cols-4 gap-3">
-                {product.images.map((img, idx) => (
-                  <button
-                    key={img.src}
-                    type="button"
-                    onClick={() => setActiveImageIndex(idx)}
-                    className={`aspect-[3/4] overflow-hidden border-2 transition-opacity ${
-                      idx === activeImageIndex
-                        ? 'border-[#14281D] opacity-100'
-                        : 'border-transparent opacity-65 hover:opacity-100'
-                    }`}
-                  >
-                    <ResilientImage
-                      src={img.src}
-                      alt={img.alt}
-                      cropMode={img.cropMode}
-                      focalPosition={img.focalPosition}
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
 
           {/* Right: Purchase Controls & Details */}
           <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-6">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#141414]/55 uppercase">
+                <span>Budderfly Collection</span>
+                <span aria-hidden="true">·</span>
                 <span>{product.categoryLabel}</span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums">{product.sku}</span>
@@ -322,9 +300,9 @@ export function ProductDetailModal({
                     className="h-24 w-18 shrink-0 overflow-hidden bg-[#EFECE5]"
                   >
                     <ResilientImage
-                      src={comp.images[0].src}
+                      src={comp.images[0].srcSm}
+                      sizes="80px"
                       alt={comp.images[0].alt}
-                      cropMode={comp.images[0].cropMode}
                       focalPosition={comp.images[0].focalPosition}
                     />
                   </button>

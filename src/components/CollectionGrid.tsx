@@ -60,15 +60,18 @@ export function CollectionGrid({
   }, [products, activeCategory, searchQuery, sortBy]);
 
   return (
-    <section id="collection" className="mx-auto max-w-[1380px] px-5 py-16 sm:px-10 lg:py-20">
+    <section
+      id="collection"
+      className="mx-auto max-w-[1380px] px-4 py-10 sm:px-10 lg:py-14"
+    >
       {/* Section Heading & Controls */}
-      <div className="flex flex-col justify-between gap-6 border-b border-[#14281D]/12 pb-8 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-5 border-b border-[#14281D]/12 pb-6 lg:flex-row lg:items-end">
         <div>
           <p className="text-xs font-medium tracking-[0.16em] text-[#9A7B3E] uppercase">
-            Curated House Archive
+            Curated Launch Release
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-medium tracking-[-0.01em] text-[#14281D] sm:text-4xl">
-            The Budderfly Collection
+          <h2 className="mt-1.5 font-serif text-3xl font-medium tracking-[-0.01em] text-[#14281D] sm:text-4xl">
+            Launch Harvest Archive
           </h2>
         </div>
 
@@ -101,7 +104,7 @@ export function CollectionGrid({
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="relative flex-1 sm:w-52">
+            <label className="relative flex-1 sm:w-48">
               <span className="sr-only">Search garments</span>
               <Search
                 className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#141414]/45"
@@ -157,10 +160,9 @@ export function CollectionGrid({
           </button>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product) => {
+        <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredProducts.map((product, index) => {
             const primaryImage = product.images[0];
-            const secondaryImage = product.images[1];
             const isWishlisted = wishlist.includes(product.id);
 
             return (
@@ -169,7 +171,7 @@ export function CollectionGrid({
                 className="group flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
               >
                 <div>
-                  {/* Image Container */}
+                  {/* Image Container — eager-load top row so Plant Manager blazer is immediate LCP */}
                   <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#EFECE5]">
                     <button
                       type="button"
@@ -179,24 +181,14 @@ export function CollectionGrid({
                     >
                       <ResilientImage
                         src={primaryImage.src}
+                        srcSm={primaryImage.srcSm}
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
                         alt={primaryImage.alt}
-                        cropMode={primaryImage.cropMode}
                         focalPosition={primaryImage.focalPosition}
                         hoverZoom
+                        priority={index < 3}
                         title={product.name}
                       />
-
-                      {secondaryImage && (
-                        <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100">
-                          <ResilientImage
-                            src={secondaryImage.src}
-                            alt={secondaryImage.alt}
-                            cropMode={secondaryImage.cropMode}
-                            focalPosition={secondaryImage.focalPosition}
-                            title={product.name}
-                          />
-                        </div>
-                      )}
                     </button>
 
                     {/* Subtle Wishlist Control */}

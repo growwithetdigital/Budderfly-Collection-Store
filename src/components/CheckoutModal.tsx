@@ -65,7 +65,7 @@ export function CheckoutModal({
     return sum + (product ? product.price * item.quantity : 0);
   }, 0);
 
-  const discount = appliedPromo === 'HARVEST15' ? Number((subtotal * 0.15).toFixed(2)) : 0;
+  const discount = appliedPromo === 'HARVEST20' ? Number((subtotal * 0.20).toFixed(2)) : 0;
   const discountedSubtotal = Math.max(0, subtotal - discount);
 
   const shippingCost =
@@ -80,14 +80,14 @@ export function CheckoutModal({
 
   const handleApplyPromo = () => {
     const code = promoCode.trim().toUpperCase();
-    if (code === 'HARVEST15') {
-      setAppliedPromo('HARVEST15');
-      setPromoFeedback('Privilege applied: 15% First Harvest courtesy deduction.');
+    if (code === 'HARVEST20') {
+      setAppliedPromo('HARVEST20');
+      setPromoFeedback('Applied: 20% Launch Harvest discount.');
     } else if (!code) {
-      setPromoFeedback('Enter code HARVEST15 for 15% Atelier courtesy savings.');
+      setPromoFeedback('Enter code Harvest20 for 20% off your Launch Harvest order.');
     } else {
       setAppliedPromo(null);
-      setPromoFeedback('Unrecognized code. Try HARVEST15 for seasonal privilege.');
+      setPromoFeedback('Unrecognized code. Enter Harvest20 for 20% off.');
     }
   };
 
@@ -165,19 +165,20 @@ export function CheckoutModal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-0 backdrop-blur-xs sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label="Seamless Concierge Checkout"
+      aria-label="Budderfly Collection Concierge Checkout"
     >
       <div className="relative flex max-h-[100dvh] w-full max-w-[1080px] flex-col overflow-y-auto bg-[#FAF8F4] shadow-2xl sm:max-h-[94vh]">
         {/* Top Bar */}
-        <div className="flex items-center justify-between border-b border-[#14281D]/12 bg-white px-6 py-4 sm:px-10">
-          <div className="flex items-center gap-3">
-            <span className="font-serif text-xl font-semibold tracking-[0.2em] text-[#14281D] uppercase">
-              BUDDERFLY
+        <div className="flex items-center justify-between border-b border-[#14281D]/12 bg-white px-5 py-4 sm:px-10">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <span className="font-serif text-sm font-semibold tracking-[0.14em] text-[#14281D] uppercase sm:text-lg sm:tracking-[0.18em]">
+              BUDDERFLY COLLECTION
             </span>
             <span className="text-xs text-[#141414]/45">·</span>
             <span className="flex items-center gap-1.5 text-xs font-medium tracking-[0.08em] text-[#141414]/70 uppercase">
               <Lock className="h-3.5 w-3.5 text-[#1B4332]" aria-hidden="true" />
-              <span>Atelier Checkout</span>
+              <span className="hidden sm:inline">Concierge Checkout</span>
+              <span className="sm:hidden">Checkout</span>
             </span>
           </div>
           <button
@@ -197,7 +198,7 @@ export function CheckoutModal({
               <div className="flex items-center gap-3 text-[#1B4332]">
                 <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
                 <p className="text-xs font-semibold tracking-[0.14em] uppercase">
-                  Order #{confirmedOrder.orderNumber} Confirmed — Preparing Atelier Shipment
+                  Order #{confirmedOrder.orderNumber} Confirmed — Preparing Shipment
                 </p>
               </div>
 
@@ -209,10 +210,11 @@ export function CheckoutModal({
                 <strong className="font-medium text-[#141414]">
                   {confirmedOrder.customer.email}
                 </strong>
-                . Your small-batch garments are undergoing final inspection before{' '}
+                . Your small-batch Budderfly Collection garments are undergoing final inspection
+                before{' '}
                 {confirmedOrder.shippingTier === 'express'
                   ? 'Next-Day Express Air'
-                  : 'Standard Atelier Courier'}{' '}
+                  : 'Standard Shipping'}{' '}
                 dispatch.
               </p>
 
@@ -240,7 +242,7 @@ export function CheckoutModal({
                   <p className="mt-2 leading-relaxed text-[#141414]">
                     Method:{' '}
                     {confirmedOrder.paymentMethod === 'cod'
-                      ? 'Pay on Delivery (Cash / Courier Terminal)'
+                      ? 'Pay on Delivery (Cash / Mobile Terminal)'
                       : confirmedOrder.paymentMethod === 'express'
                         ? 'Express Wallet Settled'
                         : 'Card Settled'}
@@ -269,9 +271,9 @@ export function CheckoutModal({
                     <div className="flex items-center gap-3">
                       <div className="h-14 w-11 shrink-0 overflow-hidden bg-[#EFECE5]">
                         <ResilientImage
-                          src={item.image.src}
+                          src={item.image.srcSm}
+                          sizes="60px"
                           alt={item.image.alt}
-                          cropMode={item.image.cropMode}
                           focalPosition={item.image.focalPosition}
                         />
                       </div>
@@ -298,15 +300,15 @@ export function CheckoutModal({
                 </div>
                 {confirmedOrder.discount > 0 && (
                   <div className="flex justify-between text-[#1B4332]">
-                    <span>Harvest Privilege (15%)</span>
+                    <span>Launch Harvest Promo (20%)</span>
                     <span>-${confirmedOrder.discount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-[#141414]/70">
-                  <span>Atelier Shipping</span>
+                  <span>Shipping</span>
                   <span>
                     {confirmedOrder.shippingCost === 0
-                      ? 'Complimentary'
+                      ? 'Free Shipping'
                       : `$${confirmedOrder.shippingCost.toFixed(2)}`}
                   </span>
                 </div>
@@ -325,7 +327,7 @@ export function CheckoutModal({
                 onClick={onClose}
                 className="mt-8 flex min-h-[46px] w-full items-center justify-center bg-[#14281D] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#FAF8F4] uppercase transition-colors hover:bg-[#1E3B2B]"
               >
-                Return to Budderfly Flagship
+                Return to Budderfly Collection
               </button>
             </div>
           </div>
@@ -429,21 +431,21 @@ export function CheckoutModal({
                 </div>
               </section>
 
-              {/* 2. Courier Tier */}
+              {/* 2. Shipping Method */}
               <section className="border-t border-[#14281D]/12 pt-7">
                 <h2 className="font-serif text-2xl font-medium text-[#14281D]">
-                  02. Atelier Dispatch Method
+                  02. Shipping Method
                 </h2>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {(
                     [
                       {
                         id: 'standard' as ShippingTier,
-                        label: 'Standard Atelier Courier',
+                        label: 'Standard Shipping',
                         eta: '3–5 Business Days',
                         price:
                           discountedSubtotal >= FREE_SHIPPING_THRESHOLD
-                            ? 'Complimentary'
+                            ? 'Free Shipping'
                             : '$14.00',
                       },
                       {
@@ -562,15 +564,15 @@ export function CheckoutModal({
                 {form.paymentMethod === 'express' && (
                   <p className="mt-3 border border-[#14281D]/12 bg-white p-4 text-xs leading-relaxed text-[#141414]/75">
                     One-click Express Wallet authorized for immediate dispatch upon clicking{' '}
-                    <strong className="text-[#14281D]">Complete Order</strong>.
+                    <strong className="text-[#14141D]">Complete Order</strong>.
                   </p>
                 )}
 
                 {form.paymentMethod === 'cod' && (
                   <p className="mt-3 border border-[#14281D]/12 bg-white p-4 text-xs leading-relaxed text-[#141414]/75">
                     Pay on Delivery (COD): Settle{' '}
-                    <strong className="text-[#14281D] tabular-nums">${total.toFixed(2)}</strong>{' '}
-                    directly upon courier handoff via cash or mobile terminal.
+                    <strong className="text-[#14141D] tabular-nums">${total.toFixed(2)}</strong>{' '}
+                    directly upon delivery handoff via cash or mobile terminal.
                   </p>
                 )}
               </section>
@@ -587,10 +589,11 @@ export function CheckoutModal({
                   <div>
                     <span className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#14281D] uppercase">
                       <Package className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Complimentary Organic Garment Dust Bag</span>
+                      <span>Free Organic Garment Dust Bag</span>
                     </span>
                     <span className="mt-0.5 block text-xs text-[#141414]/65">
-                      Include reusable unbleached cotton storage bag & sealed atelier card.
+                      Include reusable unbleached cotton storage bag & sealed Budderfly Collection
+                      card.
                     </span>
                   </div>
                 </label>
@@ -619,9 +622,9 @@ export function CheckoutModal({
                     <li key={item.key} className="flex items-center gap-3.5 py-3.5">
                       <div className="h-18 w-14 shrink-0 overflow-hidden bg-white">
                         <ResilientImage
-                          src={product.images[0].src}
+                          src={product.images[0].srcSm}
+                          sizes="64px"
                           alt={product.images[0].alt}
-                          cropMode={product.images[0].cropMode}
                           focalPosition={product.images[0].focalPosition}
                         />
                       </div>
@@ -644,15 +647,15 @@ export function CheckoutModal({
               {/* Promo Code */}
               <div className="mt-6 border-t border-[#14281D]/12 pt-5">
                 <label className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
-                  Atelier Privilege Code
+                  Launch Harvest Promo Code
                 </label>
                 <div className="mt-2 flex gap-2">
                   <input
                     type="text"
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value)}
-                    placeholder="HARVEST15"
-                    className="min-h-[40px] flex-1 border border-[#14281D]/20 bg-white px-3 text-xs uppercase focus:border-[#14281D] focus:outline-none"
+                    placeholder="Harvest20"
+                    className="min-h-[40px] flex-1 border border-[#14281D]/20 bg-white px-3 text-xs focus:border-[#14281D] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -675,14 +678,14 @@ export function CheckoutModal({
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-[#1B4332]">
-                    <span>Harvest Privilege (15%)</span>
+                    <span>Launch Harvest Promo (20%)</span>
                     <span>-${discount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-[#141414]/75">
-                  <span>Atelier Shipping</span>
+                  <span>Shipping</span>
                   <span>
-                    {shippingCost === 0 ? 'Complimentary' : `$${shippingCost.toFixed(2)}`}
+                    {shippingCost === 0 ? 'Free Shipping' : `$${shippingCost.toFixed(2)}`}
                   </span>
                 </div>
                 <div className="flex justify-between text-[#141414]/75">

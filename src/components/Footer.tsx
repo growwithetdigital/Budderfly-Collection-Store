@@ -30,13 +30,13 @@ export function Footer({
   };
 
   return (
-    <footer className="border-t border-[#14281D]/15 bg-[#14281D] text-[#FAF8F4]">
-      <div className="mx-auto max-w-[1380px] px-5 py-16 sm:px-10">
+    <footer className="section-lazy border-t border-[#14281D]/15 bg-[#14281D] text-[#FAF8F4]">
+      <div className="mx-auto max-w-[1380px] px-4 py-16 sm:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* House Identity */}
           <div className="lg:col-span-4">
-            <p className="font-serif text-2xl font-semibold tracking-[0.22em] uppercase">
-              BUDDERFLY
+            <p className="font-serif text-xl font-semibold tracking-[0.18em] uppercase sm:text-2xl">
+              BUDDERFLY COLLECTION
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#FAF8F4]/75">
               Homegrown Couture crafted from sustainable harvests and organic cotton blends.
@@ -76,7 +76,7 @@ export function Footer({
                     onClick={() => jumpToCategory('all')}
                     className="hover:text-white"
                   >
-                    All Archive Pieces
+                    Launch Harvest
                   </button>
                 </li>
                 <li>
@@ -114,7 +114,7 @@ export function Footer({
                 Client Concierge
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F4]/80">
-                <li>Complimentary Courier $200+</li>
+                <li>Free Shipping Over $200</li>
                 <li>Organic Care & Washing</li>
                 <li>30-Day Atelier Exchange</li>
                 <li>Pay on Delivery Available</li>
@@ -137,7 +137,7 @@ export function Footer({
           {/* Private Harvest List */}
           <div className="lg:col-span-4">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#C5A567] uppercase">
-              Private Harvest Dispatch
+              Launch Harvest Dispatch
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#FAF8F4]/75">
               Receive early invitations to numbered fleece capsules and seasonal botanical editions.
@@ -145,8 +145,11 @@ export function Footer({
 
             {subscribed ? (
               <div className="mt-5 flex items-center gap-2 border border-[#FAF8F4]/25 bg-[#FAF8F4]/10 px-4 py-3 text-xs text-[#FAF8F4]">
-                <Check className="h-4 w-4 text-[#C5A567]" aria-hidden="true" />
-                <span>Welcome to the Budderfly Atelier list. Use HARVEST15 at checkout.</span>
+                <Check className="h-4 w-4 shrink-0 text-[#C5A567]" aria-hidden="true" />
+                <span>
+                  Welcome to the Budderfly Collection private list. Use Harvest20 for 20% off at
+                  checkout.
+                </span>
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="mt-5 flex gap-2">
@@ -174,7 +177,10 @@ export function Footer({
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#FAF8F4]/15 pt-8 text-xs text-[#FAF8F4]/60 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Budderfly Collection · Homegrown Couture. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Budderfly Collection · Homegrown Couture. All rights
+            reserved.
+          </p>
           <p>Sustainable Harvests · Organic Blends · Est. 2020</p>
         </div>
       </div>

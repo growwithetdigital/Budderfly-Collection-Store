@@ -46,7 +46,7 @@ export function BagDrawer({
       className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label="Shopping Bag"
+      aria-label="Budderfly Collection Shopping Bag"
       onClick={onClose}
     >
       <div
@@ -74,12 +74,12 @@ export function BagDrawer({
           </button>
         </div>
 
-        {/* Complimentary Shipping Progress */}
+        {/* Free Shipping Progress */}
         <div className="border-b border-[#14281D]/10 bg-[#EFECE5]/75 px-6 py-3.5">
           <p className="text-xs text-[#141414]/80">
             {remainingForFreeShipping === 0 ? (
               <span className="font-medium text-[#1B4332]">
-                Complimentary Atelier Courier Shipping unlocked.
+                Free Shipping unlocked on your order.
               </span>
             ) : (
               <span>
@@ -87,7 +87,7 @@ export function BagDrawer({
                 <strong className="font-semibold tabular-nums">
                   ${remainingForFreeShipping.toFixed(2)}
                 </strong>{' '}
-                more for Complimentary Atelier Courier Shipping.
+                more for Free Shipping on orders over $200.
               </span>
             )}
           </p>
@@ -105,7 +105,8 @@ export function BagDrawer({
             <div className="py-10 text-center">
               <p className="font-serif text-2xl text-[#14281D]">Your shopping bag is empty.</p>
               <p className="mt-2 text-xs leading-relaxed text-[#141414]/65">
-                Explore our organic cotton jersey essentials or add a curated signature piece below.
+                Explore Budderfly Collection organic cotton jersey essentials or add a curated
+                signature piece below.
               </p>
             </div>
           ) : (
@@ -117,9 +118,9 @@ export function BagDrawer({
                   <li key={item.key} className="flex gap-4 py-5 first:pt-0">
                     <div className="h-28 w-21 shrink-0 overflow-hidden bg-[#EFECE5]">
                       <ResilientImage
-                        src={product.images[0].src}
+                        src={product.images[0].srcSm}
+                        sizes="90px"
                         alt={product.images[0].alt}
-                        cropMode={product.images[0].cropMode}
                         focalPosition={product.images[0].focalPosition}
                       />
                     </div>
@@ -198,9 +199,9 @@ export function BagDrawer({
                   >
                     <div className="h-18 w-14 shrink-0 overflow-hidden bg-[#EFECE5]">
                       <ResilientImage
-                        src={rec.images[0].src}
+                        src={rec.images[0].srcSm}
+                        sizes="64px"
                         alt={rec.images[0].alt}
-                        cropMode={rec.images[0].cropMode}
                         focalPosition={rec.images[0].focalPosition}
                       />
                     </div>
@@ -239,7 +240,7 @@ export function BagDrawer({
             </span>
           </div>
           <p className="mt-1 text-[11px] text-[#141414]/55">
-            Atelier garment dust bag included · Taxes calculated at checkout
+            Use code Harvest20 for 20% off at checkout · Taxes calculated next
           </p>
 
           <button

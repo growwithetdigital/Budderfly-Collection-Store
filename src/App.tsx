@@ -4,17 +4,24 @@
  */
 
 import { Check } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AtelierStory } from './components/AtelierStory';
-import { BagDrawer } from './components/BagDrawer';
-import { CheckoutModal } from './components/CheckoutModal';
 import { CollectionGrid } from './components/CollectionGrid';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroCampaign } from './components/HeroCampaign';
-import { ProductDetailModal } from './components/ProductDetailModal';
 import { PRODUCTS, getProductById } from './data/catalog';
 import { CartItem, CategoryFilter, OrderRecord, Product, SortOption } from './types/store';
+
+const ProductDetailModal = lazy(() =>
+  import('./components/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal }))
+);
+const BagDrawer = lazy(() =>
+  import('./components/BagDrawer').then((m) => ({ default: m.BagDrawer }))
+);
+const CheckoutModal = lazy(() =>
+  import('./components/CheckoutModal').then((m) => ({ default: m.CheckoutModal }))
+);
 
 const STORAGE_KEYS = {
   CART: 'budderfly_bag_v1',
@@ -82,38 +89,44 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartCount = useMemo(
+    () => cart.reduce((sum, item) => sum + item.quantity, 0),
+    [cart]
+  );
 
-  const handleAddToBag = (
-    product: Product,
-    size = product.sizes.includes('M') ? 'M' : product.sizes[0],
-    colorName = product.colors[0].name,
-    colorHex = product.colors[0].hex
-  ) => {
-    const key = `${product.id}::${size}::${colorName}`;
-    setCart((prev) => {
-      const existing = prev.find((item) => item.key === key);
-      if (existing) {
-        return prev.map((item) =>
-          item.key === key ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      }
-      return [
-        ...prev,
-        {
-          key,
-          productId: product.id,
-          size,
-          colorName,
-          colorHex,
-          quantity: 1,
-        },
-      ];
-    });
-    setToastMessage(`Added ${product.name} (Size ${size}) to Shopping Bag`);
-  };
+  const handleAddToBag = useCallback(
+    (
+      product: Product,
+      size = product.sizes.includes('M') ? 'M' : product.sizes[0],
+      colorName = product.colors[0].name,
+      colorHex = product.colors[0].hex
+    ) => {
+      const key = `${product.id}::${size}::${colorName}`;
+      setCart((prev) => {
+        const existing = prev.find((item) => item.key === key);
+        if (existing) {
+          return prev.map((item) =>
+            item.key === key ? { ...item, quantity: item.quantity + 1 } : item
+          );
+        }
+        return [
+          ...prev,
+          {
+            key,
+            productId: product.id,
+            size,
+            colorName,
+            colorHex,
+            quantity: 1,
+          },
+        ];
+      });
+      setToastMessage(`Added ${product.name} (Size ${size}) to Bag`);
+    },
+    []
+  );
 
-  const handleUpdateQuantity = (key: string, delta: number) => {
+  const handleUpdateQuantity = useCallback((key: string, delta: number) => {
     setCart((prev) =>
       prev
         .map((item) =>
@@ -121,50 +134,50 @@ export default function App() {
         )
         .filter((item) => item.quantity > 0)
     );
-  };
+  }, []);
 
-  const handleRemoveItem = (key: string) => {
+  const handleRemoveItem = useCallback((key: string) => {
     setCart((prev) => prev.filter((item) => item.key !== key));
-  };
+  }, []);
 
-  const handleToggleWishlist = (productId: string) => {
+  const handleToggleWishlist = useCallback((productId: string) => {
     setWishlist((prev) =>
       prev.includes(productId)
         ? prev.filter((id) => id !== productId)
         : [...prev, productId]
     );
-  };
+  }, []);
 
-  const handleNavigateSection = (sectionId: string) => {
+  const handleNavigateSection = useCallback((sectionId: string) => {
     const el = document.getElementById(sectionId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
 
-  const handleOpenProductById = (productId: string) => {
+  const handleOpenProductById = useCallback((productId: string) => {
     const found = getProductById(productId);
     if (found) {
       setSelectedProduct(found);
     }
-  };
+  }, []);
 
-  const handleProceedToCheckout = () => {
+  const handleProceedToCheckout = useCallback(() => {
     setConfirmedOrder(null);
     setIsBagOpen(false);
     setIsCheckoutOpen(true);
-  };
+  }, []);
 
-  const handleCompleteOrder = (order: OrderRecord) => {
+  const handleCompleteOrder = useCallback((order: OrderRecord) => {
     setConfirmedOrder(order);
     setRecentOrders((prev) => [order, ...prev].slice(0, 8));
     setCart([]);
-  };
+  }, []);
 
-  const handleViewPastOrder = (order: OrderRecord) => {
+  const handleViewPastOrder = useCallback((order: OrderRecord) => {
     setConfirmedOrder(order);
     setIsCheckoutOpen(true);
-  };
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#FAF8F4] text-[#141414]">
@@ -206,45 +219,53 @@ export default function App() {
         onViewOrder={handleViewPastOrder}
       />
 
-      <ProductDetailModal
-        product={selectedProduct}
-        isWishlisted={selectedProduct ? wishlist.includes(selectedProduct.id) : false}
-        onClose={() => setSelectedProduct(null)}
-        onAddToBag={handleAddToBag}
-        onToggleWishlist={handleToggleWishlist}
-        onSelectProduct={setSelectedProduct}
-      />
+      <Suspense fallback={null}>
+        {selectedProduct && (
+          <ProductDetailModal
+            product={selectedProduct}
+            isWishlisted={wishlist.includes(selectedProduct.id)}
+            onClose={() => setSelectedProduct(null)}
+            onAddToBag={handleAddToBag}
+            onToggleWishlist={handleToggleWishlist}
+            onSelectProduct={setSelectedProduct}
+          />
+        )}
 
-      <BagDrawer
-        isOpen={isBagOpen}
-        items={cart}
-        onClose={() => setIsBagOpen(false)}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveItem}
-        onAddComplementary={handleAddToBag}
-        onProceedToCheckout={handleProceedToCheckout}
-      />
+        {isBagOpen && (
+          <BagDrawer
+            isOpen={isBagOpen}
+            items={cart}
+            onClose={() => setIsBagOpen(false)}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
+            onAddComplementary={handleAddToBag}
+            onProceedToCheckout={handleProceedToCheckout}
+          />
+        )}
 
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        items={cart}
-        confirmedOrder={confirmedOrder}
-        onClose={() => {
-          setIsCheckoutOpen(false);
-          setConfirmedOrder(null);
-        }}
-        onCompleteOrder={handleCompleteOrder}
-      />
+        {isCheckoutOpen && (
+          <CheckoutModal
+            isOpen={isCheckoutOpen}
+            items={cart}
+            confirmedOrder={confirmedOrder}
+            onClose={() => {
+              setIsCheckoutOpen(false);
+              setConfirmedOrder(null);
+            }}
+            onCompleteOrder={handleCompleteOrder}
+          />
+        )}
+      </Suspense>
 
       {/* Non-blocking Add-to-Bag Feedback Toast */}
       {toastMessage && !isBagOpen && !isCheckoutOpen && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-5 bottom-5 z-40 flex items-center gap-3 border border-[#14281D]/20 bg-[#14281D] px-4 py-3 text-xs text-[#FAF8F4] shadow-lg"
+          className="fixed right-4 bottom-4 z-40 flex items-center gap-3 border border-[#14281D]/20 bg-[#14281D] px-4 py-3 text-xs text-[#FAF8F4] shadow-lg sm:right-5 sm:bottom-5"
         >
           <Check className="h-4 w-4 shrink-0 text-[#C5A567]" aria-hidden="true" />
-          <span className="max-w-[240px] truncate">{toastMessage}</span>
+          <span className="max-w-[210px] truncate sm:max-w-[260px]">{toastMessage}</span>
           <button
             type="button"
             onClick={() => {

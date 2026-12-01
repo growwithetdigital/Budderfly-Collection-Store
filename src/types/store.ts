@@ -2,12 +2,10 @@ export type CategoryFilter = 'all' | 'tees' | 'fleece' | 'sets';
 
 export type SortOption = 'curated' | 'price-asc' | 'price-desc';
 
-export type CropMode = 'portrait-inset' | 'landscape-inset' | 'full-bleed';
-
 export interface ProductMedia {
   src: string;
+  srcSm: string;
   alt: string;
-  cropMode: CropMode;
   focalPosition?: string;
 }
 

@@ -10,14 +10,14 @@ export function AtelierStory({ onOpenProductById }: AtelierStoryProps) {
   return (
     <section
       id="atelier"
-      className="border-t border-[#14281D]/12 bg-[#EFECE5]/65 py-16 lg:py-24"
+      className="section-lazy border-t border-[#14281D]/12 bg-[#EFECE5]/65 py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-10">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-10">
         {/* Editorial Introduction */}
         <div className="grid grid-cols-1 gap-8 border-b border-[#14281D]/12 pb-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="text-xs font-medium tracking-[0.16em] text-[#9A7B3E] uppercase">
-              Maison Craftsmanship · Est. 2020
+              Budderfly Collection Craftsmanship · Est. 2020
             </p>
             <h2
               className="mt-3 font-serif text-3xl font-medium tracking-[-0.01em] text-[#14281D] sm:text-5xl"
@@ -43,7 +43,7 @@ export function AtelierStory({ onOpenProductById }: AtelierStoryProps) {
           </div>
         </div>
 
-        {/* 4-Column Lookbook Chapters */}
+        {/* 4-Column Lookbook Chapters (Zero Duplicated Models) */}
         <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {ATELIER_LOOKBOOK.map((chapter) => (
             <article key={chapter.id} className="group flex flex-col justify-between">
@@ -55,8 +55,9 @@ export function AtelierStory({ onOpenProductById }: AtelierStoryProps) {
                 >
                   <ResilientImage
                     src={chapter.image.src}
+                    srcSm={chapter.image.srcSm}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 23vw"
                     alt={chapter.image.alt}
-                    cropMode={chapter.image.cropMode}
                     focalPosition={chapter.image.focalPosition}
                     hoverZoom
                     title={chapter.title}

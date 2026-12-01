@@ -1,24 +1,27 @@
 import { useState } from 'react';
-import { CropMode } from '../types/store';
 
 interface ResilientImageProps {
   src: string;
+  srcSm?: string;
+  sizes?: string;
   alt: string;
-  cropMode?: CropMode;
   focalPosition?: string;
   className?: string;
   title?: string;
   hoverZoom?: boolean;
+  priority?: boolean;
 }
 
 export function ResilientImage({
   src,
+  srcSm,
+  sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 32vw',
   alt,
-  cropMode = 'full-bleed',
   focalPosition = 'center center',
   className = '',
   title,
   hoverZoom = false,
+  priority = false,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -57,16 +60,6 @@ export function ResilientImage({
     );
   }
 
-  // Uploaded mockups contain white studio margins inside 1:1 canvases:
-  // portrait-inset has ~16.7% white side borders; landscape-inset has ~17% top/bottom bars.
-  // Inner crop scale lives on <img>, while outer wrapper handles optional hover zoom cleanly.
-  const cropTransform =
-    cropMode === 'portrait-inset'
-      ? 'scale-[1.30]'
-      : cropMode === 'landscape-inset'
-        ? 'scale-[1.62]'
-        : '';
-
   return (
     <div
       className={`h-full w-full overflow-hidden ${
@@ -76,13 +69,17 @@ export function ResilientImage({
       } ${className}`}
     >
       <img
-        src={src}
+        src={srcSm || src}
+        srcSet={srcSm ? `${srcSm} 520w, ${src} 1000w` : undefined}
+        sizes={srcSm ? sizes : undefined}
         alt={alt}
         referrerPolicy="no-referrer"
-        loading="lazy"
+        loading={priority ? 'eager' : 'lazy'}
+        decoding={priority ? 'sync' : 'async'}
+        fetchPriority={priority ? 'high' : 'auto'}
         onError={() => setHasError(true)}
         style={{ objectPosition: focalPosition }}
-        className={`h-full w-full object-cover ${cropTransform}`}
+        className="h-full w-full object-cover"
       />
     </div>
   );
