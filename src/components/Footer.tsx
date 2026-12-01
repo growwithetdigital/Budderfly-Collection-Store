@@ -6,12 +6,16 @@ interface FooterProps {
   recentOrders: OrderRecord[];
   onSelectCategory: (cat: CategoryFilter) => void;
   onViewOrder: (order: OrderRecord) => void;
+  onOpenDiscover: () => void;
+  onReturnToShop: () => void;
 }
 
 export function Footer({
   recentOrders,
   onSelectCategory,
   onViewOrder,
+  onOpenDiscover,
+  onReturnToShop,
 }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -24,9 +28,12 @@ export function Footer({
   };
 
   const jumpToCategory = (cat: CategoryFilter) => {
+    onReturnToShop();
     onSelectCategory(cat);
-    const el = document.getElementById('collection');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    window.setTimeout(() => {
+      const el = document.getElementById('collection');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
   };
 
   return (
@@ -40,7 +47,7 @@ export function Footer({
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#FAF8F4]/75">
               Homegrown Couture crafted from sustainable harvests and organic cotton blends.
-              Small-batch apparel tailored with architectural restraint since 2020.
+              Tailored apparel, accessories, and studio art prints built with restraint since 2020.
             </p>
             {recentOrders.length > 0 && (
               <div className="mt-6 border-t border-[#FAF8F4]/15 pt-5">
@@ -115,7 +122,7 @@ export function Footer({
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F4]/80">
                 <li>Free Shipping Over $200</li>
-                <li>Organic Care & Washing</li>
+                <li>Organic Care &amp; Washing</li>
                 <li>30-Day Atelier Exchange</li>
                 <li>Pay on Delivery Available</li>
               </ul>
@@ -123,13 +130,37 @@ export function Footer({
 
             <div className="col-span-2 sm:col-span-1">
               <p className="text-xs font-semibold tracking-[0.14em] text-[#C5A567] uppercase">
-                Provenance
+                Discover
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F4]/80">
-                <li>GOTS Organic Cotton</li>
-                <li>280–500 GSM Textiles</li>
-                <li>Small-Batch Harvests</li>
-                <li>Est. 2020</li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenDiscover}
+                    className="text-left hover:text-white"
+                  >
+                    Our Story
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenDiscover}
+                    className="text-left hover:text-white"
+                  >
+                    Craft &amp; Production
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenDiscover}
+                    className="text-left hover:text-white"
+                  >
+                    Eric Thomas · Owner
+                  </button>
+                </li>
+                <li>Made to Order · Est. 2020</li>
               </ul>
             </div>
           </div>

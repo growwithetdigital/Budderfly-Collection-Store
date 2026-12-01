@@ -4,24 +4,45 @@ import { CategoryFilter } from '../types/store';
 interface HeaderProps {
   cartCount: number;
   showPromo: boolean;
+  activeView: 'shop' | 'discover';
+  activeCategory: CategoryFilter;
   onDismissPromo: () => void;
   onOpenBag: () => void;
   onSelectCategory: (category: CategoryFilter) => void;
-  onNavigateSection: (sectionId: string) => void;
+  onSelectView: (view: 'shop' | 'discover') => void;
 }
 
 export function Header({
   cartCount,
   showPromo,
+  activeView,
+  activeCategory,
   onDismissPromo,
   onOpenBag,
   onSelectCategory,
-  onNavigateSection,
+  onSelectView,
 }: HeaderProps) {
   const handleCategoryClick = (category: CategoryFilter) => {
+    onSelectView('shop');
     onSelectCategory(category);
-    onNavigateSection('collection');
+    window.setTimeout(() => {
+      const el = document.getElementById('collection');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
   };
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    onSelectView('shop');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navLinkClass = (isActive: boolean) =>
+    `shrink-0 whitespace-nowrap border-b py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14281D] ${
+      isActive
+        ? 'border-[#14281D] text-[#14281D]'
+        : 'border-transparent hover:border-[#14281D] hover:text-[#14281D]'
+    }`;
 
   return (
     <div className="sticky top-0 z-40 w-full">
@@ -47,10 +68,7 @@ export function Header({
           {/* Zone 1: Brand Wordmark */}
           <a
             href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={handleLogoClick}
             className="shrink-0 whitespace-nowrap font-serif text-sm font-semibold tracking-[0.13em] text-[#14281D] uppercase sm:text-xl sm:tracking-[0.18em]"
           >
             BUDDERFLY COLLECTION
@@ -64,37 +82,38 @@ export function Header({
             <button
               type="button"
               onClick={() => handleCategoryClick('all')}
-              className="shrink-0 whitespace-nowrap border-b border-transparent py-1 transition-colors hover:border-[#14281D] hover:text-[#14281D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14281D]"
+              className={navLinkClass(activeView === 'shop' && activeCategory === 'all')}
             >
               Launch Harvest
             </button>
             <button
               type="button"
               onClick={() => handleCategoryClick('tees')}
-              className="shrink-0 whitespace-nowrap border-b border-transparent py-1 transition-colors hover:border-[#14281D] hover:text-[#14281D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14281D]"
+              className={navLinkClass(activeView === 'shop' && activeCategory === 'tees')}
             >
               Signature Tees
             </button>
             <button
               type="button"
               onClick={() => handleCategoryClick('fleece')}
-              className="shrink-0 whitespace-nowrap border-b border-transparent py-1 transition-colors hover:border-[#14281D] hover:text-[#14281D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14281D]"
+              className={navLinkClass(activeView === 'shop' && activeCategory === 'fleece')}
             >
               Fleece
             </button>
             <button
               type="button"
               onClick={() => handleCategoryClick('sets')}
-              className="shrink-0 whitespace-nowrap border-b border-transparent py-1 transition-colors hover:border-[#14281D] hover:text-[#14281D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14281D]"
+              className={navLinkClass(activeView === 'shop' && activeCategory === 'sets')}
             >
               Atelier Sets
             </button>
             <button
               type="button"
-              onClick={() => onNavigateSection('atelier')}
-              className="shrink-0 whitespace-nowrap border-b border-transparent py-1 transition-colors hover:border-[#14281D] hover:text-[#14281D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14281D]"
+              onClick={() => onSelectView('discover')}
+              aria-current={activeView === 'discover' ? 'page' : undefined}
+              className={navLinkClass(activeView === 'discover')}
             >
-              Our Craft
+              Discover
             </button>
           </nav>
 

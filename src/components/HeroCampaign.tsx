@@ -4,11 +4,13 @@ import { STORE_BANNER_MEDIA } from '../data/catalog';
 interface HeroCampaignProps {
   onExploreCollection: () => void;
   onOpenFeaturedProduct: (productId: string) => void;
+  onOpenDiscover: () => void;
 }
 
 export function HeroCampaign({
   onExploreCollection,
   onOpenFeaturedProduct,
+  onOpenDiscover,
 }: HeroCampaignProps) {
   return (
     <section id="top" className="border-b border-[#14281D]/12 bg-[#FAF8F4]">
@@ -31,6 +33,33 @@ export function HeroCampaign({
         </div>
       </div>
 
+      {/* Compact Mobile-Only Quick Switch Strip (non-sticky so viewport stays clean) */}
+      <div className="border-b border-[#14281D]/12 bg-[#FAF8F4] px-4 py-2.5 lg:hidden">
+        <div className="flex items-center justify-between gap-4 text-[11px] font-medium tracking-[0.13em] text-[#14281D]/80 uppercase">
+          <button
+            type="button"
+            onClick={onExploreCollection}
+            className="border-b border-[#14281D] pb-0.5 text-[#14281D]"
+          >
+            Launch Harvest
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenFeaturedProduct('plant-manager-tee')}
+            className="transition-colors hover:text-[#14281D]"
+          >
+            Plant Manager Tee
+          </button>
+          <button
+            type="button"
+            onClick={onOpenDiscover}
+            className="font-semibold text-[#9A7B3E] transition-colors hover:text-[#14281D]"
+          >
+            Discover
+          </button>
+        </div>
+      </div>
+
       {/* Compact Launch Harvest Campaign Band — Elevates First Models Right Into View */}
       <div className="bg-[#14281D] text-[#FAF8F4]">
         <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-6 px-4 py-8 sm:px-10 lg:grid-cols-12 lg:py-10">
@@ -48,9 +77,9 @@ export function HeroCampaign({
 
           <div className="flex flex-col items-start justify-between gap-5 lg:col-span-5 lg:items-end lg:text-right">
             <p className="max-w-md text-sm leading-relaxed text-[#FAF8F4]/80">
-              Small-batch heavyweight fleece and 280gsm organic jersey. Take 20% off our Launch
-              Harvest with code <strong className="font-semibold text-white">Harvest20</strong> and
-              enjoy Free Shipping over $200.
+              Made-to-order heavyweight fleece and structured organic cotton jersey. Take 20% off
+              our Launch Harvest with code <strong className="font-semibold text-white">Harvest20</strong>{' '}
+              and enjoy Free Shipping over $200.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -65,10 +94,10 @@ export function HeroCampaign({
 
               <button
                 type="button"
-                onClick={() => onOpenFeaturedProduct('plant-manager-tee')}
+                onClick={onOpenDiscover}
                 className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap border border-[#FAF8F4]/35 px-5 py-2.5 text-xs font-medium tracking-[0.14em] text-[#FAF8F4] uppercase transition-colors duration-200 hover:border-[#FAF8F4] hover:bg-[#FAF8F4]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                View Plant Manager Tee
+                Discover Our Story
               </button>
             </div>
           </div>

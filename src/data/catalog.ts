@@ -6,6 +6,49 @@ export const STORE_BANNER_MEDIA = {
   alt: 'Budderfly Collection — Homegrown Couture, Sustainable Harvests, Organic Blends, Est. 2020',
 };
 
+export const BRAND_STORY = {
+  headline: 'Budderfly Collection: Homegrown Couture for the Modern Cultivator & Connoisseur',
+  eyebrow: 'Our Story · Est. 2020',
+  paragraphs: [
+    'Budderfly Collection was founded at the intersection of plant culture, modern design, and subtle craftsmanship. Born from homegrown cultivation roots, we create tailored apparel, everyday accessories, and studio art prints for people who appreciate art, culture, business casual style, and restraint over loud logos.',
+    'We build pieces designed to move seamlessly through your day—from office hours and gallery visits to weekend leisure.',
+  ],
+};
+
+export const CRAFT_PILLARS = [
+  {
+    index: '01',
+    title: 'Made to Order',
+    description:
+      'Every garment and print is produced on demand to eliminate excess inventory and reduce manufacturing waste.',
+  },
+  {
+    index: '02',
+    title: 'Premium Construction',
+    description:
+      'We source structured heavyweight cottons, soft blends, and high-density embroidery threads built for daily wear.',
+  },
+  {
+    index: '03',
+    title: 'Original Design',
+    description:
+      'Every visual concept is created in-house, drawing inspiration from fine art, post-impressionist history, and plant heritage.',
+  },
+];
+
+export const FOUNDER_PROFILE = {
+  name: 'Eric Thomas',
+  role: 'Owner',
+  quote:
+    'Clothes are functional, but true fashion makes a statement. I founded Budderfly Collection because a plant with this much utility deserves an elevated, sustainable voice.',
+  image: {
+    src: '/assets/optimized/founder-eric-lg.webp',
+    srcSm: '/assets/optimized/founder-eric-sm.webp',
+    alt: 'Eric Thomas, Owner of Budderfly Collection, in a tailored navy blazer and pocket square',
+    focalPosition: 'center 14%',
+  },
+};
+
 // Strictly unique model photography:
 // Catalog (9 pieces) + Atelier Lookbook (4 chapters) = all 13 garment mockups used exactly once.
 // Plant Manager in the blazer (16_681fca70) leads the catalog as the very first model seen.

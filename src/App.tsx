@@ -22,6 +22,9 @@ const BagDrawer = lazy(() =>
 const CheckoutModal = lazy(() =>
   import('./components/CheckoutModal').then((m) => ({ default: m.CheckoutModal }))
 );
+const DiscoverView = lazy(() =>
+  import('./components/DiscoverView').then((m) => ({ default: m.DiscoverView }))
+);
 
 const STORAGE_KEYS = {
   CART: 'budderfly_bag_v1',
@@ -49,6 +52,7 @@ export default function App() {
   );
 
   const [showPromo, setShowPromo] = useState(true);
+  const [activeView, setActiveView] = useState<'shop' | 'discover'>('shop');
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('curated');
@@ -148,11 +152,19 @@ export default function App() {
     );
   }, []);
 
+  const handleSelectView = useCallback((view: 'shop' | 'discover') => {
+    setActiveView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const handleNavigateSection = useCallback((sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    setActiveView('shop');
+    window.setTimeout(() => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 60);
   }, []);
 
   const handleOpenProductById = useCallback((productId: string) => {
@@ -184,39 +196,64 @@ export default function App() {
       <Header
         cartCount={cartCount}
         showPromo={showPromo}
+        activeView={activeView}
+        activeCategory={activeCategory}
         onDismissPromo={() => setShowPromo(false)}
         onOpenBag={() => setIsBagOpen(true)}
         onSelectCategory={setActiveCategory}
-        onNavigateSection={handleNavigateSection}
+        onSelectView={handleSelectView}
       />
 
       <main>
-        <HeroCampaign
-          onExploreCollection={() => handleNavigateSection('collection')}
-          onOpenFeaturedProduct={handleOpenProductById}
-        />
+        {activeView === 'discover' ? (
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-[1380px] px-4 py-24 text-center font-serif text-xl text-[#14281D] sm:px-10">
+                Loading Budderfly Collection Discover Editorial…
+              </div>
+            }
+          >
+            <DiscoverView
+              onReturnToShop={() => handleSelectView('shop')}
+              onOpenProductById={handleOpenProductById}
+            />
+          </Suspense>
+        ) : (
+          <>
+            <HeroCampaign
+              onExploreCollection={() => handleNavigateSection('collection')}
+              onOpenFeaturedProduct={handleOpenProductById}
+              onOpenDiscover={() => handleSelectView('discover')}
+            />
 
-        <CollectionGrid
-          products={PRODUCTS}
-          activeCategory={activeCategory}
-          searchQuery={searchQuery}
-          sortBy={sortBy}
-          wishlist={wishlist}
-          onCategoryChange={setActiveCategory}
-          onSearchChange={setSearchQuery}
-          onSortChange={setSortBy}
-          onSelectProduct={setSelectedProduct}
-          onQuickAdd={(product) => handleAddToBag(product)}
-          onToggleWishlist={handleToggleWishlist}
-        />
+            <CollectionGrid
+              products={PRODUCTS}
+              activeCategory={activeCategory}
+              searchQuery={searchQuery}
+              sortBy={sortBy}
+              wishlist={wishlist}
+              onCategoryChange={setActiveCategory}
+              onSearchChange={setSearchQuery}
+              onSortChange={setSortBy}
+              onSelectProduct={setSelectedProduct}
+              onQuickAdd={(product) => handleAddToBag(product)}
+              onToggleWishlist={handleToggleWishlist}
+            />
 
-        <AtelierStory onOpenProductById={handleOpenProductById} />
+            <AtelierStory
+              onOpenProductById={handleOpenProductById}
+              onOpenDiscover={() => handleSelectView('discover')}
+            />
+          </>
+        )}
       </main>
 
       <Footer
         recentOrders={recentOrders}
         onSelectCategory={setActiveCategory}
         onViewOrder={handleViewPastOrder}
+        onOpenDiscover={() => handleSelectView('discover')}
+        onReturnToShop={() => setActiveView('shop')}
       />
 
       <Suspense fallback={null}>
