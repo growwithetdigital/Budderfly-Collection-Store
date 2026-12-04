@@ -37,20 +37,20 @@ export function Footer({
   };
 
   return (
-    <footer className="section-lazy border-t border-[#14281D]/15 bg-[#14281D] text-[#FAF8F4]">
-      <div className="mx-auto max-w-[1380px] px-4 py-16 sm:px-10">
+    <footer className="section-lazy border-t border-black/15 bg-[#102017] text-white">
+      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* House Identity */}
           <div className="lg:col-span-4">
-            <p className="font-serif text-xl font-semibold tracking-[0.18em] uppercase sm:text-2xl">
+            <p className="font-serif text-xl font-normal tracking-[0.24em] uppercase sm:text-2xl">
               BUDDERFLY COLLECTION
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#FAF8F4]/75">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75">
               Homegrown Couture crafted from sustainable harvests and organic cotton blends.
               Tailored apparel, accessories, and studio art prints built with restraint since 2020.
             </p>
             {recentOrders.length > 0 && (
-              <div className="mt-6 border-t border-[#FAF8F4]/15 pt-5">
+              <div className="mt-6 border-t border-white/15 pt-5">
                 <p className="text-[11px] font-medium tracking-[0.14em] text-[#C5A567] uppercase">
                   Recent Atelier Orders
                 </p>
@@ -60,7 +60,7 @@ export function Footer({
                       key={order.orderNumber}
                       type="button"
                       onClick={() => onViewOrder(order)}
-                      className="border border-[#FAF8F4]/25 px-3 py-1.5 text-xs text-[#FAF8F4] tabular-nums transition-colors hover:border-[#FAF8F4] hover:bg-[#FAF8F4]/10"
+                      className="border border-white/25 px-3 py-1.5 text-xs text-white tabular-nums transition-colors hover:border-white hover:bg-white/10"
                     >
                       #{order.orderNumber} · ${order.total.toFixed(2)}
                     </button>

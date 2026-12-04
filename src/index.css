@@ -9,7 +9,7 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FAF8F4;
+    background-color: #FFFFFF;
     color: #141414;
   }
 
@@ -34,4 +34,13 @@
 .section-lazy {
   content-visibility: auto;
   contain-intrinsic-size: auto 760px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

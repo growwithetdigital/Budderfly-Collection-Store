@@ -167,11 +167,11 @@ export function CheckoutModal({
       aria-modal="true"
       aria-label="Budderfly Collection Concierge Checkout"
     >
-      <div className="relative flex max-h-[100dvh] w-full max-w-[1080px] flex-col overflow-y-auto bg-[#FAF8F4] shadow-2xl sm:max-h-[94vh]">
+      <div className="relative flex max-h-[100dvh] w-full max-w-[1080px] flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[94vh]">
         {/* Top Bar */}
-        <div className="flex items-center justify-between border-b border-[#14281D]/12 bg-white px-5 py-4 sm:px-10">
+        <div className="flex items-center justify-between border-b border-black/10 bg-white px-5 py-4 sm:px-10">
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <span className="font-serif text-sm font-semibold tracking-[0.14em] text-[#14281D] uppercase sm:text-lg sm:tracking-[0.18em]">
+            <span className="font-serif text-sm font-normal tracking-[0.18em] text-[#141414] uppercase sm:text-lg sm:tracking-[0.22em]">
               BUDDERFLY COLLECTION
             </span>
             <span className="text-xs text-[#141414]/45">·</span>
@@ -609,8 +609,8 @@ export function CheckoutModal({
             </div>
 
             {/* Right Column: Sticky Order Summary */}
-            <aside className="border-t border-[#14281D]/12 bg-[#EFECE5]/80 p-6 sm:p-10 lg:col-span-5 lg:border-t-0 lg:border-l">
-              <h3 className="font-serif text-2xl font-medium text-[#14281D]">
+            <aside className="border-t border-black/10 bg-[#F7F6F2] p-6 sm:p-10 lg:col-span-5 lg:border-t-0 lg:border-l">
+              <h3 className="font-serif text-2xl font-light text-[#141414]">
                 Order Summary
               </h3>
 
@@ -700,7 +700,7 @@ export function CheckoutModal({
 
               <button
                 type="submit"
-                className="mt-6 flex min-h-[50px] w-full items-center justify-center bg-[#14281D] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#FAF8F4] uppercase transition-colors hover:bg-[#1E3B2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14281D]"
+                className="mt-6 flex min-h-[50px] w-full items-center justify-center bg-[#102017] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
               >
                 Complete Order — ${total.toFixed(2)}
               </button>

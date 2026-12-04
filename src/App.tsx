@@ -192,7 +192,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#141414]">
+    <div className="min-h-screen bg-white text-[#141414]">
       <Header
         cartCount={cartCount}
         showPromo={showPromo}
@@ -208,7 +208,7 @@ export default function App() {
         {activeView === 'discover' ? (
           <Suspense
             fallback={
-              <div className="mx-auto max-w-[1380px] px-4 py-24 text-center font-serif text-xl text-[#14281D] sm:px-10">
+              <div className="mx-auto max-w-[1440px] px-4 py-24 text-center font-serif text-xl font-light text-[#141414] sm:px-10">
                 Loading Budderfly Collection Discover Editorial…
               </div>
             }
@@ -299,7 +299,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-4 bottom-4 z-40 flex items-center gap-3 border border-[#14281D]/20 bg-[#14281D] px-4 py-3 text-xs text-[#FAF8F4] shadow-lg sm:right-5 sm:bottom-5"
+          className="fixed right-4 bottom-4 z-40 flex items-center gap-3 border border-white/15 bg-[#102017] px-4 py-3 text-xs text-white shadow-lg sm:right-5 sm:bottom-5"
         >
           <Check className="h-4 w-4 shrink-0 text-[#C5A567]" aria-hidden="true" />
           <span className="max-w-[210px] truncate sm:max-w-[260px]">{toastMessage}</span>

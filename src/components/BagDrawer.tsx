@@ -50,14 +50,14 @@ export function BagDrawer({
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-[460px] flex-col bg-[#FAF8F4] shadow-2xl"
+        className="flex h-full w-full max-w-[460px] flex-col bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#14281D]/12 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-black/10 px-6 py-5">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="h-4 w-4 text-[#14281D]" aria-hidden="true" />
-            <h2 className="font-serif text-2xl font-medium text-[#14281D]">
+            <ShoppingBag className="h-4 w-4 stroke-[1.5] text-[#102017]" aria-hidden="true" />
+            <h2 className="font-serif text-2xl font-light text-[#141414]">
               Shopping Bag
             </h2>
             <span className="text-xs text-[#141414]/60 tabular-nums">
@@ -68,14 +68,14 @@ export function BagDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close shopping bag"
-            className="flex h-9 w-9 items-center justify-center text-[#141414]/70 transition-colors hover:text-[#14281D]"
+            className="flex h-9 w-9 items-center justify-center text-[#141414]/70 transition-colors hover:text-[#141414]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Free Shipping Progress */}
-        <div className="border-b border-[#14281D]/10 bg-[#EFECE5]/75 px-6 py-3.5">
+        <div className="border-b border-black/10 bg-[#F7F6F2] px-6 py-3.5">
           <p className="text-xs text-[#141414]/80">
             {remainingForFreeShipping === 0 ? (
               <span className="font-medium text-[#1B4332]">
@@ -230,12 +230,12 @@ export function BagDrawer({
         </div>
 
         {/* Footer Checkout Action */}
-        <div className="border-t border-[#14281D]/15 bg-white px-6 py-5">
+        <div className="border-t border-black/10 bg-[#F7F6F2] px-6 py-5">
           <div className="flex items-baseline justify-between">
             <span className="text-xs font-medium tracking-[0.12em] text-[#141414]/70 uppercase">
               Estimated Subtotal
             </span>
-            <span className="font-serif text-2xl font-medium text-[#14281D] tabular-nums">
+            <span className="font-serif text-2xl font-normal text-[#141414] tabular-nums">
               ${subtotal.toFixed(2)}
             </span>
           </div>
@@ -247,7 +247,7 @@ export function BagDrawer({
             type="button"
             disabled={items.length === 0}
             onClick={onProceedToCheckout}
-            className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#14281D] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#FAF8F4] uppercase transition-colors hover:bg-[#1E3B2B] disabled:cursor-not-allowed disabled:bg-[#14281D]/35"
+            className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527] disabled:cursor-not-allowed disabled:bg-[#102017]/35"
           >
             <span>Seamless Checkout</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

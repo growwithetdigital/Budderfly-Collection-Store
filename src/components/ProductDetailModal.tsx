@@ -92,7 +92,7 @@ export function ProductDetailModal({
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[100dvh] w-full max-w-[1140px] flex-col overflow-y-auto bg-[#FAF8F4] shadow-2xl sm:max-h-[92vh]"
+        className="relative flex max-h-[100dvh] w-full max-w-[1140px] flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -100,7 +100,7 @@ export function ProductDetailModal({
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="fixed top-4 right-4 z-20 flex h-10 w-10 items-center justify-center border border-[#14281D]/15 bg-[#FAF8F4]/95 text-[#141414] transition-colors hover:bg-[#14281D] hover:text-white sm:absolute"
+          className="fixed top-4 right-4 z-20 flex h-10 w-10 items-center justify-center border border-black/15 bg-white/95 text-[#141414] transition-colors hover:bg-[#102017] hover:text-white sm:absolute"
         >
           <X className="h-4 w-4" />
         </button>
@@ -108,8 +108,8 @@ export function ProductDetailModal({
         {/* Contiguous Purchase Module */}
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left: Gallery */}
-          <div className="bg-[#EFECE5] p-5 sm:p-8 lg:col-span-6">
-            <div className="aspect-[3/4] w-full overflow-hidden bg-[#E7E2D8]">
+          <div className="bg-[#F5F4F0] p-5 sm:p-8 lg:col-span-6">
+            <div className="aspect-[3/4] w-full overflow-hidden bg-[#ECEAE4]">
               <ResilientImage
                 src={activeImage.src}
                 srcSm={activeImage.srcSm}
@@ -142,11 +142,11 @@ export function ProductDetailModal({
               <div className="mt-3 flex items-baseline justify-between gap-4">
                 <h2
                   id="pdp-title"
-                  className="font-serif text-3xl font-medium text-[#14281D] sm:text-4xl"
+                  className="font-serif text-3xl font-light text-[#141414] sm:text-4xl"
                 >
                   {product.name}
                 </h2>
-                <span className="shrink-0 text-xl font-medium text-[#141414] tabular-nums">
+                <span className="shrink-0 text-xl font-normal text-[#141414] tabular-nums">
                   ${product.price.toFixed(2)}
                 </span>
               </div>
@@ -217,7 +217,7 @@ export function ProductDetailModal({
                 <button
                   type="button"
                   onClick={handlePrimaryAdd}
-                  className="flex min-h-[48px] flex-1 items-center justify-center gap-2 bg-[#14281D] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#FAF8F4] uppercase transition-colors hover:bg-[#1E3B2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14281D]"
+                  className="flex min-h-[48px] flex-1 items-center justify-center gap-2 bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
                 >
                   {addedFeedback ? (
                     <>
@@ -258,14 +258,14 @@ export function ProductDetailModal({
         </div>
 
         {/* Recommended Complementary Pieces ("Complete the Look") */}
-        <div className="border-t border-[#14281D]/15 bg-[#EFECE5]/75 p-6 sm:p-10">
+        <div className="border-t border-black/10 bg-[#F7F6F2] p-6 sm:p-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.16em] text-[#9A7B3E] uppercase">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Atelier Styling Recommendation</span>
               </p>
-              <h3 className="mt-1 font-serif text-2xl font-medium text-[#14281D]">
+              <h3 className="mt-1 font-serif text-2xl font-light text-[#141414]">
                 Recommended Complementary Pieces
               </h3>
               <p className="mt-1 text-xs text-[#141414]/70">{product.stylingNote}</p>
