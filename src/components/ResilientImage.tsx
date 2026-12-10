@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BotanicalMark } from './BotanicalMark';
 
 interface ResilientImageProps {
   src: string;
@@ -32,26 +33,7 @@ export function ResilientImage({
         role="img"
         aria-label={alt}
       >
-        <svg
-          width="34"
-          height="34"
-          viewBox="0 0 36 36"
-          fill="none"
-          aria-hidden="true"
-          className="mb-3 text-[#1B4332]/70"
-        >
-          <path
-            d="M18 4C19.8 10.5 22.5 14.5 28 18C22.5 19.5 19.5 23 18 32C16.5 23 13.5 19.5 8 18C13.5 14.5 16.2 10.5 18 4Z"
-            stroke="currentColor"
-            strokeWidth="1.25"
-          />
-          <path
-            d="M18 4L18 32M11 11C14 13.5 16 16 18 18M25 11C22 13.5 20 16 18 18"
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeLinecap="round"
-          />
-        </svg>
+        <BotanicalMark className="mb-3 h-8 w-8 text-[#1B4332]/75" />
         <p className="font-serif text-base font-medium text-[#14281D]">
           {title || 'Budderfly Collection'}
         </p>

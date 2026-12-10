@@ -4,6 +4,7 @@
  */
 
 import { Check } from 'lucide-react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AtelierStory } from './components/AtelierStory';
 import { CollectionGrid } from './components/CollectionGrid';
@@ -24,6 +25,9 @@ const CheckoutModal = lazy(() =>
 );
 const DiscoverView = lazy(() =>
   import('./components/DiscoverView').then((m) => ({ default: m.DiscoverView }))
+);
+const PartnershipModal = lazy(() =>
+  import('./components/PartnershipModal').then((m) => ({ default: m.PartnershipModal }))
 );
 
 const STORAGE_KEYS = {
@@ -60,6 +64,7 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isPartnershipOpen, setIsPartnershipOpen] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -192,129 +197,158 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-[#141414]">
-      <Header
-        cartCount={cartCount}
-        showPromo={showPromo}
-        activeView={activeView}
-        activeCategory={activeCategory}
-        onDismissPromo={() => setShowPromo(false)}
-        onOpenBag={() => setIsBagOpen(true)}
-        onSelectCategory={setActiveCategory}
-        onSelectView={handleSelectView}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-white text-[#141414]">
+        <Header
+          cartCount={cartCount}
+          showPromo={showPromo}
+          activeView={activeView}
+          activeCategory={activeCategory}
+          onDismissPromo={() => setShowPromo(false)}
+          onOpenBag={() => setIsBagOpen(true)}
+          onSelectCategory={setActiveCategory}
+          onSelectView={handleSelectView}
+        />
 
-      <main>
-        {activeView === 'discover' ? (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-[1440px] px-4 py-24 text-center font-serif text-xl font-light text-[#141414] sm:px-10">
-                Loading Budderfly Collection Discover Editorial…
-              </div>
-            }
-          >
-            <DiscoverView
-              onReturnToShop={() => handleSelectView('shop')}
-              onOpenProductById={handleOpenProductById}
-            />
-          </Suspense>
-        ) : (
-          <>
-            <HeroCampaign
-              onExploreCollection={() => handleNavigateSection('collection')}
-              onOpenFeaturedProduct={handleOpenProductById}
-              onOpenDiscover={() => handleSelectView('discover')}
-            />
+        <main>
+          <AnimatePresence mode="wait">
+            {activeView === 'discover' ? (
+              <motion.div
+                key="discover-view"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Suspense
+                  fallback={
+                    <div className="mx-auto max-w-[1440px] px-4 py-24 text-center font-serif text-xl font-light text-[#141414] sm:px-10">
+                      Loading Budderfly Collection Discover…
+                    </div>
+                  }
+                >
+                  <DiscoverView
+                    onReturnToShop={() => handleSelectView('shop')}
+                    onOpenProductById={handleOpenProductById}
+                    onOpenPartnership={() => setIsPartnershipOpen(true)}
+                  />
+                </Suspense>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="shop-view"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <HeroCampaign
+                  onExploreCollection={() => handleNavigateSection('collection')}
+                  onOpenFeaturedProduct={handleOpenProductById}
+                  onOpenDiscover={() => handleSelectView('discover')}
+                />
 
-            <CollectionGrid
-              products={PRODUCTS}
-              activeCategory={activeCategory}
-              searchQuery={searchQuery}
-              sortBy={sortBy}
-              wishlist={wishlist}
-              onCategoryChange={setActiveCategory}
-              onSearchChange={setSearchQuery}
-              onSortChange={setSortBy}
-              onSelectProduct={setSelectedProduct}
-              onQuickAdd={(product) => handleAddToBag(product)}
+                <CollectionGrid
+                  products={PRODUCTS}
+                  activeCategory={activeCategory}
+                  searchQuery={searchQuery}
+                  sortBy={sortBy}
+                  wishlist={wishlist}
+                  onCategoryChange={setActiveCategory}
+                  onSearchChange={setSearchQuery}
+                  onSortChange={setSortBy}
+                  onSelectProduct={setSelectedProduct}
+                  onQuickAdd={(product) => handleAddToBag(product)}
+                  onToggleWishlist={handleToggleWishlist}
+                />
+
+                <AtelierStory
+                  onOpenProductById={handleOpenProductById}
+                  onOpenDiscover={() => handleSelectView('discover')}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
+
+        <Footer
+          recentOrders={recentOrders}
+          onSelectCategory={setActiveCategory}
+          onViewOrder={handleViewPastOrder}
+          onOpenDiscover={() => handleSelectView('discover')}
+          onReturnToShop={() => setActiveView('shop')}
+          onOpenPartnership={() => setIsPartnershipOpen(true)}
+        />
+
+        <Suspense fallback={null}>
+          {selectedProduct && (
+            <ProductDetailModal
+              product={selectedProduct}
+              isWishlisted={wishlist.includes(selectedProduct.id)}
+              onClose={() => setSelectedProduct(null)}
+              onAddToBag={handleAddToBag}
               onToggleWishlist={handleToggleWishlist}
+              onSelectProduct={setSelectedProduct}
             />
+          )}
 
-            <AtelierStory
-              onOpenProductById={handleOpenProductById}
-              onOpenDiscover={() => handleSelectView('discover')}
+          {isBagOpen && (
+            <BagDrawer
+              isOpen={isBagOpen}
+              items={cart}
+              onClose={() => setIsBagOpen(false)}
+              onUpdateQuantity={handleUpdateQuantity}
+              onRemoveItem={handleRemoveItem}
+              onAddComplementary={handleAddToBag}
+              onProceedToCheckout={handleProceedToCheckout}
             />
-          </>
-        )}
-      </main>
+          )}
 
-      <Footer
-        recentOrders={recentOrders}
-        onSelectCategory={setActiveCategory}
-        onViewOrder={handleViewPastOrder}
-        onOpenDiscover={() => handleSelectView('discover')}
-        onReturnToShop={() => setActiveView('shop')}
-      />
+          {isCheckoutOpen && (
+            <CheckoutModal
+              isOpen={isCheckoutOpen}
+              items={cart}
+              confirmedOrder={confirmedOrder}
+              onClose={() => {
+                setIsCheckoutOpen(false);
+                setConfirmedOrder(null);
+              }}
+              onCompleteOrder={handleCompleteOrder}
+            />
+          )}
 
-      <Suspense fallback={null}>
-        {selectedProduct && (
-          <ProductDetailModal
-            product={selectedProduct}
-            isWishlisted={wishlist.includes(selectedProduct.id)}
-            onClose={() => setSelectedProduct(null)}
-            onAddToBag={handleAddToBag}
-            onToggleWishlist={handleToggleWishlist}
-            onSelectProduct={setSelectedProduct}
-          />
-        )}
+          {isPartnershipOpen && (
+            <PartnershipModal
+              isOpen={isPartnershipOpen}
+              onClose={() => setIsPartnershipOpen(false)}
+            />
+          )}
+        </Suspense>
 
-        {isBagOpen && (
-          <BagDrawer
-            isOpen={isBagOpen}
-            items={cart}
-            onClose={() => setIsBagOpen(false)}
-            onUpdateQuantity={handleUpdateQuantity}
-            onRemoveItem={handleRemoveItem}
-            onAddComplementary={handleAddToBag}
-            onProceedToCheckout={handleProceedToCheckout}
-          />
-        )}
-
-        {isCheckoutOpen && (
-          <CheckoutModal
-            isOpen={isCheckoutOpen}
-            items={cart}
-            confirmedOrder={confirmedOrder}
-            onClose={() => {
-              setIsCheckoutOpen(false);
-              setConfirmedOrder(null);
-            }}
-            onCompleteOrder={handleCompleteOrder}
-          />
-        )}
-      </Suspense>
-
-      {/* Non-blocking Add-to-Bag Feedback Toast */}
-      {toastMessage && !isBagOpen && !isCheckoutOpen && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed right-4 bottom-4 z-40 flex items-center gap-3 border border-white/15 bg-[#102017] px-4 py-3 text-xs text-white shadow-lg sm:right-5 sm:bottom-5"
-        >
-          <Check className="h-4 w-4 shrink-0 text-[#C5A567]" aria-hidden="true" />
-          <span className="max-w-[210px] truncate sm:max-w-[260px]">{toastMessage}</span>
-          <button
-            type="button"
-            onClick={() => {
-              setToastMessage(null);
-              setIsBagOpen(true);
-            }}
-            className="shrink-0 border-b border-[#C5A567] pb-0.5 font-semibold tracking-[0.08em] text-[#C5A567] uppercase hover:text-white"
+        {/* Non-blocking Add-to-Bag Feedback Toast */}
+        {toastMessage && !isBagOpen && !isCheckoutOpen && (
+          <motion.div
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="fixed right-4 bottom-4 z-40 flex items-center gap-3 border border-white/15 bg-[#102017] px-4 py-3 text-xs text-white shadow-lg sm:right-5 sm:bottom-5"
           >
-            View Bag
-          </button>
-        </div>
-      )}
-    </div>
+            <Check className="h-4 w-4 shrink-0 text-[#C5A567]" aria-hidden="true" />
+            <span className="max-w-[210px] truncate sm:max-w-[260px]">{toastMessage}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setToastMessage(null);
+                setIsBagOpen(true);
+              }}
+              className="shrink-0 border-b border-[#C5A567] pb-0.5 font-semibold tracking-[0.08em] text-[#C5A567] uppercase hover:text-white"
+            >
+              View Bag
+            </button>
+          </motion.div>
+        )}
+      </div>
+    </MotionConfig>
   );
 }

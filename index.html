@@ -3,23 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Budderfly Collection — Homegrown Couture</title>
+    <title>Budderfly Collection — Homegrown Couture &amp; Luxury Apparel</title>
     <meta
       name="description"
-      content="Budderfly Collection — Homegrown Couture. Luxury organic cotton apparel and small-batch botanical fashion. Sustainable harvests, organic blends, Est. 2020."
+      content="Tailored organic cotton apparel, heavyweight fleece, and studio art prints made to order since 2020. Shop Launch Harvest or partner with Budderfly Collection."
     />
-    <meta property="og:title" content="Budderfly Collection — Homegrown Couture" />
+    <meta
+      name="keywords"
+      content="Budderfly Collection, Homegrown Couture, Eric Thomas, organic cotton apparel, heavyweight fleece, business casual streetwear, made to order fashion, sustainable clothing, corporate gifting apparel"
+    />
+    <meta name="author" content="Eric Thomas, Budderfly Collection" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" id="canonical-link" href="https://budderflycollection.com/" />
+
+    <!-- OpenGraph Social Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Budderfly Collection" />
+    <meta
+      property="og:title"
+      content="Budderfly Collection — Homegrown Couture &amp; Luxury Apparel"
+    />
     <meta
       property="og:description"
-      content="Budderfly Collection — Luxury organic cotton apparel and small-batch botanical fashion. Sustainable harvests, organic blends, Est. 2020."
+      content="Tailored organic cotton apparel, heavyweight fleece, and studio art prints made to order since 2020. Take 20% off Launch Harvest with code Harvest20."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/optimized/hero-lg.webp" />
+    <meta
+      property="og:image:alt"
+      content="Budderfly Collection — Homegrown Couture showroom banner featuring framed portraits and organic cotton garments"
+    />
+    <meta property="og:url" id="og-url" content="https://budderflycollection.com/" />
+
+    <!-- Twitter / X Social Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Budderfly Collection — Homegrown Couture &amp; Luxury Apparel"
+    />
+    <meta
+      name="twitter:description"
+      content="Tailored organic cotton apparel, heavyweight fleece, and studio art prints crafted on demand since 2020."
+    />
+    <meta name="twitter:image" content="/assets/optimized/hero-lg.webp" />
+
+    <!-- Critical Above-the-Fold Image Preloads -->
     <link
       rel="preload"
       as="image"
-      href="/assets/optimized/banner-lg.webp"
-      imagesrcset="/assets/optimized/banner-sm.webp 768w, /assets/optimized/banner-lg.webp 1361w"
+      href="/assets/optimized/hero-lg.webp"
+      imagesrcset="/assets/optimized/hero-sm.webp 792w, /assets/optimized/hero-lg.webp 1584w"
       imagesizes="100vw"
       fetchpriority="high"
     />
@@ -31,12 +63,171 @@
       imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
       fetchpriority="high"
     />
+
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Canonical & OpenGraph URL Hydration -->
+    <script>
+      (function () {
+        var url = window.location.origin + window.location.pathname;
+        var canonical = document.getElementById('canonical-link');
+        var ogUrl = document.getElementById('og-url');
+        if (canonical) canonical.setAttribute('href', url);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+      })();
+    </script>
+
+    <!-- Schema.org SEO & AEO Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ClothingStore",
+            "@id": "#organization",
+            "name": "Budderfly Collection",
+            "alternateName": "Homegrown Couture",
+            "description": "Budderfly Collection was founded at the intersection of plant culture, modern design, and subtle craftsmanship. Made-to-order tailored organic cotton apparel, heavyweight fleece, everyday accessories, and studio art prints.",
+            "foundingDate": "2020",
+            "founder": {
+              "@type": "Person",
+              "name": "Eric Thomas",
+              "jobTitle": "Owner"
+            },
+            "image": "/assets/optimized/hero-lg.webp",
+            "priceRange": "$85–$240",
+            "makesOffer": {
+              "@type": "Offer",
+              "name": "Launch Harvest 20% Off Promotion",
+              "description": "Use promo code Harvest20 at checkout for 20% off Launch Harvest apparel and enjoy Free Shipping on orders over $200."
+            }
+          },
+          {
+            "@type": "ItemList",
+            "name": "Budderfly Collection — Launch Harvest Archive",
+            "numberOfItems": 9,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "Product",
+                  "name": "Plant Manager Tailored Tee",
+                  "sku": "BC-TE-001",
+                  "category": "Signature Tees",
+                  "brand": { "@type": "Brand", "name": "Budderfly Collection" },
+                  "image": "/assets/optimized/16_681fca70-lg.webp",
+                  "description": "Structured 280gsm organic combed cotton jersey cut cleanly to layer under tailored blazers and outerwear.",
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "USD",
+                    "price": "95.00",
+                    "availability": "https://schema.org/InStock"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "Product",
+                  "name": "Sanctuary & Organic Fleece Capsule",
+                  "sku": "BC-FL-002",
+                  "category": "Heavyweight Fleece",
+                  "brand": { "@type": "Brand", "name": "Budderfly Collection" },
+                  "image": "/assets/optimized/20_75b4961f-lg.webp",
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "USD",
+                    "price": "195.00",
+                    "availability": "https://schema.org/InStock"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "Product",
+                  "name": "Nocturne Panther Gallery Hoodie",
+                  "sku": "BC-FL-003",
+                  "category": "Heavyweight Fleece",
+                  "brand": { "@type": "Brand", "name": "Budderfly Collection" },
+                  "image": "/assets/optimized/22_f3482366-lg.webp",
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "USD",
+                    "price": "210.00",
+                    "availability": "https://schema.org/InStock"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "Product",
+                  "name": "The 4:20 Atelier Timepiece Set",
+                  "sku": "BC-ST-004",
+                  "category": "Atelier Sets",
+                  "brand": { "@type": "Brand", "name": "Budderfly Collection" },
+                  "image": "/assets/optimized/24_1ef2b104-lg.webp",
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "USD",
+                    "price": "240.00",
+                    "availability": "https://schema.org/InStock"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What makes Budderfly Collection apparel distinct?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Founded by Eric Thomas in 2020, Budderfly Collection produces made-to-order tailored tees, 440–500gsm organic cotton fleece, everyday accessories, and studio art prints designed to move naturally between business casual offices, gallery visits, and weekend wear without loud logos."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does made-to-order manufacturing reduce waste?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every garment and print is produced on demand when ordered, eliminating unsold excess inventory, lowering water and textile waste, and ensuring each piece receives dedicated quality inspection."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Budderfly Collection accept corporate gifting and boutique wholesale partnerships?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Budderfly Collection partners with both Fortune 500 executive gifting programs and independent boutiques through flexible custom-volume made-to-order allocations, co-branded packaging options, and direct studio support."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What promotions and shipping benefits apply to Launch Harvest orders?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use code Harvest20 at checkout for 20% off Launch Harvest orders, and receive Free Shipping automatically on all orders over $200."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-white text-[#141414] antialiased selection:bg-[#102017] selection:text-white">
     <div id="root"></div>

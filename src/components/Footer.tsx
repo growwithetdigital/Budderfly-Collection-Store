@@ -8,6 +8,7 @@ interface FooterProps {
   onViewOrder: (order: OrderRecord) => void;
   onOpenDiscover: () => void;
   onReturnToShop: () => void;
+  onOpenPartnership: () => void;
 }
 
 export function Footer({
@@ -16,6 +17,7 @@ export function Footer({
   onViewOrder,
   onOpenDiscover,
   onReturnToShop,
+  onOpenPartnership,
 }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -118,12 +120,12 @@ export function Footer({
 
             <div>
               <p className="text-xs font-semibold tracking-[0.14em] text-[#C5A567] uppercase">
-                Client Concierge
+                Customer Care
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F4]/80">
                 <li>Free Shipping Over $200</li>
                 <li>Organic Care &amp; Washing</li>
-                <li>30-Day Atelier Exchange</li>
+                <li>30-Day Returns &amp; Exchanges</li>
                 <li>Pay on Delivery Available</li>
               </ul>
             </div>
@@ -160,7 +162,15 @@ export function Footer({
                     Eric Thomas · Owner
                   </button>
                 </li>
-                <li>Made to Order · Est. 2020</li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenPartnership}
+                    className="text-left hover:text-white"
+                  >
+                    Wholesale &amp; Corporate
+                  </button>
+                </li>
               </ul>
             </div>
           </div>

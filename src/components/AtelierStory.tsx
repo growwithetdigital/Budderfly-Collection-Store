@@ -1,4 +1,5 @@
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useRef } from 'react';
 import {
   ATELIER_LOOKBOOK,
@@ -6,6 +7,7 @@ import {
   CRAFT_PILLARS,
   FOUNDER_PROFILE,
 } from '../data/catalog';
+import { MotionCard3D } from './MotionCard3D';
 import { ResilientImage } from './ResilientImage';
 
 interface AtelierStoryProps {
@@ -34,7 +36,7 @@ export function AtelierStory({
       id="atelier"
       className="section-lazy border-t border-black/10 bg-white"
     >
-      {/* Part 1: RalphLauren.com Signature Horizontal Editorial Carousel */}
+      {/* Part 1: Signature Horizontal Editorial Carousel with 3D Perspective Depth */}
       <div className="border-b border-black/10 bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           <div className="flex items-end justify-between gap-6">
@@ -42,7 +44,7 @@ export function AtelierStory({
               className="font-serif text-2xl font-light tracking-[-0.01em] text-[#141414] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Explore our ateliers, craft stories, and signature looks
+              Explore our seasonal capsules, studio looks, and made-to-order craft
             </h2>
 
             {/* Split < | > Editorial Carousel Controls */}
@@ -75,64 +77,72 @@ export function AtelierStory({
             ref={railRef}
             className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:gap-5 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0"
           >
-            {ATELIER_LOOKBOOK.map((chapter) => (
-              <article
+            {ATELIER_LOOKBOOK.map((chapter, idx) => (
+              <motion.article
                 key={chapter.id}
-                className="group relative aspect-[3/4] w-[82vw] shrink-0 snap-start overflow-hidden bg-[#141414] sm:w-[46vw] lg:w-auto"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="w-[82vw] shrink-0 snap-start sm:w-[46vw] lg:w-auto"
               >
-                <button
-                  type="button"
-                  onClick={() => onOpenProductById(chapter.productId)}
-                  aria-label={`Shop ${chapter.title}`}
-                  className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
-                >
-                  <ResilientImage
-                    src={chapter.image.src}
-                    srcSm={chapter.image.srcSm}
-                    sizes="(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 24vw"
-                    alt={chapter.image.alt}
-                    focalPosition={chapter.image.focalPosition}
-                    hoverZoom
-                    title={chapter.title}
-                  />
-                </button>
-
-                {/* Measured Gradient Scrim for Guaranteed 4.5:1 White Text Contrast */}
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-                  aria-hidden="true"
-                />
-
-                {/* Bottom-Left Editorial Lockup (RalphLauren.com Signature Card Composition) */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                  <p className="text-[10px] font-medium tracking-[0.2em] text-white/80 uppercase">
-                    Budderfly Collection
-                  </p>
-                  <h3 className="mt-1.5 font-serif text-2xl leading-tight font-light text-white sm:text-[28px]">
-                    {chapter.title.replace(/^\d+\.\s*/, '')}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-white/80">
-                    {chapter.caption}
-                  </p>
-
-                  <div className="pointer-events-auto mt-4 flex flex-wrap items-center gap-5">
+                <MotionCard3D intensity={4}>
+                  <div className="group relative aspect-[3/4] w-full overflow-hidden bg-[#141414] shadow-[0_14px_34px_-18px_rgba(0,0,0,0.3)]">
                     <button
                       type="button"
                       onClick={() => onOpenProductById(chapter.productId)}
-                      className="border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
+                      aria-label={`Shop ${chapter.title}`}
+                      className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
                     >
-                      Shop Now
+                      <ResilientImage
+                        src={chapter.image.src}
+                        srcSm={chapter.image.srcSm}
+                        sizes="(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 24vw"
+                        alt={chapter.image.alt}
+                        focalPosition={chapter.image.focalPosition}
+                        hoverZoom
+                        title={chapter.title}
+                      />
                     </button>
-                    <button
-                      type="button"
-                      onClick={onOpenDiscover}
-                      className="border-b border-white/55 pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white/85 uppercase transition-colors hover:border-white hover:text-white"
-                    >
-                      Discover
-                    </button>
+
+                    {/* Measured Gradient Scrim for Guaranteed 4.5:1 White Text Contrast */}
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                      aria-hidden="true"
+                    />
+
+                    {/* Bottom-Left Editorial Lockup */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                      <p className="text-[10px] font-medium tracking-[0.2em] text-white/80 uppercase">
+                        Budderfly Collection
+                      </p>
+                      <h3 className="mt-1.5 font-serif text-2xl leading-tight font-light text-white sm:text-[28px]">
+                        {chapter.title.replace(/^\d+\.\s*/, '')}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-white/80">
+                        {chapter.caption}
+                      </p>
+
+                      <div className="pointer-events-auto mt-4 flex flex-wrap items-center gap-5">
+                        <button
+                          type="button"
+                          onClick={() => onOpenProductById(chapter.productId)}
+                          className="border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
+                        >
+                          Shop Now
+                        </button>
+                        <button
+                          type="button"
+                          onClick={onOpenDiscover}
+                          className="border-b border-white/55 pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white/85 uppercase transition-colors hover:border-white hover:text-white"
+                        >
+                          Discover
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </MotionCard3D>
+              </motion.article>
             ))}
           </div>
         </div>
@@ -142,7 +152,13 @@ export function AtelierStory({
       <div className="bg-[#F7F6F2] py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           {/* Our Story Split */}
-          <div className="grid grid-cols-1 gap-8 border-b border-black/10 pb-12 lg:grid-cols-12 lg:items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 gap-8 border-b border-black/10 pb-12 lg:grid-cols-12 lg:items-end"
+          >
             <div className="lg:col-span-7">
               <p className="text-[10px] font-medium tracking-[0.22em] text-[#9A7B3E] uppercase">
                 {BRAND_STORY.eyebrow}
@@ -163,33 +179,48 @@ export function AtelierStory({
                 {BRAND_STORY.paragraphs[1]}
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Craft & Production 3-Column Strip */}
           <div className="grid grid-cols-1 gap-8 border-b border-black/10 py-10 md:grid-cols-3 lg:gap-12">
-            {CRAFT_PILLARS.map((pillar) => (
-              <div key={pillar.index} className="space-y-2">
+            {CRAFT_PILLARS.map((pillar, idx) => (
+              <motion.div
+                key={pillar.index}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-2"
+              >
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-[#9A7B3E] uppercase">
                   {pillar.index} · {pillar.title}
                 </p>
                 <p className="text-sm leading-relaxed text-[#141414]/75">{pillar.description}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Owner & Founder Editorial Feature */}
-          <div className="mt-12 grid grid-cols-1 items-center gap-8 bg-[#102017] p-6 text-white sm:p-12 lg:grid-cols-12">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-12 grid grid-cols-1 items-center gap-8 bg-[#102017] p-6 text-white sm:p-12 lg:grid-cols-12"
+          >
             <div className="lg:col-span-3">
-              <div className="mx-auto aspect-[3/4] max-w-[240px] overflow-hidden border border-[#C5A567]/35 bg-[#0A140F] lg:mx-0">
-                <ResilientImage
-                  src={FOUNDER_PROFILE.image.src}
-                  srcSm={FOUNDER_PROFILE.image.srcSm}
-                  sizes="(max-width: 1024px) 240px, 22vw"
-                  alt={FOUNDER_PROFILE.image.alt}
-                  focalPosition={FOUNDER_PROFILE.image.focalPosition}
-                  title={FOUNDER_PROFILE.name}
-                />
-              </div>
+              <MotionCard3D intensity={3.5}>
+                <div className="mx-auto aspect-[3/4] max-w-[240px] overflow-hidden border border-[#C5A567]/35 bg-[#0A140F] lg:mx-0">
+                  <ResilientImage
+                    src={FOUNDER_PROFILE.image.src}
+                    srcSm={FOUNDER_PROFILE.image.srcSm}
+                    sizes="(max-width: 1024px) 240px, 22vw"
+                    alt={FOUNDER_PROFILE.image.alt}
+                    focalPosition={FOUNDER_PROFILE.image.focalPosition}
+                    title={FOUNDER_PROFILE.name}
+                  />
+                </div>
+              </MotionCard3D>
             </div>
 
             <div className="lg:col-span-9">
@@ -218,12 +249,12 @@ export function AtelierStory({
                   onClick={onOpenDiscover}
                   className="inline-flex w-fit items-center gap-2 border-b border-white pb-1 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
                 >
-                  <span>Open Discover Journal</span>
+                  <span>Read Full Story &amp; Partnerships</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

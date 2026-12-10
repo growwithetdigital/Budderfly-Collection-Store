@@ -1,6 +1,8 @@
 import { Heart, Search, SlidersHorizontal } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useMemo } from 'react';
 import { CategoryFilter, Product, SortOption } from '../types/store';
+import { MotionCard3D } from './MotionCard3D';
 import { ResilientImage } from './ResilientImage';
 
 interface CollectionGridProps {
@@ -70,7 +72,7 @@ export function CollectionGrid({
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <p className="text-[10px] font-medium tracking-[0.22em] text-[#9A7B3E] uppercase">
-                Launch Harvest Archive · {filteredProducts.length} Pieces
+                Launch Harvest Lineup · {filteredProducts.length} Pieces
               </p>
               <h2
                 className="mt-2 font-serif text-3xl font-light tracking-[-0.01em] text-[#141414] sm:text-4xl"
@@ -108,7 +110,7 @@ export function CollectionGrid({
                   onChange={(e) => onSortChange(e.target.value as SortOption)}
                   className="min-h-[40px] appearance-none border-b border-black/20 bg-transparent pr-4 pl-6 text-xs font-medium text-[#141414] focus:border-[#141414] focus:outline-none"
                 >
-                  <option value="curated">Curated Order</option>
+                  <option value="curated">Recommended Order</option>
                   <option value="price-asc">Price: Low to High</option>
                   <option value="price-desc">Price: High to Low</option>
                 </select>
@@ -151,7 +153,7 @@ export function CollectionGrid({
               No garments match your current selection.
             </p>
             <p className="mt-2 text-sm text-[#141414]/65">
-              Reset your filters to explore our full organic cotton archive.
+              Reset your filters to explore our complete organic cotton collection.
             </p>
             <button
               type="button"
@@ -171,67 +173,77 @@ export function CollectionGrid({
               const isWishlisted = wishlist.includes(product.id);
 
               return (
-                <article
+                <motion.article
                   key={product.id}
+                  initial={index < 3 ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: 0.48,
+                    delay: Math.min((index % 3) * 0.06, 0.16),
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className="group flex flex-col justify-between"
                 >
                   <div>
-                    {/* Studio Portrait Plate — Plant Manager in blazer leads at index 0 */}
-                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F5F4F0]">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProduct(product)}
-                        className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
-                        aria-label={`View details for ${product.name}`}
-                      >
-                        <ResilientImage
-                          src={primaryImage.src}
-                          srcSm={primaryImage.srcSm}
-                          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                          alt={primaryImage.alt}
-                          focalPosition={primaryImage.focalPosition}
-                          hoverZoom
-                          priority={index < 3}
-                          title={product.name}
-                        />
-                      </button>
-
-                      {/* Minimalist Save Icon */}
-                      <button
-                        type="button"
-                        onClick={() => onToggleWishlist(product.id)}
-                        aria-label={
-                          isWishlisted
-                            ? `Remove ${product.name} from saved pieces`
-                            : `Save ${product.name} to wishlist`
-                        }
-                        className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center bg-white/85 text-[#141414] backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
-                      >
-                        <Heart
-                          className={`h-4 w-4 stroke-[1.5] ${
-                            isWishlisted ? 'fill-[#102017] text-[#102017]' : ''
-                          }`}
-                        />
-                      </button>
-
-                      {/* Translucent Hover Quick-Shop Bar (Desktop Luxury Reveal) */}
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 grid-cols-2 divide-x divide-black/10 border-t border-black/10 bg-white/92 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 lg:grid">
+                    {/* 3D Perspective Studio Portrait Plate — Plant Manager in blazer leads at index 0 */}
+                    <MotionCard3D intensity={3.2}>
+                      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F5F4F0] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.22)]">
                         <button
                           type="button"
                           onClick={() => onSelectProduct(product)}
-                          className="min-h-[42px] px-3 py-2 text-[10px] font-medium tracking-[0.16em] text-[#141414] uppercase transition-colors hover:bg-[#F5F4F0]"
+                          className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
+                          aria-label={`View details for ${product.name}`}
                         >
-                          Quick View
+                          <ResilientImage
+                            src={primaryImage.src}
+                            srcSm={primaryImage.srcSm}
+                            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                            alt={primaryImage.alt}
+                            focalPosition={primaryImage.focalPosition}
+                            hoverZoom
+                            priority={index < 3}
+                            title={product.name}
+                          />
                         </button>
+
+                        {/* Minimalist Save Icon */}
                         <button
                           type="button"
-                          onClick={() => onQuickAdd(product)}
-                          className="min-h-[42px] bg-[#102017] px-3 py-2 text-[10px] font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+                          onClick={() => onToggleWishlist(product.id)}
+                          aria-label={
+                            isWishlisted
+                              ? `Remove ${product.name} from saved pieces`
+                              : `Save ${product.name} to wishlist`
+                          }
+                          className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center bg-white/85 text-[#141414] backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
                         >
-                          Add to Bag
+                          <Heart
+                            className={`h-4 w-4 stroke-[1.5] ${
+                              isWishlisted ? 'fill-[#102017] text-[#102017]' : ''
+                            }`}
+                          />
                         </button>
+
+                        {/* Translucent Hover Quick-Shop Bar */}
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 grid-cols-2 divide-x divide-black/10 border-t border-black/10 bg-white/92 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 lg:grid">
+                          <button
+                            type="button"
+                            onClick={() => onSelectProduct(product)}
+                            className="min-h-[42px] px-3 py-2 text-[10px] font-medium tracking-[0.16em] text-[#141414] uppercase transition-colors hover:bg-[#F5F4F0]"
+                          >
+                            Quick View
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onQuickAdd(product)}
+                            className="min-h-[42px] bg-[#102017] px-3 py-2 text-[10px] font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+                          >
+                            Add to Bag
+                          </button>
+                        </div>
                       </div>
-                    </div>
+                    </MotionCard3D>
 
                     {/* Unboxed Luxury Metadata */}
                     <div className="mt-4">
@@ -295,7 +307,7 @@ export function CollectionGrid({
                       </button>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>

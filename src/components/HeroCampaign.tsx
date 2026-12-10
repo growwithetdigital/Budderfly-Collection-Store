@@ -1,3 +1,5 @@
+import { motion, useScroll, useTransform } from 'motion/react';
+import { useRef } from 'react';
 import { STORE_BANNER_MEDIA } from '../data/catalog';
 
 interface HeroCampaignProps {
@@ -11,16 +13,29 @@ export function HeroCampaign({
   onOpenFeaturedProduct,
   onOpenDiscover,
 }: HeroCampaignProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const plateY = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
+
   return (
-    <section id="top" className="border-b border-black/10 bg-white">
-      {/* Full-Bleed Store Banner Plate */}
-      <div className="border-b border-black/8 bg-[#F5F4F0]">
+    <section ref={heroRef} id="top" className="border-b border-black/10 bg-white">
+      {/* Full-Bleed Showroom Hero Plate — True 1584:672 Ratio (Zero Cropping) */}
+      <div className="overflow-hidden border-b border-black/8 bg-[#EFECE5]">
         <div className="mx-auto max-w-[1440px]">
-          <div className="relative aspect-[4/1] w-full overflow-hidden sm:aspect-[4.6/1]">
+          <motion.div
+            initial={{ opacity: 0.94, scale: 1.015 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            style={{ y: plateY }}
+            className="relative aspect-[1584/672] w-full overflow-hidden will-change-transform"
+          >
             <img
               src={STORE_BANNER_MEDIA.srcSm}
-              srcSet={`${STORE_BANNER_MEDIA.srcSm} 768w, ${STORE_BANNER_MEDIA.src} 1361w`}
-              sizes="100vw"
+              srcSet={`${STORE_BANNER_MEDIA.srcSm} 792w, ${STORE_BANNER_MEDIA.src} 1584w`}
+              sizes="(max-width: 1440px) 100vw, 1440px"
               alt={STORE_BANNER_MEDIA.alt}
               referrerPolicy="no-referrer"
               loading="eager"
@@ -28,7 +43,7 @@ export function HeroCampaign({
               fetchPriority="high"
               className="h-full w-full object-cover object-center"
             />
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -59,22 +74,27 @@ export function HeroCampaign({
         </div>
       </div>
 
-      {/* Centered Editorial Campaign Lockup (RalphLauren.com Signature Composition) */}
-      <div className="bg-[#102017] px-4 py-8 text-center text-white sm:px-10 sm:py-11">
-        <div className="mx-auto max-w-3xl">
+      {/* Centered Editorial Campaign Lockup */}
+      <div className="bg-[#102017] px-4 py-7 text-center text-white sm:px-10 sm:py-10">
+        <motion.div
+          initial={{ opacity: 0.85, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto max-w-3xl"
+        >
           <p className="text-[10px] font-medium tracking-[0.26em] text-[#C5A567] uppercase">
             Launch Harvest · 2026
           </p>
 
           <h1
-            className="mt-2.5 font-serif text-3xl leading-[1.08] font-light tracking-[-0.01em] text-white sm:text-5xl"
+            className="mt-2 font-serif text-3xl leading-[1.08] font-light tracking-[-0.01em] text-white sm:text-5xl"
             style={{ textWrap: 'balance' }}
           >
-            Homegrown Couture, Tailored in Organic Cotton
+            Tailored Organic Cotton &amp; Heavyweight Fleece
           </h1>
 
           {/* Signature Minimalist Underlined Links */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             <button
               type="button"
               onClick={onExploreCollection}
@@ -98,12 +118,12 @@ export function HeroCampaign({
             </button>
           </div>
 
-          <p className="mt-4 text-xs tracking-[0.03em] text-white/65">
+          <p className="mt-4 text-xs tracking-[0.03em] text-white/70">
             20% off Launch Harvest with code{' '}
             <strong className="font-medium text-white">Harvest20</strong> · Free Shipping over
             $200
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

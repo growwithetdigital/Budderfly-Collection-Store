@@ -1,4 +1,5 @@
 import { CheckCircle2, CreditCard, Lock, Package, ShieldCheck, Truck, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { FormEvent, useEffect, useState } from 'react';
 import { getProductById } from '../data/catalog';
 import {
@@ -167,7 +168,12 @@ export function CheckoutModal({
       aria-modal="true"
       aria-label="Budderfly Collection Concierge Checkout"
     >
-      <div className="relative flex max-h-[100dvh] w-full max-w-[1080px] flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[94vh]">
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.99 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className="relative flex max-h-[100dvh] w-full max-w-[1080px] flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[94vh]"
+      >
         {/* Top Bar */}
         <div className="flex items-center justify-between border-b border-black/10 bg-white px-5 py-4 sm:px-10">
           <div className="flex items-center gap-2.5 sm:gap-3">
@@ -177,7 +183,7 @@ export function CheckoutModal({
             <span className="text-xs text-[#141414]/45">·</span>
             <span className="flex items-center gap-1.5 text-xs font-medium tracking-[0.08em] text-[#141414]/70 uppercase">
               <Lock className="h-3.5 w-3.5 text-[#1B4332]" aria-hidden="true" />
-              <span className="hidden sm:inline">Concierge Checkout</span>
+              <span className="hidden sm:inline">Secure Checkout</span>
               <span className="sm:hidden">Checkout</span>
             </span>
           </div>
@@ -344,10 +350,10 @@ export function CheckoutModal({
                 </div>
               )}
 
-              {/* 1. Client Delivery Details */}
+              {/* 1. Shipping Details */}
               <section>
                 <h2 className="font-serif text-2xl font-medium text-[#14281D]">
-                  01. Client Delivery Details
+                  01. Shipping Details
                 </h2>
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="sm:col-span-2">
@@ -486,13 +492,13 @@ export function CheckoutModal({
               {/* 3. Payment Method */}
               <section className="border-t border-[#14281D]/12 pt-7">
                 <h2 className="font-serif text-2xl font-medium text-[#14281D]">
-                  03. Settlement Preference
+                  03. Payment Method
                 </h2>
 
                 <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                   {(
                     [
-                      { id: 'card' as PaymentMethod, label: 'Luxury Card', icon: CreditCard },
+                      { id: 'card' as PaymentMethod, label: 'Credit or Debit Card', icon: CreditCard },
                       { id: 'express' as PaymentMethod, label: 'Express Pay', icon: ShieldCheck },
                       { id: 'cod' as PaymentMethod, label: 'Pay on Delivery', icon: Truck },
                     ] as const
@@ -707,7 +713,7 @@ export function CheckoutModal({
             </aside>
           </form>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

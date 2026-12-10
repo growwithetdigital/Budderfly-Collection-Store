@@ -1,21 +1,27 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import {
   ATELIER_LOOKBOOK,
   BRAND_STORY,
   CRAFT_PILLARS,
   FOUNDER_PROFILE,
   STORE_BANNER_MEDIA,
+  TRADE_FAQS,
 } from '../data/catalog';
+import { BotanicalMark } from './BotanicalMark';
+import { MotionCard3D } from './MotionCard3D';
 import { ResilientImage } from './ResilientImage';
 
 interface DiscoverViewProps {
   onReturnToShop: () => void;
   onOpenProductById: (productId: string) => void;
+  onOpenPartnership: () => void;
 }
 
 export function DiscoverView({
   onReturnToShop,
   onOpenProductById,
+  onOpenPartnership,
 }: DiscoverViewProps) {
   const scrollToChapter = (id: string) => {
     const el = document.getElementById(id);
@@ -65,10 +71,10 @@ export function DiscoverView({
             </button>
             <button
               type="button"
-              onClick={() => scrollToChapter('discover-lookbook')}
+              onClick={() => scrollToChapter('discover-partnerships')}
               className="transition-colors hover:text-[#141414]"
             >
-              04 · Lookbook
+              04 · Trade &amp; FAQ
             </button>
           </nav>
         </div>
@@ -79,8 +85,9 @@ export function DiscoverView({
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <p className="text-[10px] font-medium tracking-[0.22em] text-[#9A7B3E] uppercase">
-                World of Budderfly Collection · Discover
+              <p className="inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.22em] text-[#9A7B3E] uppercase">
+                <BotanicalMark className="h-3.5 w-3.5 text-[#1B4332]" />
+                <span>World of Budderfly Collection · Discover</span>
               </p>
               <h1
                 className="mt-4 font-serif text-4xl leading-[1.06] font-light tracking-[-0.015em] text-[#141414] sm:text-5xl lg:text-6xl"
@@ -92,30 +99,39 @@ export function DiscoverView({
 
             <div className="border-t border-black/10 pt-5 lg:col-span-4 lg:border-t-0 lg:pt-0">
               <p className="text-[11px] font-semibold tracking-[0.16em] text-[#141414] uppercase">
-                Atelier Journal · Issue No. 01
+                House Journal · Issue No. 01
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-[#141414]/75">
-                Inside the craft philosophy, made-to-order discipline, and founder vision guiding
-                every Budderfly Collection release.
+                How homegrown roots, heavyweight organic textiles, and made-to-order discipline
+                shape every Budderfly Collection garment and print.
               </p>
-              <button
-                type="button"
-                onClick={onReturnToShop}
-                className="mt-5 inline-flex items-center gap-2 border-b border-[#141414] pb-1 text-[11px] font-semibold tracking-[0.16em] text-[#141414] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
-              >
-                <span>Shop Launch Harvest</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+              <div className="mt-5 flex flex-wrap items-center gap-6">
+                <button
+                  type="button"
+                  onClick={onReturnToShop}
+                  className="inline-flex items-center gap-2 border-b border-[#141414] pb-1 text-[11px] font-semibold tracking-[0.16em] text-[#141414] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+                >
+                  <span>Shop Launch Harvest</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenPartnership}
+                  className="border-b border-black/30 pb-1 text-[11px] font-medium tracking-[0.16em] text-[#141414]/75 uppercase transition-colors hover:border-[#141414] hover:text-[#141414]"
+                >
+                  Wholesale &amp; Gifting
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Framed Heritage Banner Plate */}
-          <div className="mt-12 border border-black/10 bg-[#F5F4F0]">
-            <div className="aspect-[4/1] w-full overflow-hidden sm:aspect-[4.6/1]">
+          {/* Framed Showroom Hero Plate — True 1584:672 Ratio */}
+          <div className="mt-12 border border-black/10 bg-[#EFECE5]">
+            <div className="aspect-[1584/672] w-full overflow-hidden">
               <img
                 src={STORE_BANNER_MEDIA.srcSm}
-                srcSet={`${STORE_BANNER_MEDIA.srcSm} 768w, ${STORE_BANNER_MEDIA.src} 1361w`}
-                sizes="100vw"
+                srcSet={`${STORE_BANNER_MEDIA.srcSm} 792w, ${STORE_BANNER_MEDIA.src} 1584w`}
+                sizes="(max-width: 1440px) 100vw, 1440px"
                 alt={STORE_BANNER_MEDIA.alt}
                 referrerPolicy="no-referrer"
                 loading="eager"
@@ -133,7 +149,13 @@ export function DiscoverView({
         className="border-b border-black/10 bg-white py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 gap-12 lg:grid-cols-12"
+          >
             <div className="lg:col-span-4">
               <p className="font-serif text-4xl font-light text-[#C5A567]">01</p>
               <p className="mt-2 text-[11px] font-semibold tracking-[0.18em] text-[#141414] uppercase">
@@ -157,17 +179,17 @@ export function DiscoverView({
 
                 <div className="border border-black/10 bg-[#F7F6F2] p-5 sm:col-span-5">
                   <p className="text-[11px] font-semibold tracking-[0.15em] text-[#9A7B3E] uppercase">
-                    House Ethos
+                    Design Standards
                   </p>
                   <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#141414]/80">
                     <li>Restraint over loud logos</li>
                     <li>Office hours to weekend leisure</li>
-                    <li>Small-batch Launch Harvest releases</li>
+                    <li>Small-batch Launch Harvest drops</li>
                   </ul>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -190,15 +212,19 @@ export function DiscoverView({
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#141414]/70">
-              Three foundational standards govern every Budderfly Collection garment and studio
+              Three foundational commitments govern every Budderfly Collection garment and studio
               print from sketch to parcel.
             </p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-10">
-            {CRAFT_PILLARS.map((pillar) => (
-              <div
+            {CRAFT_PILLARS.map((pillar, idx) => (
+              <motion.div
                 key={pillar.index}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.48, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-col justify-between border-t border-black/25 bg-white p-7 sm:p-9"
               >
                 <div>
@@ -219,7 +245,7 @@ export function DiscoverView({
                 </div>
 
                 <div className="mt-8 h-px w-full bg-black/10" />
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -234,19 +260,21 @@ export function DiscoverView({
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Founder Portrait Frame */}
             <div className="lg:col-span-5">
-              <div className="border border-[#C5A567]/35 bg-[#162B1F] p-3 sm:p-4">
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[#0A140F]">
-                  <ResilientImage
-                    src={FOUNDER_PROFILE.image.src}
-                    srcSm={FOUNDER_PROFILE.image.srcSm}
-                    sizes="(max-width: 1024px) 90vw, 38vw"
-                    alt={FOUNDER_PROFILE.image.alt}
-                    focalPosition={FOUNDER_PROFILE.image.focalPosition}
-                    priority
-                    title={FOUNDER_PROFILE.name}
-                  />
+              <MotionCard3D intensity={3.5}>
+                <div className="border border-[#C5A567]/35 bg-[#162B1F] p-3 sm:p-4">
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#0A140F]">
+                    <ResilientImage
+                      src={FOUNDER_PROFILE.image.src}
+                      srcSm={FOUNDER_PROFILE.image.srcSm}
+                      sizes="(max-width: 1024px) 90vw, 38vw"
+                      alt={FOUNDER_PROFILE.image.alt}
+                      focalPosition={FOUNDER_PROFILE.image.focalPosition}
+                      priority
+                      title={FOUNDER_PROFILE.name}
+                    />
+                  </div>
                 </div>
-              </div>
+              </MotionCard3D>
               <div className="mt-3 flex items-center justify-between text-[11px] tracking-[0.14em] text-white/65 uppercase">
                 <span>{FOUNDER_PROFILE.name}</span>
                 <span>{FOUNDER_PROFILE.role} · Est. 2020</span>
@@ -280,9 +308,9 @@ export function DiscoverView({
 
               <div className="mt-10 border-t border-white/15 pt-8">
                 <p className="max-w-xl text-sm leading-relaxed text-white/78">
-                  Built as a Black-owned luxury botanical house, Budderfly Collection elevates
-                  organic cotton tailoring and heavyweight fleece with timeless proportion—honoring
-                  sustainable heritage in every stitch.
+                  As a Black-owned apparel and art house, Budderfly Collection brings disciplined
+                  organic cotton tailoring and heavyweight fleece to corporate leaders, neighborhood
+                  shops, and collectors alike.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-7">
@@ -308,10 +336,10 @@ export function DiscoverView({
         </div>
       </section>
 
-      {/* Chapter 04 — Campaign Lookbook Folio (RalphLauren.com Overlaid Editorial Cards) */}
+      {/* Chapter 04 — Campaign Lookbook Folio */}
       <section
         id="discover-lookbook"
-        className="section-lazy border-t border-black/10 bg-white py-16 sm:py-24"
+        className="section-lazy border-b border-black/10 bg-white py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           <div className="flex flex-col justify-between gap-6 border-b border-black/10 pb-8 sm:flex-row sm:items-end">
@@ -320,7 +348,7 @@ export function DiscoverView({
                 04 · Launch Harvest Folio
               </p>
               <h2 className="mt-2 font-serif text-3xl font-light text-[#141414] sm:text-5xl">
-                From Studio to Gallery
+                From Office Hours to Gallery Nights
               </h2>
             </div>
 
@@ -336,52 +364,95 @@ export function DiscoverView({
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ATELIER_LOOKBOOK.map((chapter) => (
-              <article
-                key={chapter.id}
-                className="group relative aspect-[3/4] overflow-hidden bg-[#141414]"
-              >
-                <button
-                  type="button"
-                  onClick={() => onOpenProductById(chapter.productId)}
-                  className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
-                >
-                  <ResilientImage
-                    src={chapter.image.src}
-                    srcSm={chapter.image.srcSm}
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
-                    alt={chapter.image.alt}
-                    focalPosition={chapter.image.focalPosition}
-                    hoverZoom
-                    title={chapter.title}
-                  />
-                </button>
-
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-                  aria-hidden="true"
-                />
-
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6">
-                  <p className="text-[10px] font-medium tracking-[0.2em] text-white/80 uppercase">
-                    Budderfly Collection
-                  </p>
-                  <h3 className="mt-1.5 font-serif text-2xl font-light text-white">
-                    {chapter.title.replace(/^\d+\.\s*/, '')}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-white/80">
-                    {chapter.caption}
-                  </p>
-
+              <MotionCard3D key={chapter.id} intensity={4}>
+                <article className="group relative aspect-[3/4] overflow-hidden bg-[#141414]">
                   <button
                     type="button"
                     onClick={() => onOpenProductById(chapter.productId)}
-                    className="pointer-events-auto mt-4 inline-flex border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
+                    className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
                   >
-                    Shop Now
+                    <ResilientImage
+                      src={chapter.image.src}
+                      srcSm={chapter.image.srcSm}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
+                      alt={chapter.image.alt}
+                      focalPosition={chapter.image.focalPosition}
+                      hoverZoom
+                      title={chapter.title}
+                    />
                   </button>
-                </div>
-              </article>
+
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                    aria-hidden="true"
+                  />
+
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6">
+                    <p className="text-[10px] font-medium tracking-[0.2em] text-white/80 uppercase">
+                      Budderfly Collection
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-2xl font-light text-white">
+                      {chapter.title.replace(/^\d+\.\s*/, '')}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-white/80">
+                      {chapter.caption}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => onOpenProductById(chapter.productId)}
+                      className="pointer-events-auto mt-4 inline-flex border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
+                    >
+                      Shop Now
+                    </button>
+                  </div>
+                </article>
+              </MotionCard3D>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Chapter 05 — Trade Partnerships & AEO Answer Hub */}
+      <section id="discover-partnerships" className="bg-[#F7F6F2] py-16 sm:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="text-[10px] font-medium tracking-[0.2em] text-[#9A7B3E] uppercase">
+                Partnerships &amp; Frequently Asked Questions
+              </p>
+              <h2
+                className="mt-3 font-serif text-3xl font-light text-[#141414] sm:text-4xl"
+                style={{ textWrap: 'balance' }}
+              >
+                Built for Enterprise Gifting &amp; Independent Retailers
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#141414]/75">
+                Whether you represent a Fortune 500 hospitality or corporate gifting program or a
+                family-owned neighborhood shop, we tailor volume allocations on demand with zero
+                dead inventory.
+              </p>
+
+              <button
+                type="button"
+                onClick={onOpenPartnership}
+                className="mt-6 inline-flex min-h-[44px] items-center gap-2 bg-[#102017] px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+              >
+                <span>Inquire About Wholesale &amp; Corporate Gifting</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="divide-y divide-black/10 border-t border-b border-black/10 lg:col-span-7">
+              {TRADE_FAQS.map((item) => (
+                <div key={item.question} className="py-6">
+                  <h3 className="font-serif text-2xl font-normal text-[#141414]">
+                    {item.question}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">{item.answer}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

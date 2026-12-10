@@ -1,6 +1,8 @@
-import { ArrowRight, Minus, Plus, ShoppingBag, Sparkles, Trash2, X } from 'lucide-react';
+import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { getComplementaryProducts, getProductById } from '../data/catalog';
 import { CartItem, Product } from '../types/store';
+import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
 
 interface BagDrawerProps {
@@ -49,7 +51,10 @@ export function BagDrawer({
       aria-label="Budderfly Collection Shopping Bag"
       onClick={onClose}
     >
-      <div
+      <motion.div
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         className="flex h-full w-full max-w-[460px] flex-col bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -184,11 +189,11 @@ export function BagDrawer({
           {recommended.length > 0 && (
             <div className="mt-8 border-t border-[#14281D]/15 pt-6">
               <div className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] text-[#9A7B3E] uppercase">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <BotanicalMark className="h-3.5 w-3.5 text-[#1B4332]" />
                 <span>Recommended Complementary Pieces</span>
               </div>
               <p className="mt-1 text-xs text-[#141414]/65">
-                Curated pairings styled to harmonize with your selection.
+                Handpicked garments designed to pair effortlessly with your bag.
               </p>
 
               <div className="mt-4 space-y-3">
@@ -249,11 +254,11 @@ export function BagDrawer({
             onClick={onProceedToCheckout}
             className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527] disabled:cursor-not-allowed disabled:bg-[#102017]/35"
           >
-            <span>Seamless Checkout</span>
+            <span>Proceed to Checkout</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

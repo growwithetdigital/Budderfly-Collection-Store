@@ -1,9 +1,9 @@
 import { Product } from '../types/store';
 
 export const STORE_BANNER_MEDIA = {
-  src: '/assets/optimized/banner-lg.webp',
-  srcSm: '/assets/optimized/banner-sm.webp',
-  alt: 'Budderfly Collection — Homegrown Couture, Sustainable Harvests, Organic Blends, Est. 2020',
+  src: '/assets/optimized/hero-lg.webp',
+  srcSm: '/assets/optimized/hero-sm.webp',
+  alt: 'Budderfly Collection — Homegrown Couture showroom wall featuring framed tailored portraits, hanging ivy, and organic cotton garments on a brass rack, Est. 2020',
 };
 
 export const BRAND_STORY = {
@@ -49,6 +49,29 @@ export const FOUNDER_PROFILE = {
   },
 };
 
+export const TRADE_FAQS = [
+  {
+    question: 'What makes Budderfly Collection garments stand apart?',
+    answer:
+      'Every piece is cut from substantial 245–500 GSM organic cotton and brushed fleece, finished with subtle botanical graphics and structured collars that hold their shape under blazers or worn solo.',
+  },
+  {
+    question: 'How does your made-to-order production work?',
+    answer:
+      'Instead of overproducing seasonal stock that goes to waste, each garment and print is produced on demand when you order—keeping quality consistent while reducing surplus inventory.',
+  },
+  {
+    question: 'Do you partner with corporate gifting teams and independent shops?',
+    answer:
+      'Yes. We supply both Fortune 500 executive gifting programs and local brick-and-mortar boutiques with curated bulk allocations, custom gift packaging, and direct studio account support.',
+  },
+  {
+    question: 'How do I claim Launch Harvest savings and Free Shipping?',
+    answer:
+      'Enter code Harvest20 at checkout to receive 20% off your Launch Harvest order. Standard orders over $200 automatically qualify for Free Shipping.',
+  },
+];
+
 // Strictly unique model photography:
 // Catalog (9 pieces) + Atelier Lookbook (4 chapters) = all 13 garment mockups used exactly once.
 // Plant Manager in the blazer (16_681fca70) leads the catalog as the very first model seen.
@@ -63,10 +86,10 @@ export const PRODUCTS: Product[] = [
     price: 95,
     tag: 'Launch Feature',
     description:
-      'Cut for structured layering beneath tailored houndstooth or wool outerwear. Features Budderfly Collection serif typography paired with our signature emerald botanical crest.',
+      'Tailored to sit cleanly beneath houndstooth, wool, or linen jackets. Pairs crisp serif lettering with our emerald botanical emblem on substantial combed jersey.',
     fabricSpec: '100% GOTS-Certified Organic Combed Cotton · 280 GSM Heavy Jersey',
-    originNote: 'Small-batch harvest textile, enzyme-washed for a dry luxury drape.',
-    fitNote: 'Tailored Atelier Fit — true to size with structured collar ribbing.',
+    originNote: 'Enzyme-washed heavyweight cotton milled for a structured, dry hand-feel.',
+    fitNote: 'Tailored Fit — clean shoulder seam and ribbed collar that stays flat under suiting.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Chalk Ivory', hex: '#F6F4EE' },
@@ -81,7 +104,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['heritage-sanctuary-fleece', 'nocturne-panther-hoodie', 'atelier-timepiece-set'],
-    stylingNote: 'Layer beneath structured tailoring or pair with our Launch Harvest heavyweight fleece.',
+    stylingNote: 'Wear beneath an unstructured blazer by day or pair with heavyweight fleece off duty.',
   },
   {
     id: 'heritage-sanctuary-fleece',
@@ -93,10 +116,10 @@ export const PRODUCTS: Product[] = [
     price: 195,
     tag: 'Signature Piece',
     description:
-      'Equestrian-inspired restraint meets sustainable botanical culture. Available in Warm Sand Organic script or Onyx Black Savanna Elephant gallery print on heavyweight brushed fleece.',
+      'Heavy brushed cotton fleece crafted for cool mornings and studio travel. Offered in Warm Sand with our signature Organic crest or Onyx Black with the Savanna Elephant fine-art plate.',
     fabricSpec: '100% Organic Ring-Spun Cotton Fleece · 480 GSM',
-    originNote: 'Botanical mineral dye process preserving natural cotton loft.',
-    fitNote: 'Relaxed Estate Fit — clean structured drape.',
+    originNote: 'Mineral-dyed heavyweight fleece finished to keep its loft wash after wash.',
+    fitNote: 'Relaxed Fit — roomy through the chest with structured cuffs and hem.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Warm Sand (Organic)', hex: '#CBB89D' },
@@ -111,7 +134,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['plant-manager-tee', 'nocturne-panther-hoodie', 'atelier-timepiece-set'],
-    stylingNote: 'Style with heavyweight fleece trousers or layer over the Plant Manager Tailored Tee.',
+    stylingNote: 'Layer over the Plant Manager Tailored Tee or match with heavyweight fleece bottoms.',
   },
   {
     id: 'nocturne-panther-hoodie',
@@ -123,10 +146,10 @@ export const PRODUCTS: Product[] = [
     price: 210,
     tag: 'Gallery Edition',
     description:
-      'A collector-grade gallery plate screen-printed on jet-black brushed cotton. Features a nocturnal panther resting beneath moonlit branches illuminated by the emerald Budderfly Collection leaf.',
+      'Fine-art monochrome illustration screen-printed on deep onyx brushed cotton. Depicts a panther beneath moonlit branches illuminated by a single emerald botanical leaf.',
     fabricSpec: '100% Organic Ring-Spun Cotton · 500 GSM Heavyweight Fleece',
-    originNote: 'High-density tonal ink print paired with crisp forest green accent.',
-    fitNote: 'Oversized Gallery Drape — double-stitched seams for longevity.',
+    originNote: 'Dense water-based ink artwork cured for crisp detail and lasting depth.',
+    fitNote: 'Oversized Drape — reinforced double-needle seams built for years of wear.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [{ name: 'Onyx Black', hex: '#141414' }],
     images: [
@@ -138,7 +161,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['plant-manager-tee', 'heritage-sanctuary-fleece', 'atelier-timepiece-set'],
-    stylingNote: 'Contrast against monochrome denim and layer over the Chalk Ivory Plant Manager Tee.',
+    stylingNote: 'Anchor with dark denim and let a Chalk Ivory collar peek at the neckline.',
   },
   {
     id: 'atelier-timepiece-set',
@@ -150,10 +173,10 @@ export const PRODUCTS: Product[] = [
     price: 240,
     tag: 'Launch Harvest',
     description:
-      'Conceived inside the Budderfly Collection pattern room, this matching ivory fleece ensemble spotlights our signature horology dial with Indica and Sativa botanical markers.',
+      'Designed in our pattern room as a matched ecru fleece crewneck and lounge short set. Centered on our custom horology dial marking Indica and Sativa hours.',
     fabricSpec: '100% Sustainable Organic Fleece · 440 GSM Raglan Crewneck & Lounge Short',
-    originNote: 'Produced in numbered atelier runs with precision water-based ink.',
-    fitNote: 'Archival Lounge Silhouette — slightly cropped hem and sculpted raglan sleeve.',
+    originNote: 'Printed on demand with breathable, soft-hand water-based inks.',
+    fitNote: 'Sculpted Lounge Fit — gently cropped waist with tailored raglan sleeves.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Raw Ecru', hex: '#F2EFE6' },
@@ -168,7 +191,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['heritage-sanctuary-fleece', 'plant-manager-tee', 'recycle-atelier-tee'],
-    stylingNote: 'Wear as a cohesive two-piece studio ensemble or anchor the crewneck with tailored trousers.',
+    stylingNote: 'Wear together for weekend travel or style the crewneck separately with wool trousers.',
   },
   {
     id: 'recycle-atelier-tee',
@@ -179,10 +202,10 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Signature Tees',
     price: 88,
     description:
-      'Crafted from circular blended organic cotton fibers. Clean horizontal wordmark punctuated by the ascending emerald leaf emblem.',
+      'Spun from recycled and organic cotton fibers for an effortless, breathable everyday shirt. Clean horizontal wordmark anchored by our ascending emerald leaf emblem.',
     fabricSpec: '70% Organic Cotton / 30% Recycled Textile Blend · 255 GSM',
-    originNote: 'Closed-loop water conservation dyeing and compostable atelier packaging.',
-    fitNote: 'Tailored Classic Fit — polished sleeve length ideal for tucking.',
+    originNote: 'Closed-loop dyed yarn packed in plastic-free recyclable kraft mailers.',
+    fitNote: 'Classic Fit — balanced sleeve proportion that tucks smoothly without bunching.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Optic White', hex: '#FFFFFF' },
@@ -197,7 +220,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['plant-manager-tee', 'love-heritage-tee', 'atelier-timepiece-set'],
-    stylingNote: 'Tuck cleanly into houndstooth trousers with an espresso leather belt.',
+    stylingNote: 'Pair with tailored pleated trousers and a brown leather belt for gallery hours.',
   },
   {
     id: 'love-heritage-hoodie',
@@ -207,12 +230,12 @@ export const PRODUCTS: Product[] = [
     category: 'fleece',
     categoryLabel: 'Heavyweight Fleece',
     price: 185,
-    tag: 'Atelier Favorite',
+    tag: 'House Favorite',
     description:
-      'Heavyweight brushed fleece finished with the Budderfly Collection architectural LOVE monogram, anchored by the emerald botanical crest at its center.',
+      'Heavy brushed French terry finished with our balanced LOVE botanical lockup. Substantial hood structure without stiff synthetic bulk.',
     fabricSpec: '100% Organic Ring-Spun French Terry · 480 GSM Double-Lined Hood',
-    originNote: 'Pre-shrunk, cross-grain side gussets, antique brass aglets.',
-    fitNote: 'Relaxed Luxury Fit — dropped shoulder with structured ribbed cuffs.',
+    originNote: 'Pre-shrunk cross-grain side panels finished with antique brass drawcord tips.',
+    fitNote: 'Relaxed Fit — slightly dropped shoulder with crisp ribbed cuffs.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Cloud White', hex: '#F8F9FA' },
@@ -227,7 +250,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['love-heritage-tee', 'plant-based-tee', 'local-farmers-tee'],
-    stylingNote: 'Pair with crisp chalk denim or layer over the matching Love Botanical Layering Tee.',
+    stylingNote: 'Contrast with chalk white denim or layer over our matching Love Layering Tee.',
   },
   {
     id: 'plant-based-tee',
@@ -238,10 +261,10 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Signature Tees',
     price: 88,
     description:
-      'Effortless studio jersey featuring refined serif typography anchored by the emerald leaf emblem. Spun from breathable long-staple organic yarns for year-round wear.',
+      'Long-staple organic jersey printed with clean serif typography and our signature emerald leaf. Soft from day one while keeping a sharp neckline.',
     fabricSpec: '100% Long-Staple Organic Cotton · 260 GSM Garment-Washed Jersey',
-    originNote: 'Breathable open-weave finish with soft hand-feel from first wear.',
-    fitNote: 'Relaxed Studio Cut — gentle drop shoulder with clean crew neckline.',
+    originNote: 'Breathable open-weave cotton crafted for warm-weather layering.',
+    fitNote: 'Relaxed Studio Cut — comfortable drape through chest and hem.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Chalk White', hex: '#F7F7F5' },
@@ -256,7 +279,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['local-farmers-tee', 'love-heritage-hoodie', 'recycle-atelier-tee'],
-    stylingNote: 'Pair with wide-leg vintage indigo or tuck into pleated wool trousers for editorial ease.',
+    stylingNote: 'Works effortlessly with wide-leg vintage denim or relaxed linen suiting.',
   },
   {
     id: 'local-farmers-tee',
@@ -268,10 +291,10 @@ export const PRODUCTS: Product[] = [
     price: 92,
     tag: 'Heritage Archive',
     description:
-      'A Budderfly Collection tribute to small-batch artisanal cultivators. Set in sweeping heritage collegiate arch serif lettering cradling our emerald botanical emblem.',
+      'A direct salute to independent growers and family-owned farms. Sweeping collegiate serif typography arcs neatly over our signature green leaf.',
     fabricSpec: '100% Organic Heritage Cotton · 270 GSM Heavy Jersey',
-    originNote: 'Celebrating sustainable family farms and regenerative soil stewardship.',
-    fitNote: 'Classic Straight Cut — clean vintage proportion through shoulder and hem.',
+    originNote: 'Honoring independent agricultural craft and healthy soil stewardship.',
+    fitNote: 'Classic Straight Cut — vintage mid-century tee proportion.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Optic White', hex: '#FFFFFF' },
@@ -286,7 +309,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['plant-based-tee', 'atelier-timepiece-set', 'love-heritage-hoodie'],
-    stylingNote: 'Natural companion to raw selvedge denim and open sage overshirts.',
+    stylingNote: 'Wear under an open sage overshirt with raw selvedge denim.',
   },
   {
     id: 'love-heritage-tee',
@@ -297,10 +320,10 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Signature Tees',
     price: 85,
     description:
-      'Breathable everyday layering essential featuring the Budderfly Collection vertical LOVE monogram and emerald leaf crest.',
+      'Our lightest combed organic cotton shirt, tailored for effortless travel and daily layering beneath overshirts or knitwear.',
     fabricSpec: '100% Organic Combed Cotton · 245 GSM',
-    originNote: 'Soft-touch water-based screen finish designed for warm-weather travel.',
-    fitNote: 'Effortless Classic Fit — designed for crisp layering under overshirts.',
+    originNote: 'Ultra-soft water-based print that flexes naturally with the fabric.',
+    fitNote: 'Effortless Classic Fit — clean hem designed to sit untucked or tucked.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
       { name: 'Optic White', hex: '#FFFFFF' },
@@ -315,7 +338,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['love-heritage-hoodie', 'local-farmers-tee', 'plant-based-tee'],
-    stylingNote: 'Layer beneath sage cotton overshirts or linen tailoring with court sneakers.',
+    stylingNote: 'Ideal base layer beneath linen jackets, chore coats, or crisp cotton overshirts.',
   },
 ];
 
@@ -359,8 +382,8 @@ export const ATELIER_LOOKBOOK = [
   },
   {
     id: 'look-overcoat',
-    title: '04. Atelier Layering',
-    caption: 'Heavy organic cotton jersey tailored to anchor structured wool overcoats.',
+    title: '04. Tailored Layering',
+    caption: 'Heavy organic cotton jersey tailored to sit smoothly beneath structured wool coats.',
     productId: 'plant-manager-tee',
     image: {
       src: '/assets/optimized/25_19faffe1-lg.webp',

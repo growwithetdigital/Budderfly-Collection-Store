@@ -1,7 +1,9 @@
-import { Check, Heart, Plus, Sparkles, X } from 'lucide-react';
+import { Check, Heart, Plus, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { getComplementaryProducts } from '../data/catalog';
 import { Product } from '../types/store';
+import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
 
 interface ProductDetailModalProps {
@@ -91,7 +93,10 @@ export function ProductDetailModal({
       aria-labelledby="pdp-title"
       onClick={onClose}
     >
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.99 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
         className="relative flex max-h-[100dvh] w-full max-w-[1140px] flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -262,8 +267,8 @@ export function ProductDetailModal({
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.16em] text-[#9A7B3E] uppercase">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Atelier Styling Recommendation</span>
+                <BotanicalMark className="h-3.5 w-3.5 text-[#1B4332]" />
+                <span>Styled Pairings</span>
               </p>
               <h3 className="mt-1 font-serif text-2xl font-light text-[#141414]">
                 Recommended Complementary Pieces
@@ -343,7 +348,7 @@ export function ProductDetailModal({
             })}
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
