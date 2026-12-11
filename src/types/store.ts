@@ -1,4 +1,8 @@
-export type CategoryFilter = 'all' | 'tees' | 'fleece' | 'sets';
+export type CategoryFilter = 'all' | 'tees' | 'polos-hats' | 'fleece' | 'sets';
+
+export type SeasonFilter = 'all' | 'spring-summer' | 'fall-winter';
+
+export type ToneFamily = 'forest-sage' | 'sand-camel' | 'espresso-onyx';
 
 export type SortOption = 'curated' | 'price-asc' | 'price-desc';
 
@@ -21,6 +25,9 @@ export interface Product {
   subtitle: string;
   category: Exclude<CategoryFilter, 'all'>;
   categoryLabel: string;
+  season: Exclude<SeasonFilter, 'all'> | 'year-round';
+  seasonLabel: string;
+  toneFamily: ToneFamily;
   price: number;
   tag?: string;
   description: string;

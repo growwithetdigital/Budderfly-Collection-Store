@@ -5,6 +5,7 @@ import {
   BRAND_STORY,
   CRAFT_PILLARS,
   FOUNDER_PROFILE,
+  PRODUCTS,
   STORE_BANNER_MEDIA,
   TRADE_FAQS,
 } from '../data/catalog';
@@ -357,7 +358,7 @@ export function DiscoverView({
               onClick={onReturnToShop}
               className="inline-flex w-fit items-center gap-2 border-b border-[#141414] pb-1 text-[11px] font-medium tracking-[0.16em] text-[#141414] uppercase transition-opacity hover:opacity-70"
             >
-              <span>Shop All 9 Pieces</span>
+              <span>Shop All {PRODUCTS.length} Pieces</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>

@@ -7,12 +7,20 @@ import { Check } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AtelierStory } from './components/AtelierStory';
+import { ButterflySeriesSection } from './components/ButterflySeriesSection';
 import { CollectionGrid } from './components/CollectionGrid';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroCampaign } from './components/HeroCampaign';
 import { PRODUCTS, getProductById } from './data/catalog';
-import { CartItem, CategoryFilter, OrderRecord, Product, SortOption } from './types/store';
+import {
+  CartItem,
+  CategoryFilter,
+  OrderRecord,
+  Product,
+  SeasonFilter,
+  SortOption,
+} from './types/store';
 
 const ProductDetailModal = lazy(() =>
   import('./components/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal }))
@@ -28,6 +36,9 @@ const DiscoverView = lazy(() =>
 );
 const PartnershipModal = lazy(() =>
   import('./components/PartnershipModal').then((m) => ({ default: m.PartnershipModal }))
+);
+const StyleQuizChatbot = lazy(() =>
+  import('./components/StyleQuizChatbot').then((m) => ({ default: m.StyleQuizChatbot }))
 );
 
 const STORAGE_KEYS = {
@@ -58,6 +69,7 @@ export default function App() {
   const [showPromo, setShowPromo] = useState(true);
   const [activeView, setActiveView] = useState<'shop' | 'discover'>('shop');
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
+  const [activeSeason, setActiveSeason] = useState<SeasonFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('curated');
 
@@ -65,6 +77,7 @@ export default function App() {
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isPartnershipOpen, setIsPartnershipOpen] = useState(false);
+  const [isQuizOpen, setIsQuizOpen] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -179,6 +192,18 @@ export default function App() {
     }
   }, []);
 
+  const handleExplorePolosHats = useCallback(() => {
+    setActiveView('shop');
+    setActiveCategory('polos-hats');
+    setActiveSeason('all');
+    window.setTimeout(() => {
+      const el = document.getElementById('collection');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 60);
+  }, []);
+
   const handleProceedToCheckout = useCallback(() => {
     setConfirmedOrder(null);
     setIsBagOpen(false);
@@ -208,6 +233,7 @@ export default function App() {
           onOpenBag={() => setIsBagOpen(true)}
           onSelectCategory={setActiveCategory}
           onSelectView={handleSelectView}
+          onNavigateSection={handleNavigateSection}
         />
 
         <main>
@@ -246,20 +272,29 @@ export default function App() {
                   onExploreCollection={() => handleNavigateSection('collection')}
                   onOpenFeaturedProduct={handleOpenProductById}
                   onOpenDiscover={() => handleSelectView('discover')}
+                  onOpenQuiz={() => setIsQuizOpen(true)}
                 />
 
                 <CollectionGrid
                   products={PRODUCTS}
                   activeCategory={activeCategory}
+                  activeSeason={activeSeason}
                   searchQuery={searchQuery}
                   sortBy={sortBy}
                   wishlist={wishlist}
                   onCategoryChange={setActiveCategory}
+                  onSeasonChange={setActiveSeason}
                   onSearchChange={setSearchQuery}
                   onSortChange={setSortBy}
                   onSelectProduct={setSelectedProduct}
                   onQuickAdd={(product) => handleAddToBag(product)}
                   onToggleWishlist={handleToggleWishlist}
+                  onOpenQuiz={() => setIsQuizOpen(true)}
+                />
+
+                <ButterflySeriesSection
+                  onOpenProductById={handleOpenProductById}
+                  onExploreSeries={handleExplorePolosHats}
                 />
 
                 <AtelierStory
@@ -278,6 +313,7 @@ export default function App() {
           onOpenDiscover={() => handleSelectView('discover')}
           onReturnToShop={() => setActiveView('shop')}
           onOpenPartnership={() => setIsPartnershipOpen(true)}
+          onOpenQuiz={() => setIsQuizOpen(true)}
         />
 
         <Suspense fallback={null}>
@@ -321,6 +357,18 @@ export default function App() {
             <PartnershipModal
               isOpen={isPartnershipOpen}
               onClose={() => setIsPartnershipOpen(false)}
+            />
+          )}
+
+          {isQuizOpen && (
+            <StyleQuizChatbot
+              isOpen={isQuizOpen}
+              onClose={() => setIsQuizOpen(false)}
+              onAddToBag={handleAddToBag}
+              onSelectProduct={(prod) => {
+                setIsQuizOpen(false);
+                setSelectedProduct(prod);
+              }}
             />
           )}
         </Suspense>

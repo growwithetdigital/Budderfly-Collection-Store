@@ -135,7 +135,7 @@ export function CheckoutModal({
 
     const randomCode = Math.floor(1000 + Math.random() * 9000);
     const newOrder: OrderRecord = {
-      orderNumber: `BC-2026-${randomCode}`,
+      orderNumber: `BC-${randomCode}`,
       createdAt: new Date().toISOString(),
       items: orderItems,
       subtotal,

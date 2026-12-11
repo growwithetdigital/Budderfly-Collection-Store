@@ -197,38 +197,41 @@ export function BagDrawer({
               </p>
 
               <div className="mt-4 space-y-3">
-                {recommended.map((rec) => (
-                  <div
-                    key={rec.id}
-                    className="flex items-center gap-3.5 border border-[#14281D]/12 bg-white p-2.5"
-                  >
-                    <div className="h-18 w-14 shrink-0 overflow-hidden bg-[#EFECE5]">
-                      <ResilientImage
-                        src={rec.images[0].srcSm}
-                        sizes="64px"
-                        alt={rec.images[0].alt}
-                        focalPosition={rec.images[0].focalPosition}
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-serif text-base font-medium text-[#14281D]">
-                        {rec.name}
-                      </p>
-                      <p className="text-xs text-[#141414]/65 tabular-nums">
-                        ${rec.price.toFixed(2)} · Size M
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onAddComplementary(rec, 'M', rec.colors[0].name, rec.colors[0].hex)
-                      }
-                      className="shrink-0 border border-[#14281D] px-3 py-1.5 text-[11px] font-medium tracking-[0.08em] text-[#14281D] uppercase transition-colors hover:bg-[#14281D] hover:text-[#FAF8F4]"
+                {recommended.map((rec) => {
+                  const defaultSize = rec.sizes.includes('M') ? 'M' : rec.sizes[0];
+                  return (
+                    <div
+                      key={rec.id}
+                      className="flex items-center gap-3.5 border border-[#14281D]/12 bg-white p-2.5"
                     >
-                      + Add
-                    </button>
-                  </div>
-                ))}
+                      <div className="h-18 w-14 shrink-0 overflow-hidden bg-[#EFECE5]">
+                        <ResilientImage
+                          src={rec.images[0].srcSm}
+                          sizes="64px"
+                          alt={rec.images[0].alt}
+                          focalPosition={rec.images[0].focalPosition}
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-serif text-base font-medium text-[#14281D]">
+                          {rec.name}
+                        </p>
+                        <p className="text-xs text-[#141414]/65 tabular-nums">
+                          ${rec.price.toFixed(2)} · Size {defaultSize}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onAddComplementary(rec, defaultSize, rec.colors[0].name, rec.colors[0].hex)
+                        }
+                        className="shrink-0 border border-[#14281D] px-3 py-1.5 text-[11px] font-medium tracking-[0.08em] text-[#14281D] uppercase transition-colors hover:bg-[#14281D] hover:text-[#FAF8F4]"
+                      >
+                        + Add
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

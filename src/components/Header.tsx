@@ -10,6 +10,7 @@ interface HeaderProps {
   onOpenBag: () => void;
   onSelectCategory: (category: CategoryFilter) => void;
   onSelectView: (view: 'shop' | 'discover') => void;
+  onNavigateSection: (sectionId: string) => void;
 }
 
 export function Header({
@@ -21,6 +22,7 @@ export function Header({
   onOpenBag,
   onSelectCategory,
   onSelectView,
+  onNavigateSection,
 }: HeaderProps) {
   const handleCategoryClick = (category: CategoryFilter) => {
     onSelectView('shop');
@@ -86,7 +88,7 @@ export function Header({
             BUDDERFLY COLLECTION
           </a>
 
-          {/* Zone 2: Wide-Tracked Single-Line Luxury Navigation */}
+          {/* Zone 2: Wide-Tracked 5-Item Single-Line Luxury Navigation */}
           <nav
             aria-label="Primary Navigation"
             className="hidden items-center gap-7 text-[11px] font-medium tracking-[0.16em] uppercase lg:flex"
@@ -100,10 +102,17 @@ export function Header({
             </button>
             <button
               type="button"
-              onClick={() => handleCategoryClick('tees')}
-              className={navLinkClass(activeView === 'shop' && activeCategory === 'tees')}
+              onClick={() => handleCategoryClick('polos-hats')}
+              className={navLinkClass(activeView === 'shop' && activeCategory === 'polos-hats')}
             >
-              Signature Tees
+              Polos &amp; Hats
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigateSection('butterfly-series')}
+              className={navLinkClass(false)}
+            >
+              Butterfly Series
             </button>
             <button
               type="button"
@@ -111,13 +120,6 @@ export function Header({
               className={navLinkClass(activeView === 'shop' && activeCategory === 'fleece')}
             >
               Fleece
-            </button>
-            <button
-              type="button"
-              onClick={() => handleCategoryClick('sets')}
-              className={navLinkClass(activeView === 'shop' && activeCategory === 'sets')}
-            >
-              Atelier Sets
             </button>
             <button
               type="button"

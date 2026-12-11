@@ -44,3 +44,29 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes bc-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-bc-marquee {
+  display: flex;
+  width: max-content;
+  animation: bc-marquee 38s linear infinite;
+}
+
+.animate-bc-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bc-marquee {
+    animation: none;
+  }
+}
+

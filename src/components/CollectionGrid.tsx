@@ -1,55 +1,72 @@
 import { Heart, Search, SlidersHorizontal } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
-import { CategoryFilter, Product, SortOption } from '../types/store';
+import { CategoryFilter, Product, SeasonFilter, SortOption } from '../types/store';
+import { BotanicalMark } from './BotanicalMark';
 import { MotionCard3D } from './MotionCard3D';
 import { ResilientImage } from './ResilientImage';
 
 interface CollectionGridProps {
   products: Product[];
   activeCategory: CategoryFilter;
+  activeSeason: SeasonFilter;
   searchQuery: string;
   sortBy: SortOption;
   wishlist: string[];
   onCategoryChange: (cat: CategoryFilter) => void;
+  onSeasonChange: (season: SeasonFilter) => void;
   onSearchChange: (q: string) => void;
   onSortChange: (sort: SortOption) => void;
   onSelectProduct: (product: Product) => void;
   onQuickAdd: (product: Product) => void;
   onToggleWishlist: (productId: string) => void;
+  onOpenQuiz: () => void;
 }
 
 const CATEGORIES: Array<{ id: CategoryFilter; label: string }> = [
   { id: 'all', label: 'All Pieces' },
-  { id: 'tees', label: 'Signature Tees' },
-  { id: 'fleece', label: 'Heavyweight Fleece' },
-  { id: 'sets', label: 'Atelier Sets' },
+  { id: 'tees', label: 'Tees ($30)' },
+  { id: 'polos-hats', label: 'Polos & Hats ($35–$65)' },
+  { id: 'fleece', label: 'Hoodies ($75)' },
+  { id: 'sets', label: 'Atelier Sets ($85)' },
+];
+
+const SEASONS: Array<{ id: SeasonFilter; label: string }> = [
+  { id: 'all', label: 'All Seasons' },
+  { id: 'spring-summer', label: 'Spring / Summer' },
+  { id: 'fall-winter', label: 'Fall / Winter' },
 ];
 
 export function CollectionGrid({
   products,
   activeCategory,
+  activeSeason,
   searchQuery,
   sortBy,
   wishlist,
   onCategoryChange,
+  onSeasonChange,
   onSearchChange,
   onSortChange,
   onSelectProduct,
   onQuickAdd,
   onToggleWishlist,
+  onOpenQuiz,
 }: CollectionGridProps) {
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const list = products.filter((p) => {
       const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+      const matchesSeason =
+        activeSeason === 'all' || p.season === activeSeason || p.season === 'year-round';
       const matchesQuery =
         !query ||
         p.name.toLowerCase().includes(query) ||
         p.subtitle.toLowerCase().includes(query) ||
         p.categoryLabel.toLowerCase().includes(query) ||
+        p.seasonLabel.toLowerCase().includes(query) ||
         p.description.toLowerCase().includes(query);
-      return matchesCat && matchesQuery;
+      return matchesCat && matchesSeason && matchesQuery;
     });
 
     if (sortBy === 'price-asc') {
@@ -59,7 +76,7 @@ export function CollectionGrid({
       return [...list].sort((a, b) => b.price - a.price);
     }
     return list;
-  }, [products, activeCategory, searchQuery, sortBy]);
+  }, [products, activeCategory, activeSeason, searchQuery, sortBy]);
 
   return (
     <section
@@ -78,7 +95,7 @@ export function CollectionGrid({
                 className="mt-2 font-serif text-3xl font-light tracking-[-0.01em] text-[#141414] sm:text-4xl"
                 style={{ textWrap: 'balance' }}
               >
-                Explore seasonal silhouettes, tailored tees, and heavyweight fleece
+                Tailored tees, embroidered polos, headwear, and heavyweight fleece
               </h2>
             </div>
 
@@ -94,7 +111,7 @@ export function CollectionGrid({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Search Launch Harvest..."
+                  placeholder="Search pieces..."
                   className="min-h-[40px] w-full border-b border-black/20 bg-transparent pr-2 pl-6 text-xs text-[#141414] placeholder:text-[#141414]/45 focus:border-[#141414] focus:outline-none"
                 />
               </label>
@@ -118,31 +135,72 @@ export function CollectionGrid({
             </div>
           </div>
 
-          {/* Hairline Editorial Category Tabs */}
-          <div
-            role="tablist"
-            aria-label="Filter collection by category"
-            className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2"
-          >
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => onCategoryChange(cat.id)}
-                  className={`min-h-[36px] shrink-0 whitespace-nowrap border-b pb-1 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102017] ${
-                    isActive
-                      ? 'border-[#141414] text-[#141414]'
-                      : 'border-transparent text-[#141414]/55 hover:border-[#141414]/40 hover:text-[#141414]'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
+          {/* Category Tabs + Season Selector + Quiet Quiz Trigger */}
+          <div className="mt-6 flex flex-col justify-between gap-4 border-t border-black/8 pt-4 lg:flex-row lg:items-center">
+            <div
+              role="tablist"
+              aria-label="Filter collection by category"
+              className="flex flex-wrap items-center gap-x-6 gap-y-2"
+            >
+              {CATEGORIES.map((cat) => {
+                const isActive = activeCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => onCategoryChange(cat.id)}
+                    className={`min-h-[36px] shrink-0 whitespace-nowrap border-b pb-1 text-[11px] font-medium tracking-[0.15em] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102017] ${
+                      isActive
+                        ? 'border-[#141414] text-[#141414]'
+                        : 'border-transparent text-[#141414]/55 hover:border-[#141414]/40 hover:text-[#141414]'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
+              {/* Season Switcher */}
+              <div
+                role="tablist"
+                aria-label="Filter collection by season"
+                className="flex items-center gap-4 border-l border-black/10 pl-0 lg:pl-5"
+              >
+                {SEASONS.map((season) => {
+                  const active = activeSeason === season.id;
+                  return (
+                    <button
+                      key={season.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => onSeasonChange(season.id)}
+                      className={`min-h-[34px] shrink-0 whitespace-nowrap border-b pb-0.5 text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+                        active
+                          ? 'border-[#9A7B3E] text-[#9A7B3E]'
+                          : 'border-transparent text-[#141414]/50 hover:text-[#141414]'
+                      }`}
+                    >
+                      {season.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Quiet Editorial Quiz Callout */}
+              <button
+                type="button"
+                onClick={onOpenQuiz}
+                className="inline-flex items-center gap-1.5 border-b border-[#102017]/50 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+              >
+                <BotanicalMark className="h-3.5 w-3.5 text-[#1B4332]" />
+                <span>Style &amp; Gift Quiz</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -153,18 +211,28 @@ export function CollectionGrid({
               No garments match your current selection.
             </p>
             <p className="mt-2 text-sm text-[#141414]/65">
-              Reset your filters to explore our complete organic cotton collection.
+              Reset your filters or launch the Style &amp; Gift Quiz for a tailored suggestion.
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                onCategoryChange('all');
-                onSearchChange('');
-              }}
-              className="mt-6 inline-flex min-h-[42px] items-center bg-[#102017] px-6 py-2.5 text-[11px] font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1A3325]"
-            >
-              View All Pieces
-            </button>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => {
+                  onCategoryChange('all');
+                  onSeasonChange('all');
+                  onSearchChange('');
+                }}
+                className="inline-flex min-h-[42px] items-center bg-[#102017] px-6 py-2.5 text-[11px] font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1A3325]"
+              >
+                View All Pieces
+              </button>
+              <button
+                type="button"
+                onClick={onOpenQuiz}
+                className="inline-flex min-h-[42px] items-center border border-[#102017] bg-white px-6 py-2.5 text-[11px] font-medium tracking-[0.16em] text-[#102017] uppercase transition-colors hover:bg-[#F5F4F0]"
+              >
+                Open Style &amp; Gift Quiz
+              </button>
+            </div>
           </div>
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
@@ -175,19 +243,19 @@ export function CollectionGrid({
               return (
                 <motion.article
                   key={product.id}
-                  initial={index < 3 ? false : { opacity: 0, y: 18 }}
+                  initial={index < 3 ? false : { opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{
-                    duration: 0.48,
+                    duration: 0.5,
                     delay: Math.min((index % 3) * 0.06, 0.16),
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   className="group flex flex-col justify-between"
                 >
                   <div>
-                    {/* 3D Perspective Studio Portrait Plate — Plant Manager in blazer leads at index 0 */}
-                    <MotionCard3D intensity={3.2}>
+                    {/* 3D Perspective Studio Portrait Plate (<= 3° tilt) — Plant Manager in blazer leads at index 0 */}
+                    <MotionCard3D intensity={3}>
                       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F5F4F0] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.22)]">
                         <button
                           type="button"
@@ -249,6 +317,8 @@ export function CollectionGrid({
                     <div className="mt-4">
                       <div className="flex items-center gap-2 text-[10px] font-medium tracking-[0.16em] text-[#141414]/55 uppercase">
                         <span>{product.categoryLabel}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{product.seasonLabel}</span>
                         {product.tag && (
                           <>
                             <span aria-hidden="true">·</span>
@@ -294,14 +364,14 @@ export function CollectionGrid({
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="border-b border-[#141414]/35 pb-0.5 text-[10px] font-medium tracking-[0.15em] text-[#141414] uppercase transition-colors hover:border-[#141414]"
+                        className="border-b border-[#141414]/35 pb-0.5 text-[10px] font-medium tracking-[0.15em] text-[#141414] uppercase transition-transform duration-150 hover:translate-x-0.5 hover:border-[#141414]"
                       >
                         Details
                       </button>
                       <button
                         type="button"
                         onClick={() => onQuickAdd(product)}
-                        className="border-b border-[#102017] pb-0.5 text-[10px] font-semibold tracking-[0.15em] text-[#102017] uppercase transition-opacity hover:opacity-70"
+                        className="border-b border-[#102017] pb-0.5 text-[10px] font-semibold tracking-[0.15em] text-[#102017] uppercase transition-all duration-150 hover:translate-x-0.5 hover:opacity-75"
                       >
                         Add to Bag
                       </button>

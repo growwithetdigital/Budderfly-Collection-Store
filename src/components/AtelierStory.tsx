@@ -15,6 +15,17 @@ interface AtelierStoryProps {
   onOpenDiscover: () => void;
 }
 
+const MARQUEE_ITEMS = [
+  'Made to Order via Printify & Printful',
+  'Signature Tees $30',
+  'Embroidered Dad Hats $35',
+  'Embroidered Pique Polos $65',
+  'Heavyweight Hoodies $75',
+  'Spring / Summer & Fall / Winter',
+  'Code Harvest20 for 20% Off',
+  'Free Shipping Over $200',
+];
+
 export function AtelierStory({
   onOpenProductById,
   onOpenDiscover,
@@ -36,7 +47,7 @@ export function AtelierStory({
       id="atelier"
       className="section-lazy border-t border-black/10 bg-white"
     >
-      {/* Part 1: Signature Horizontal Editorial Carousel with 3D Perspective Depth */}
+      {/* Part 1: Signature Horizontal Editorial Carousel with 3D Perspective Depth (<= 3°) */}
       <div className="border-b border-black/10 bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           <div className="flex items-end justify-between gap-6">
@@ -44,7 +55,7 @@ export function AtelierStory({
               className="font-serif text-2xl font-light tracking-[-0.01em] text-[#141414] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Explore our seasonal capsules, studio looks, and made-to-order craft
+              Spring / Summer verandas, Fall / Winter fleece, and made-to-order craft
             </h2>
 
             {/* Split < | > Editorial Carousel Controls */}
@@ -80,13 +91,13 @@ export function AtelierStory({
             {ATELIER_LOOKBOOK.map((chapter, idx) => (
               <motion.article
                 key={chapter.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 className="w-[82vw] shrink-0 snap-start sm:w-[46vw] lg:w-auto"
               >
-                <MotionCard3D intensity={4}>
+                <MotionCard3D intensity={3}>
                   <div className="group relative aspect-[3/4] w-full overflow-hidden bg-[#141414] shadow-[0_14px_34px_-18px_rgba(0,0,0,0.3)]">
                     <button
                       type="button"
@@ -149,15 +160,15 @@ export function AtelierStory({
       </div>
 
       {/* Part 2: Authentic Etsy Story, Craft Pillars & Founder Eric Thomas Spotlight */}
-      <div className="bg-[#F7F6F2] py-16 sm:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
+      <div className="bg-[#F7F6F2] pt-16 sm:pt-24">
+        <div className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-10 sm:pb-20">
           {/* Our Story Split */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 gap-8 border-b border-black/10 pb-12 lg:grid-cols-12 lg:items-end"
+            className="grid grid-cols-1 gap-8 pb-12 lg:grid-cols-12 lg:items-end"
           >
             <div className="lg:col-span-7">
               <p className="text-[10px] font-medium tracking-[0.22em] text-[#9A7B3E] uppercase">
@@ -181,15 +192,34 @@ export function AtelierStory({
             </div>
           </motion.div>
 
+          {/* Animated Horizontal Hairline Botanical Trace Divider */}
+          <div className="my-2 w-full overflow-hidden" aria-hidden="true">
+            <svg viewBox="0 0 1200 12" fill="none" className="h-3 w-full">
+              <line x1="0" y1="6" x2="1200" y2="6" stroke="rgba(20,20,20,0.1)" strokeWidth="1" />
+              <motion.line
+                x1="0"
+                y1="6"
+                x2="1200"
+                y2="6"
+                stroke="#9A7B3E"
+                strokeWidth="1.2"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+              />
+            </svg>
+          </div>
+
           {/* Craft & Production 3-Column Strip */}
           <div className="grid grid-cols-1 gap-8 border-b border-black/10 py-10 md:grid-cols-3 lg:gap-12">
             {CRAFT_PILLARS.map((pillar, idx) => (
               <motion.div
                 key={pillar.index}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.48, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="space-y-2"
               >
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-[#9A7B3E] uppercase">
@@ -202,14 +232,14 @@ export function AtelierStory({
 
           {/* Owner & Founder Editorial Feature */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="mt-12 grid grid-cols-1 items-center gap-8 bg-[#102017] p-6 text-white sm:p-12 lg:grid-cols-12"
           >
             <div className="lg:col-span-3">
-              <MotionCard3D intensity={3.5}>
+              <MotionCard3D intensity={3}>
                 <div className="mx-auto aspect-[3/4] max-w-[240px] overflow-hidden border border-[#C5A567]/35 bg-[#0A140F] lg:mx-0">
                   <ResilientImage
                     src={FOUNDER_PROFILE.image.src}
@@ -255,6 +285,26 @@ export function AtelierStory({
               </div>
             </div>
           </motion.div>
+        </div>
+
+        {/* Slow Editorial Brand Standards Marquee */}
+        <div
+          aria-label="Budderfly Collection Craft Standards"
+          className="overflow-hidden border-t border-black/10 bg-white py-3.5"
+        >
+          <div className="animate-bc-marquee flex items-center whitespace-nowrap">
+            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+              <span
+                key={`${item}-${idx}`}
+                className="inline-flex items-center gap-6 px-4 text-[10px] font-medium tracking-[0.2em] text-[#141414]/65 uppercase"
+              >
+                <span>{item}</span>
+                <span aria-hidden="true" className="text-[#9A7B3E]">
+                  ·
+                </span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

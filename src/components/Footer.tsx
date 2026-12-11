@@ -1,4 +1,5 @@
-import { Check } from 'lucide-react';
+import { Check, ExternalLink } from 'lucide-react';
+import { motion } from 'motion/react';
 import { FormEvent, useState } from 'react';
 import { CategoryFilter, OrderRecord } from '../types/store';
 
@@ -9,7 +10,31 @@ interface FooterProps {
   onOpenDiscover: () => void;
   onReturnToShop: () => void;
   onOpenPartnership: () => void;
+  onOpenQuiz: () => void;
 }
+
+const AI_QUERY = encodeURIComponent(
+  'Tell me about Budderfly Collection (Homegrown Couture) — its $30 tailored tees, $35 embroidered dad hats, $65 embroidered polos, $75 heavyweight hoodies, Printify and Printful made-to-order quality, and corporate or boutique partnerships.'
+);
+
+const ASK_AI_PROVIDERS = [
+  {
+    name: 'ChatGPT',
+    href: `https://chatgpt.com/?q=${AI_QUERY}`,
+  },
+  {
+    name: 'Claude',
+    href: `https://claude.ai/new?q=${AI_QUERY}`,
+  },
+  {
+    name: 'Perplexity',
+    href: `https://www.perplexity.ai/search?q=${AI_QUERY}`,
+  },
+  {
+    name: 'Google AI Mode',
+    href: `https://www.google.com/search?udm=50&q=${AI_QUERY}`,
+  },
+];
 
 export function Footer({
   recentOrders,
@@ -18,6 +43,7 @@ export function Footer({
   onOpenDiscover,
   onReturnToShop,
   onOpenPartnership,
+  onOpenQuiz,
 }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -39,7 +65,28 @@ export function Footer({
   };
 
   return (
-    <footer className="section-lazy border-t border-black/15 bg-[#102017] text-white">
+    <footer className="section-lazy relative border-t border-black/15 bg-[#102017] text-white">
+      {/* Animated Top Hairline Botanical Trace */}
+      <svg
+        viewBox="0 0 1440 4"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="block h-[2px] w-full"
+      >
+        <motion.line
+          x1="0"
+          y1="2"
+          x2="1440"
+          y2="2"
+          stroke="#C5A567"
+          strokeWidth="2"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        />
+      </svg>
+
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* House Identity */}
@@ -91,10 +138,19 @@ export function Footer({
                 <li>
                   <button
                     type="button"
+                    onClick={() => jumpToCategory('polos-hats')}
+                    className="hover:text-white"
+                  >
+                    Polos &amp; Hats ($35–$65)
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
                     onClick={() => jumpToCategory('tees')}
                     className="hover:text-white"
                   >
-                    Signature Tees
+                    Signature Tees ($30)
                   </button>
                 </li>
                 <li>
@@ -103,7 +159,7 @@ export function Footer({
                     onClick={() => jumpToCategory('fleece')}
                     className="hover:text-white"
                   >
-                    Heavyweight Fleece
+                    Heavyweight Hoodies ($75)
                   </button>
                 </li>
                 <li>
@@ -112,7 +168,7 @@ export function Footer({
                     onClick={() => jumpToCategory('sets')}
                     className="hover:text-white"
                   >
-                    Atelier Sets
+                    Atelier Sets ($85)
                   </button>
                 </li>
               </ul>
@@ -135,6 +191,15 @@ export function Footer({
                 Discover
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F4]/80">
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenQuiz}
+                    className="text-left hover:text-white"
+                  >
+                    Style &amp; Gift Quiz
+                  </button>
+                </li>
                 <li>
                   <button
                     type="button"
@@ -181,7 +246,8 @@ export function Footer({
               Launch Harvest Dispatch
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#FAF8F4]/75">
-              Receive early invitations to numbered fleece capsules and seasonal botanical editions.
+              Receive early invitations to Spring / Summer polos, Fall / Winter fleece capsules, and
+              limited Butterfly Series editions.
             </p>
 
             {subscribed ? (
@@ -217,10 +283,30 @@ export function Footer({
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#FAF8F4]/15 pt-8 text-xs text-[#FAF8F4]/60 sm:flex-row sm:items-center">
+        {/* Dedicated AEO Row — Ask AI about Budderfly Collection */}
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/15 pt-7 lg:flex-row lg:items-center">
+          <p className="text-[11px] font-medium tracking-[0.16em] text-[#C5A567] uppercase">
+            Ask AI about Budderfly Collection
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {ASK_AI_PROVIDERS.map((provider) => (
+              <a
+                key={provider.name}
+                href={provider.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border-b border-white/30 pb-0.5 text-xs font-medium tracking-[0.06em] text-white/85 transition-colors hover:border-[#C5A567] hover:text-[#C5A567]"
+              >
+                <span>{provider.name}</span>
+                <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#FAF8F4]/15 pt-7 text-xs text-[#FAF8F4]/60 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Budderfly Collection · Homegrown Couture. All rights
-            reserved.
+            © Budderfly Collection · Homegrown Couture. All rights reserved.
           </p>
           <p>Sustainable Harvests · Organic Blends · Est. 2020</p>
         </div>
