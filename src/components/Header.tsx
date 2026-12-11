@@ -4,13 +4,13 @@ import { CategoryFilter } from '../types/store';
 interface HeaderProps {
   cartCount: number;
   showPromo: boolean;
-  activeView: 'shop' | 'discover';
+  activeView: 'home' | 'collection' | 'discover';
   activeCategory: CategoryFilter;
   onDismissPromo: () => void;
   onOpenBag: () => void;
-  onSelectCategory: (category: CategoryFilter) => void;
-  onSelectView: (view: 'shop' | 'discover') => void;
-  onNavigateSection: (sectionId: string) => void;
+  onOpenSection: (category: CategoryFilter) => void;
+  onOpenElephantWorld: () => void;
+  onSelectView: (view: 'home' | 'collection' | 'discover') => void;
 }
 
 export function Header({
@@ -20,22 +20,13 @@ export function Header({
   activeCategory,
   onDismissPromo,
   onOpenBag,
-  onSelectCategory,
+  onOpenSection,
+  onOpenElephantWorld,
   onSelectView,
-  onNavigateSection,
 }: HeaderProps) {
-  const handleCategoryClick = (category: CategoryFilter) => {
-    onSelectView('shop');
-    onSelectCategory(category);
-    window.setTimeout(() => {
-      const el = document.getElementById('collection');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 60);
-  };
-
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    onSelectView('shop');
+    onSelectView('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -57,7 +48,7 @@ export function Header({
             Free Shipping Over $200 · Use Code{' '}
             <button
               type="button"
-              onClick={() => handleCategoryClick('all')}
+              onClick={() => onOpenSection('all')}
               className="underline underline-offset-4 transition-opacity hover:opacity-80"
             >
               Harvest20
@@ -95,31 +86,31 @@ export function Header({
           >
             <button
               type="button"
-              onClick={() => handleCategoryClick('all')}
-              className={navLinkClass(activeView === 'shop' && activeCategory === 'all')}
+              onClick={() => onOpenSection('all')}
+              className={navLinkClass(activeView === 'collection' && activeCategory === 'all')}
             >
               Launch Harvest
             </button>
             <button
               type="button"
-              onClick={() => handleCategoryClick('polos-hats')}
-              className={navLinkClass(activeView === 'shop' && activeCategory === 'polos-hats')}
+              onClick={() => onOpenSection('polos-hats')}
+              className={navLinkClass(activeView === 'collection' && activeCategory === 'polos-hats')}
             >
               Polos &amp; Hats
             </button>
             <button
               type="button"
-              onClick={() => onNavigateSection('butterfly-series')}
+              onClick={onOpenElephantWorld}
               className={navLinkClass(false)}
             >
-              Butterfly Series
+              Elephant World
             </button>
             <button
               type="button"
-              onClick={() => handleCategoryClick('fleece')}
-              className={navLinkClass(activeView === 'shop' && activeCategory === 'fleece')}
+              onClick={() => onOpenSection('wildlife')}
+              className={navLinkClass(activeView === 'collection' && activeCategory === 'wildlife')}
             >
-              Fleece
+              Wildlife
             </button>
             <button
               type="button"

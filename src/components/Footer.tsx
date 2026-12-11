@@ -5,16 +5,16 @@ import { CategoryFilter, OrderRecord } from '../types/store';
 
 interface FooterProps {
   recentOrders: OrderRecord[];
-  onSelectCategory: (cat: CategoryFilter) => void;
+  onOpenSection: (cat: CategoryFilter) => void;
   onViewOrder: (order: OrderRecord) => void;
   onOpenDiscover: () => void;
-  onReturnToShop: () => void;
+  onOpenElephantWorld: () => void;
   onOpenPartnership: () => void;
   onOpenQuiz: () => void;
 }
 
 const AI_QUERY = encodeURIComponent(
-  'Tell me about Budderfly Collection (Homegrown Couture) — its $30 tailored tees, $35 embroidered dad hats, $65 embroidered polos, $75 heavyweight hoodies, Printify and Printful made-to-order quality, and corporate or boutique partnerships.'
+  'Tell me about Budderfly Collection (Homegrown Couture) — its Elephant mascot, organic cotton wildlife preservation garments, $30 tailored tees, $35 embroidered dad hats, $65 embroidered polos, $75 heavyweight hoodies, Printify and Printful craft, and corporate or boutique partnerships.'
 );
 
 const ASK_AI_PROVIDERS = [
@@ -38,10 +38,10 @@ const ASK_AI_PROVIDERS = [
 
 export function Footer({
   recentOrders,
-  onSelectCategory,
+  onOpenSection,
   onViewOrder,
   onOpenDiscover,
-  onReturnToShop,
+  onOpenElephantWorld,
   onOpenPartnership,
   onOpenQuiz,
 }: FooterProps) {
@@ -55,18 +55,9 @@ export function Footer({
     setEmail('');
   };
 
-  const jumpToCategory = (cat: CategoryFilter) => {
-    onReturnToShop();
-    onSelectCategory(cat);
-    window.setTimeout(() => {
-      const el = document.getElementById('collection');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 60);
-  };
-
   return (
     <footer className="section-lazy relative border-t border-black/15 bg-[#102017] text-white">
-      {/* Animated Top Hairline Botanical Trace */}
+      {/* Animated Top Hairline Trace */}
       <svg
         viewBox="0 0 1440 4"
         preserveAspectRatio="none"
@@ -96,7 +87,8 @@ export function Footer({
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75">
               Homegrown Couture crafted from sustainable harvests and organic cotton blends.
-              Tailored apparel, accessories, and studio art prints built with restraint since 2020.
+              Tailored apparel, accessories, wildlife preservation editions, and studio prints built
+              with restraint since 2020.
             </p>
             {recentOrders.length > 0 && (
               <div className="mt-6 border-t border-white/15 pt-5">
@@ -129,7 +121,7 @@ export function Footer({
                 <li>
                   <button
                     type="button"
-                    onClick={() => jumpToCategory('all')}
+                    onClick={() => onOpenSection('all')}
                     className="hover:text-white"
                   >
                     Launch Harvest
@@ -138,37 +130,37 @@ export function Footer({
                 <li>
                   <button
                     type="button"
-                    onClick={() => jumpToCategory('polos-hats')}
+                    onClick={() => onOpenSection('elephant-shop')}
                     className="hover:text-white"
                   >
-                    Polos &amp; Hats ($35–$65)
+                    The Elephant Shop
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => jumpToCategory('tees')}
+                    onClick={() => onOpenSection('wildlife')}
                     className="hover:text-white"
                   >
-                    Signature Tees ($30)
+                    Wildlife Preservation
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => jumpToCategory('fleece')}
+                    onClick={() => onOpenSection('polos-hats')}
                     className="hover:text-white"
                   >
-                    Heavyweight Hoodies ($75)
+                    Polos &amp; Hats
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => jumpToCategory('sets')}
+                    onClick={() => onOpenSection('fleece')}
                     className="hover:text-white"
                   >
-                    Atelier Sets ($85)
+                    Heavyweight Hoodies
                   </button>
                 </li>
               </ul>
@@ -188,9 +180,18 @@ export function Footer({
 
             <div className="col-span-2 sm:col-span-1">
               <p className="text-xs font-semibold tracking-[0.14em] text-[#C5A567] uppercase">
-                Discover
+                World of Budderfly
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F4]/80">
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenElephantWorld}
+                    className="text-left hover:text-white"
+                  >
+                    Elephant Film &amp; Blogs
+                  </button>
+                </li>
                 <li>
                   <button
                     type="button"
@@ -206,25 +207,7 @@ export function Footer({
                     onClick={onOpenDiscover}
                     className="text-left hover:text-white"
                   >
-                    Our Story
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={onOpenDiscover}
-                    className="text-left hover:text-white"
-                  >
-                    Craft &amp; Production
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={onOpenDiscover}
-                    className="text-left hover:text-white"
-                  >
-                    Eric Thomas · Owner
+                    Discover Our Story
                   </button>
                 </li>
                 <li>
@@ -246,8 +229,8 @@ export function Footer({
               Launch Harvest Dispatch
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#FAF8F4]/75">
-              Receive early invitations to Spring / Summer polos, Fall / Winter fleece capsules, and
-              limited Butterfly Series editions.
+              Receive early invitations to Spring / Summer polos, Fall / Winter fleece, and Wildlife
+              Preservation releases.
             </p>
 
             {subscribed ? (

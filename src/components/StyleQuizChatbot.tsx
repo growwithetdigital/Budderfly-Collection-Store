@@ -108,6 +108,23 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
     };
   }
 
+  if (
+    q.includes('wildlife') ||
+    q.includes('conservation') ||
+    q.includes('preservation') ||
+    q.includes('elephant') ||
+    q.includes('panther') ||
+    q.includes('chimp')
+  ) {
+    const wildlifePicks = PRODUCTS.filter((p) =>
+      ['sanctuary-elephant-tee', 'nocturne-panther-hoodie', 'sanctuary-chimp-tee', 'elephant-chronicle-crew'].includes(p.id)
+    );
+    return {
+      text: 'Our Wildlife Preservation garments are crafted strictly from 100% organic cotton, with proceeds from every piece supporting wildlife preservation—alongside our tailored Budderfly Elephant Mascot signature tee.',
+      recommendations: wildlifePicks.slice(0, 3),
+    };
+  }
+
   if (q.includes('size') || q.includes('fit')) {
     return {
       text: 'Our tees ($30) and embroidered polos ($65) feature a clean tailored shoulder from XS to XL, our heavyweight hoodies ($75) offer a structured relaxed drape, and the embroidered dad hat ($35) is adjustable One Size Fits Most.',
@@ -115,7 +132,7 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
   }
 
   return {
-    text: 'I can recommend pieces by season, earth tone, or gift budget, or answer questions about sizing, Printify & Printful craft, Harvest20 savings (20% off), and Free Shipping over $200.',
+    text: 'I can recommend pieces by season, earth tone, wildlife preservation edition, or gift budget—or answer questions about sizing, Printify & Printful craft, Harvest20 savings (20% off), and Free Shipping over $200.',
   };
 }
 

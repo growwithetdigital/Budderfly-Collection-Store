@@ -6,12 +6,14 @@
 import { Check } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
-import { AtelierStory } from './components/AtelierStory';
-import { ButterflySeriesSection } from './components/ButterflySeriesSection';
 import { CollectionGrid } from './components/CollectionGrid';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroCampaign } from './components/HeroCampaign';
+import { MascotElephantSection } from './components/MascotElephantSection';
+import { SeasonalAndGiftGuideSection } from './components/SeasonalAndGiftGuideSection';
+import { SeasonalCarouselSection } from './components/SeasonalCarouselSection';
+import { WildlifePreservationSection } from './components/WildlifePreservationSection';
 import { PRODUCTS, getProductById } from './data/catalog';
 import {
   CartItem,
@@ -40,6 +42,9 @@ const PartnershipModal = lazy(() =>
 const StyleQuizChatbot = lazy(() =>
   import('./components/StyleQuizChatbot').then((m) => ({ default: m.StyleQuizChatbot }))
 );
+const ElephantWorldModal = lazy(() =>
+  import('./components/ElephantWorldModal').then((m) => ({ default: m.ElephantWorldModal }))
+);
 
 const STORAGE_KEYS = {
   CART: 'budderfly_bag_v1',
@@ -67,7 +72,7 @@ export default function App() {
   );
 
   const [showPromo, setShowPromo] = useState(true);
-  const [activeView, setActiveView] = useState<'shop' | 'discover'>('shop');
+  const [activeView, setActiveView] = useState<'home' | 'collection' | 'discover'>('home');
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
   const [activeSeason, setActiveSeason] = useState<SeasonFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -78,6 +83,7 @@ export default function App() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isPartnershipOpen, setIsPartnershipOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
+  const [isElephantWorldOpen, setIsElephantWorldOpen] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -170,38 +176,27 @@ export default function App() {
     );
   }, []);
 
-  const handleSelectView = useCallback((view: 'shop' | 'discover') => {
+  const handleSelectView = useCallback((view: 'home' | 'collection' | 'discover') => {
     setActiveView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleNavigateSection = useCallback((sectionId: string) => {
-    setActiveView('shop');
-    window.setTimeout(() => {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 60);
-  }, []);
+  const handleOpenSection = useCallback(
+    (category: CategoryFilter, season: SeasonFilter = 'all') => {
+      setActiveCategory(category);
+      setActiveSeason(season);
+      setSearchQuery('');
+      setActiveView('collection');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    []
+  );
 
   const handleOpenProductById = useCallback((productId: string) => {
     const found = getProductById(productId);
     if (found) {
       setSelectedProduct(found);
     }
-  }, []);
-
-  const handleExplorePolosHats = useCallback(() => {
-    setActiveView('shop');
-    setActiveCategory('polos-hats');
-    setActiveSeason('all');
-    window.setTimeout(() => {
-      const el = document.getElementById('collection');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 60);
   }, []);
 
   const handleProceedToCheckout = useCallback(() => {
@@ -231,9 +226,9 @@ export default function App() {
           activeCategory={activeCategory}
           onDismissPromo={() => setShowPromo(false)}
           onOpenBag={() => setIsBagOpen(true)}
-          onSelectCategory={setActiveCategory}
+          onOpenSection={handleOpenSection}
+          onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
           onSelectView={handleSelectView}
-          onNavigateSection={handleNavigateSection}
         />
 
         <main>
@@ -254,27 +249,20 @@ export default function App() {
                   }
                 >
                   <DiscoverView
-                    onReturnToShop={() => handleSelectView('shop')}
+                    onReturnToShop={() => handleOpenSection('all')}
                     onOpenProductById={handleOpenProductById}
                     onOpenPartnership={() => setIsPartnershipOpen(true)}
                   />
                 </Suspense>
               </motion.div>
-            ) : (
+            ) : activeView === 'collection' ? (
               <motion.div
-                key="shop-view"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                key="collection-view"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               >
-                <HeroCampaign
-                  onExploreCollection={() => handleNavigateSection('collection')}
-                  onOpenFeaturedProduct={handleOpenProductById}
-                  onOpenDiscover={() => handleSelectView('discover')}
-                  onOpenQuiz={() => setIsQuizOpen(true)}
-                />
-
                 <CollectionGrid
                   products={PRODUCTS}
                   activeCategory={activeCategory}
@@ -290,16 +278,38 @@ export default function App() {
                   onQuickAdd={(product) => handleAddToBag(product)}
                   onToggleWishlist={handleToggleWishlist}
                   onOpenQuiz={() => setIsQuizOpen(true)}
+                  onReturnHome={() => handleSelectView('home')}
                 />
-
-                <ButterflySeriesSection
-                  onOpenProductById={handleOpenProductById}
-                  onExploreSeries={handleExplorePolosHats}
-                />
-
-                <AtelierStory
-                  onOpenProductById={handleOpenProductById}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="home-view"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <HeroCampaign
+                  onOpenSection={handleOpenSection}
+                  onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
                   onOpenDiscover={() => handleSelectView('discover')}
+                />
+
+                <SeasonalCarouselSection onSelectCollection={handleOpenSection} />
+
+                <MascotElephantSection
+                  onOpenSection={handleOpenSection}
+                  onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
+                />
+
+                <WildlifePreservationSection
+                  onOpenSection={handleOpenSection}
+                  onOpenProductById={handleOpenProductById}
+                />
+
+                <SeasonalAndGiftGuideSection
+                  onSelectCollection={handleOpenSection}
+                  onOpenQuiz={() => setIsQuizOpen(true)}
                 />
               </motion.div>
             )}
@@ -308,10 +318,10 @@ export default function App() {
 
         <Footer
           recentOrders={recentOrders}
-          onSelectCategory={setActiveCategory}
+          onOpenSection={handleOpenSection}
           onViewOrder={handleViewPastOrder}
           onOpenDiscover={() => handleSelectView('discover')}
-          onReturnToShop={() => setActiveView('shop')}
+          onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
           onOpenPartnership={() => setIsPartnershipOpen(true)}
           onOpenQuiz={() => setIsQuizOpen(true)}
         />
@@ -369,6 +379,16 @@ export default function App() {
                 setIsQuizOpen(false);
                 setSelectedProduct(prod);
               }}
+            />
+          )}
+
+          {isElephantWorldOpen && (
+            <ElephantWorldModal
+              isOpen={isElephantWorldOpen}
+              onClose={() => setIsElephantWorldOpen(false)}
+              onOpenProductById={handleOpenProductById}
+              onOpenElephantShop={() => handleOpenSection('elephant-shop')}
+              onOpenPartnership={() => setIsPartnershipOpen(true)}
             />
           )}
         </Suspense>

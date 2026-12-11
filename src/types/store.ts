@@ -1,4 +1,11 @@
-export type CategoryFilter = 'all' | 'tees' | 'polos-hats' | 'fleece' | 'sets';
+export type CategoryFilter =
+  | 'all'
+  | 'tees'
+  | 'polos-hats'
+  | 'fleece'
+  | 'wildlife'
+  | 'elephant-shop'
+  | 'sets';
 
 export type SeasonFilter = 'all' | 'spring-summer' | 'fall-winter';
 
@@ -30,6 +37,7 @@ export interface Product {
   toneFamily: ToneFamily;
   price: number;
   tag?: string;
+  conservationNote?: string;
   description: string;
   fabricSpec: string;
   originNote: string;

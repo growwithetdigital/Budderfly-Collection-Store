@@ -1,4 +1,4 @@
-import { Heart, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, Heart, Search, SlidersHorizontal } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
 import { CategoryFilter, Product, SeasonFilter, SortOption } from '../types/store';
@@ -21,12 +21,15 @@ interface CollectionGridProps {
   onQuickAdd: (product: Product) => void;
   onToggleWishlist: (productId: string) => void;
   onOpenQuiz: () => void;
+  onReturnHome: () => void;
 }
 
 const CATEGORIES: Array<{ id: CategoryFilter; label: string }> = [
   { id: 'all', label: 'All Pieces' },
   { id: 'tees', label: 'Tees ($30)' },
   { id: 'polos-hats', label: 'Polos & Hats ($35–$65)' },
+  { id: 'elephant-shop', label: 'The Elephant Shop' },
+  { id: 'wildlife', label: 'Wildlife Preservation' },
   { id: 'fleece', label: 'Hoodies ($75)' },
   { id: 'sets', label: 'Atelier Sets ($85)' },
 ];
@@ -36,6 +39,37 @@ const SEASONS: Array<{ id: SeasonFilter; label: string }> = [
   { id: 'spring-summer', label: 'Spring / Summer' },
   { id: 'fall-winter', label: 'Fall / Winter' },
 ];
+
+const SECTION_HEADLINES: Record<CategoryFilter, { eyebrow: string; title: string }> = {
+  all: {
+    eyebrow: 'Budderfly Collection · Launch Harvest',
+    title: 'All Made-to-Order Silhouettes',
+  },
+  tees: {
+    eyebrow: 'Budderfly Collection · Signature Jersey',
+    title: 'Tailored Organic Cotton Tees',
+  },
+  'polos-hats': {
+    eyebrow: 'Budderfly Collection · Veranda & Club',
+    title: 'Embroidered Polos & Botanical Headwear',
+  },
+  'elephant-shop': {
+    eyebrow: 'Budderfly Collection · Mascot Capsule',
+    title: 'The Elephant Shop',
+  },
+  wildlife: {
+    eyebrow: '100% Organic Cotton · Habitat Stewardship',
+    title: 'Wildlife Preservation Series',
+  },
+  fleece: {
+    eyebrow: 'Budderfly Collection · Heavyweight Fleece',
+    title: 'Brushed Organic Hoodies',
+  },
+  sets: {
+    eyebrow: 'Budderfly Collection · Studio Editions',
+    title: 'Atelier Matched Lounge Sets',
+  },
+};
 
 export function CollectionGrid({
   products,
@@ -52,11 +86,16 @@ export function CollectionGrid({
   onQuickAdd,
   onToggleWishlist,
   onOpenQuiz,
+  onReturnHome,
 }: CollectionGridProps) {
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const list = products.filter((p) => {
-      const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+      const matchesCat =
+        activeCategory === 'all' ||
+        p.category === activeCategory ||
+        (activeCategory === 'elephant-shop' &&
+          (p.category === 'elephant-shop' || p.id === 'plant-manager-tee' || p.id === 'budderfly-crest-polo'));
       const matchesSeason =
         activeSeason === 'all' || p.season === activeSeason || p.season === 'year-round';
       const matchesQuery =
@@ -78,25 +117,56 @@ export function CollectionGrid({
     return list;
   }, [products, activeCategory, activeSeason, searchQuery, sortBy]);
 
+  const headingMeta = SECTION_HEADLINES[activeCategory] || SECTION_HEADLINES.all;
+
   return (
     <section
       id="collection"
-      className="bg-white py-12 sm:py-16 lg:py-20"
+      className="bg-white pb-16 sm:pb-24"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
+      {/* Top Breadcrumb Return Bar */}
+      <div className="border-b border-black/10 bg-[#F7F6F2]">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-10">
+          <button
+            type="button"
+            onClick={onReturnHome}
+            className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.15em] text-[#141414] uppercase transition-colors hover:text-[#9A7B3E]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Return to Campaign Home</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenQuiz}
+            className="inline-flex items-center gap-1.5 border-b border-[#102017]/50 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+          >
+            <BotanicalMark className="h-3.5 w-3.5 text-[#1B4332]" />
+            <span>Need Help Choosing? Take Gift Quiz</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-10 sm:pt-14">
         {/* Editorial Heading & Minimalist Filter Bar */}
         <div className="border-b border-black/10 pb-6">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <p className="text-[10px] font-medium tracking-[0.22em] text-[#9A7B3E] uppercase">
-                Launch Harvest Lineup · {filteredProducts.length} Pieces
+                {headingMeta.eyebrow} · {filteredProducts.length} Pieces
               </p>
-              <h2
-                className="mt-2 font-serif text-3xl font-light tracking-[-0.01em] text-[#141414] sm:text-4xl"
+              <h1
+                className="mt-2 font-serif text-3xl font-light tracking-[-0.01em] text-[#141414] sm:text-5xl"
                 style={{ textWrap: 'balance' }}
               >
-                Tailored tees, embroidered polos, headwear, and heavyweight fleece
-              </h2>
+                {headingMeta.title}
+              </h1>
+              {activeCategory === 'wildlife' && (
+                <p className="mt-2 max-w-2xl text-sm text-[#1B4332]">
+                  Every Wildlife Preservation garment is sewn from 100% organic cotton, with
+                  proceeds supporting wildlife conservation.
+                </p>
+              )}
             </div>
 
             {/* Minimalist Search & Sort */}
@@ -111,7 +181,7 @@ export function CollectionGrid({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Search pieces..."
+                  placeholder="Search section..."
                   className="min-h-[40px] w-full border-b border-black/20 bg-transparent pr-2 pl-6 text-xs text-[#141414] placeholder:text-[#141414]/45 focus:border-[#141414] focus:outline-none"
                 />
               </label>
@@ -135,12 +205,12 @@ export function CollectionGrid({
             </div>
           </div>
 
-          {/* Category Tabs + Season Selector + Quiet Quiz Trigger */}
+          {/* Category Tabs + Season Selector */}
           <div className="mt-6 flex flex-col justify-between gap-4 border-t border-black/8 pt-4 lg:flex-row lg:items-center">
             <div
               role="tablist"
               aria-label="Filter collection by category"
-              className="flex flex-wrap items-center gap-x-6 gap-y-2"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2"
             >
               {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.id;
@@ -151,7 +221,7 @@ export function CollectionGrid({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onCategoryChange(cat.id)}
-                    className={`min-h-[36px] shrink-0 whitespace-nowrap border-b pb-1 text-[11px] font-medium tracking-[0.15em] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102017] ${
+                    className={`min-h-[36px] shrink-0 whitespace-nowrap border-b pb-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102017] ${
                       isActive
                         ? 'border-[#141414] text-[#141414]'
                         : 'border-transparent text-[#141414]/55 hover:border-[#141414]/40 hover:text-[#141414]'
@@ -163,55 +233,39 @@ export function CollectionGrid({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
-              {/* Season Switcher */}
-              <div
-                role="tablist"
-                aria-label="Filter collection by season"
-                className="flex items-center gap-4 border-l border-black/10 pl-0 lg:pl-5"
-              >
-                {SEASONS.map((season) => {
-                  const active = activeSeason === season.id;
-                  return (
-                    <button
-                      key={season.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => onSeasonChange(season.id)}
-                      className={`min-h-[34px] shrink-0 whitespace-nowrap border-b pb-0.5 text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors ${
-                        active
-                          ? 'border-[#9A7B3E] text-[#9A7B3E]'
-                          : 'border-transparent text-[#141414]/50 hover:text-[#141414]'
-                      }`}
-                    >
-                      {season.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Quiet Editorial Quiz Callout */}
-              <button
-                type="button"
-                onClick={onOpenQuiz}
-                className="inline-flex items-center gap-1.5 border-b border-[#102017]/50 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
-              >
-                <BotanicalMark className="h-3.5 w-3.5 text-[#1B4332]" />
-                <span>Style &amp; Gift Quiz</span>
-              </button>
+            <div
+              role="tablist"
+              aria-label="Filter collection by season"
+              className="flex items-center gap-4 border-l border-black/10 pl-0 lg:pl-5"
+            >
+              {SEASONS.map((season) => {
+                const active = activeSeason === season.id;
+                return (
+                  <button
+                    key={season.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => onSeasonChange(season.id)}
+                    className={`min-h-[34px] shrink-0 whitespace-nowrap border-b pb-0.5 text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+                      active
+                        ? 'border-[#9A7B3E] text-[#9A7B3E]'
+                        : 'border-transparent text-[#141414]/50 hover:text-[#141414]'
+                    }`}
+                  >
+                    {season.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Empty Search State */}
+        {/* Empty State */}
         {filteredProducts.length === 0 ? (
           <div className="my-16 border border-black/10 bg-[#F8F7F4] px-6 py-16 text-center">
             <p className="font-serif text-2xl font-light text-[#141414]">
-              No garments match your current selection.
-            </p>
-            <p className="mt-2 text-sm text-[#141414]/65">
-              Reset your filters or launch the Style &amp; Gift Quiz for a tailored suggestion.
+              No garments match your current filter.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <button
@@ -224,13 +278,6 @@ export function CollectionGrid({
                 className="inline-flex min-h-[42px] items-center bg-[#102017] px-6 py-2.5 text-[11px] font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1A3325]"
               >
                 View All Pieces
-              </button>
-              <button
-                type="button"
-                onClick={onOpenQuiz}
-                className="inline-flex min-h-[42px] items-center border border-[#102017] bg-white px-6 py-2.5 text-[11px] font-medium tracking-[0.16em] text-[#102017] uppercase transition-colors hover:bg-[#F5F4F0]"
-              >
-                Open Style &amp; Gift Quiz
               </button>
             </div>
           </div>
@@ -254,7 +301,6 @@ export function CollectionGrid({
                   className="group flex flex-col justify-between"
                 >
                   <div>
-                    {/* 3D Perspective Studio Portrait Plate (<= 3° tilt) — Plant Manager in blazer leads at index 0 */}
                     <MotionCard3D intensity={3}>
                       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F5F4F0] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.22)]">
                         <button
@@ -275,7 +321,6 @@ export function CollectionGrid({
                           />
                         </button>
 
-                        {/* Minimalist Save Icon */}
                         <button
                           type="button"
                           onClick={() => onToggleWishlist(product.id)}
@@ -293,7 +338,6 @@ export function CollectionGrid({
                           />
                         </button>
 
-                        {/* Translucent Hover Quick-Shop Bar */}
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 grid-cols-2 divide-x divide-black/10 border-t border-black/10 bg-white/92 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 lg:grid">
                           <button
                             type="button"
@@ -313,7 +357,6 @@ export function CollectionGrid({
                       </div>
                     </MotionCard3D>
 
-                    {/* Unboxed Luxury Metadata */}
                     <div className="mt-4">
                       <div className="flex items-center gap-2 text-[10px] font-medium tracking-[0.16em] text-[#141414]/55 uppercase">
                         <span>{product.categoryLabel}</span>
@@ -344,7 +387,6 @@ export function CollectionGrid({
                     </div>
                   </div>
 
-                  {/* Minimalist Swatches + Underlined Editorial Actions */}
                   <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-black/8 pt-3">
                     <div className="flex items-center gap-1.5">
                       {product.colors.map((color) => (

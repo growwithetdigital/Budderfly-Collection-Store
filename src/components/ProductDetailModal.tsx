@@ -25,6 +25,7 @@ export function ProductDetailModal({
 }: ProductDetailModalProps) {
   const [selectedSize, setSelectedSize] = useState<string>('M');
   const [selectedColorIndex, setSelectedColorIndex] = useState<number>(0);
+  const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [addedFeedback, setAddedFeedback] = useState<boolean>(false);
   const [compAddedId, setCompAddedId] = useState<string | null>(null);
 
@@ -32,6 +33,7 @@ export function ProductDetailModal({
     if (product) {
       setSelectedSize(product.sizes.includes('M') ? 'M' : product.sizes[0]);
       setSelectedColorIndex(0);
+      setActiveImageIndex(0);
       setAddedFeedback(false);
       setCompAddedId(null);
     }
@@ -49,7 +51,7 @@ export function ProductDetailModal({
   if (!product) return null;
 
   const activeColor = product.colors[selectedColorIndex] || product.colors[0];
-  const activeImage = product.images[0];
+  const activeImage = product.images[activeImageIndex] || product.images[0];
   const complementary = getComplementaryProducts(
     product.complementaryIds,
     [product.id],
@@ -78,7 +80,11 @@ export function ProductDetailModal({
     onAddToBag(product, selectedSize, activeColor.name, activeColor.hex);
     if (complementary[0]) {
       const comp = complementary[0];
-      const defaultSize = comp.sizes.includes(selectedSize) ? selectedSize : 'M';
+      const defaultSize = comp.sizes.includes(selectedSize)
+        ? selectedSize
+        : comp.sizes.includes('M')
+          ? 'M'
+          : comp.sizes[0];
       onAddToBag(comp, defaultSize, comp.colors[0].name, comp.colors[0].hex);
     }
     setAddedFeedback(true);
@@ -100,7 +106,6 @@ export function ProductDetailModal({
         className="relative flex max-h-[100dvh] w-full max-w-[1140px] flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
@@ -112,7 +117,7 @@ export function ProductDetailModal({
 
         {/* Contiguous Purchase Module */}
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left: Gallery */}
+          {/* Left: Gallery with Multi-Plate Support (3D Cinema vs Original Studio Sketch) */}
           <div className="bg-[#F5F4F0] p-5 sm:p-8 lg:col-span-6">
             <div className="aspect-[3/4] w-full overflow-hidden bg-[#ECEAE4]">
               <ResilientImage
@@ -125,6 +130,31 @@ export function ProductDetailModal({
                 title={product.name}
               />
             </div>
+
+            {product.images.length > 1 && (
+              <div className="mt-3 grid grid-cols-4 gap-2.5">
+                {product.images.map((img, idx) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    onClick={() => setActiveImageIndex(idx)}
+                    aria-label={`View plate ${idx + 1} for ${product.name}`}
+                    className={`aspect-[3/4] overflow-hidden border transition-all ${
+                      idx === activeImageIndex
+                        ? 'border-[#102017] ring-1 ring-[#102017]'
+                        : 'border-black/15 opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <ResilientImage
+                      src={img.srcSm}
+                      sizes="100px"
+                      alt={img.alt}
+                      focalPosition={img.focalPosition}
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Right: Purchase Controls & Details */}
@@ -157,6 +187,12 @@ export function ProductDetailModal({
               </div>
 
               <p className="mt-1.5 text-sm text-[#141414]/65">{product.subtitle}</p>
+
+              {product.conservationNote && (
+                <p className="mt-3 border border-[#1B4332]/20 bg-[#F2F7F3] px-3.5 py-2 text-xs font-medium text-[#1B4332]">
+                  {product.conservationNote}
+                </p>
+              )}
 
               <p className="mt-5 text-[15px] leading-relaxed text-[#141414]/85">
                 {product.description}
@@ -194,7 +230,7 @@ export function ProductDetailModal({
                   <span className="font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
                     Select Size
                   </span>
-                  <span className="text-[#1B4332]">In Stock · Ready to Dispatch</span>
+                  <span className="text-[#1B4332]">Made to Order · Ready to Dispatch</span>
                 </div>
                 <div className="mt-3 grid grid-cols-5 gap-2">
                   {product.sizes.map((size) => {
@@ -262,7 +298,7 @@ export function ProductDetailModal({
           </div>
         </div>
 
-        {/* Recommended Complementary Pieces ("Complete the Look") */}
+        {/* Recommended Complementary Pieces */}
         <div className="border-t border-black/10 bg-[#F7F6F2] p-6 sm:p-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -294,6 +330,11 @@ export function ProductDetailModal({
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {complementary.map((comp) => {
               const isJustAdded = compAddedId === comp.id;
+              const defaultSize = comp.sizes.includes(selectedSize)
+                ? selectedSize
+                : comp.sizes.includes('M')
+                  ? 'M'
+                  : comp.sizes[0];
               return (
                 <div
                   key={comp.id}
@@ -333,12 +374,12 @@ export function ProductDetailModal({
                       {isJustAdded ? (
                         <>
                           <Check className="h-3 w-3" aria-hidden="true" />
-                          <span>Added ({selectedSize})</span>
+                          <span>Added ({defaultSize})</span>
                         </>
                       ) : (
                         <>
                           <Plus className="h-3 w-3" aria-hidden="true" />
-                          <span>Add Size {selectedSize}</span>
+                          <span>Add Size {defaultSize}</span>
                         </>
                       )}
                     </button>
