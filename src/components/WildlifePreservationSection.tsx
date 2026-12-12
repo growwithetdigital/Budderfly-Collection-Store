@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { WILDLIFE_COLLECTION } from '../data/catalog';
 import { CategoryFilter } from '../types/store';
+import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
 
 interface WildlifePreservationSectionProps {
@@ -13,46 +14,42 @@ export function WildlifePreservationSection({
   onOpenSection,
   onOpenProductById,
 }: WildlifePreservationSectionProps) {
-  const [sketchModeIds, setSketchModeIds] = useState<Record<string, boolean>>({});
+  const [alternateColorIds, setAlternateColorIds] = useState<Record<string, boolean>>({});
 
-  const toggleSketchView = (id: string) => {
-    setSketchModeIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  const toggleColorModel = (id: string) => {
+    setAlternateColorIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
     <section id="wildlife" className="section-lazy bg-white py-2 sm:py-3">
-      {/* Full-Bleed Widescreen Wildlife Sanctuary Campaign Tile */}
+      {/* Full-Bleed Widescreen Campaign: People Wearing Black & White Wildlife Sanctuary Tees & Hoodies */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.18 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="group relative h-[64vh] min-h-[440px] w-full overflow-hidden bg-[#141414] sm:h-[74vh]"
+        className="group relative h-[64vh] min-h-[460px] w-full overflow-hidden bg-[#141414] sm:h-[74vh]"
       >
-        <motion.div
-          animate={{ scale: [1, 1.04, 1] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-full w-full will-change-transform"
-        >
-          <ResilientImage
-            src={WILDLIFE_COLLECTION.bannerImage.src}
-            srcSm={WILDLIFE_COLLECTION.bannerImage.srcSm}
-            sizes="100vw"
-            alt={WILDLIFE_COLLECTION.bannerImage.alt}
-            focalPosition="center center"
-            title={WILDLIFE_COLLECTION.headline}
-          />
-        </motion.div>
+        <ResilientImage
+          src={WILDLIFE_COLLECTION.bannerImage.src}
+          srcSm={WILDLIFE_COLLECTION.bannerImage.srcSm}
+          sizes="100vw"
+          alt={WILDLIFE_COLLECTION.bannerImage.alt}
+          focalPosition="center 22%"
+          hoverZoom
+          title={WILDLIFE_COLLECTION.headline}
+        />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/15"
         />
 
         <div className="absolute inset-x-0 bottom-0 p-7 sm:p-12 lg:p-16">
-          <div className="max-w-xl">
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-[#8CE08F] uppercase">
-              {WILDLIFE_COLLECTION.eyebrow}
+          <div className="max-w-2xl">
+            <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-[#8CE08F] uppercase">
+              <BotanicalMark className="h-4 w-4" />
+              <span>{WILDLIFE_COLLECTION.eyebrow}</span>
             </p>
             <h2
               className="mt-2 font-serif text-4xl font-light text-white sm:text-5xl lg:text-6xl"
@@ -60,8 +57,11 @@ export function WildlifePreservationSection({
             >
               {WILDLIFE_COLLECTION.headline}
             </h2>
-            <p className="mt-2.5 text-xs leading-relaxed text-white/85 sm:text-sm">
+            <p className="mt-3 text-xs leading-relaxed text-white/90 sm:text-sm">
               {WILDLIFE_COLLECTION.subtitle}
+            </p>
+            <p className="mt-2 max-w-xl text-[11px] leading-relaxed text-white/75 sm:text-xs">
+              {WILDLIFE_COLLECTION.sanctuaryEcoNote}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-6">
@@ -70,18 +70,26 @@ export function WildlifePreservationSection({
                 onClick={() => onOpenSection('wildlife')}
                 className="border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
               >
-                Shop Wildlife Preservation
+                Shop Wildlife Sanctuary Series
               </button>
             </div>
           </div>
         </div>
       </motion.div>
 
-      {/* Edge-to-Edge 3-Column 3D Animated Conservation Showcase */}
+      {/* Edge-to-Edge 3-Column Apparel Showcase — Strictly People Wearing Black or White Tees & Hoodies */}
       <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
         {WILDLIFE_COLLECTION.guardians.map((guardian, idx) => {
-          const showingSketch = Boolean(sketchModeIds[guardian.id]);
-          const activeMedia = showingSketch ? guardian.sketchImage : guardian.cinemaImage;
+          const hasAlternate = Boolean(guardian.alternateImage);
+          const showingAlternate = hasAlternate && Boolean(alternateColorIds[guardian.id]);
+          const activeMedia =
+            showingAlternate && guardian.alternateImage
+              ? guardian.alternateImage
+              : guardian.primaryImage;
+          const activeProductId =
+            showingAlternate && guardian.alternateProductId
+              ? guardian.alternateProductId
+              : guardian.productId;
 
           return (
             <motion.article
@@ -90,56 +98,47 @@ export function WildlifePreservationSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.52, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative aspect-[4/3] min-h-[360px] w-full overflow-hidden bg-[#141414] sm:min-h-[420px]"
+              className="group relative aspect-[3/4] min-h-[420px] w-full overflow-hidden bg-[#141414]"
             >
               <button
                 type="button"
-                onClick={() => onOpenProductById(guardian.productId)}
+                onClick={() => onOpenProductById(activeProductId)}
                 aria-label={`Inspect organic cotton garment featuring ${guardian.title}`}
                 className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <motion.div
-                  animate={
-                    showingSketch
-                      ? { scale: 1 }
-                      : { scale: [1, 1.035, 1] }
-                  }
-                  transition={{
-                    duration: 14 + idx * 2,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                  className="h-full w-full will-change-transform"
-                >
-                  <ResilientImage
-                    src={activeMedia.src}
-                    srcSm={activeMedia.srcSm}
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    alt={activeMedia.alt}
-                    focalPosition="center 35%"
-                    hoverZoom
-                    title={guardian.title}
-                  />
-                </motion.div>
+                <ResilientImage
+                  src={activeMedia.src}
+                  srcSm={activeMedia.srcSm}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  alt={activeMedia.alt}
+                  focalPosition={activeMedia.focalPosition}
+                  hoverZoom
+                  title={guardian.title}
+                />
               </button>
 
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
               />
 
-              {/* Toggle between 3D Animated Cinema View and Original Studio Sketch */}
-              <button
-                type="button"
-                onClick={() => toggleSketchView(guardian.id)}
-                className="absolute top-4 right-4 border border-white/30 bg-black/55 px-3 py-1.5 text-[10px] font-medium tracking-[0.14em] text-white uppercase backdrop-blur-xs transition-colors hover:border-white hover:bg-black/75"
-              >
-                {showingSketch ? 'View 3D Cinema' : 'View Original Sketch'}
-              </button>
+              {/* Toggle Between Black & White Silhouettes Worn on Models */}
+              {hasAlternate && guardian.alternateToggleLabel && (
+                <button
+                  type="button"
+                  onClick={() => toggleColorModel(guardian.id)}
+                  className="absolute top-4 right-4 border border-white/30 bg-black/55 px-3 py-1.5 text-[10px] font-medium tracking-[0.14em] text-white uppercase backdrop-blur-xs transition-colors hover:border-white hover:bg-black/80"
+                >
+                  {showingAlternate
+                    ? guardian.primaryToggleLabel
+                    : guardian.alternateToggleLabel}
+                </button>
+              )}
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                <p className="text-[10px] font-semibold tracking-[0.16em] text-[#8CE08F] uppercase">
-                  100% Organic Cotton
+                <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#8CE08F] uppercase">
+                  <BotanicalMark className="h-3.5 w-3.5" />
+                  <span>{guardian.fabricLabel}</span>
                 </p>
                 <h3 className="mt-1 font-serif text-2xl font-light text-white sm:text-3xl">
                   {guardian.title}
@@ -150,10 +149,10 @@ export function WildlifePreservationSection({
 
                 <button
                   type="button"
-                  onClick={() => onOpenProductById(guardian.productId)}
+                  onClick={() => onOpenProductById(activeProductId)}
                   className="pointer-events-auto mt-3.5 inline-block border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
                 >
-                  Shop Piece
+                  Shop Black &amp; White Editions
                 </button>
               </div>
             </motion.article>

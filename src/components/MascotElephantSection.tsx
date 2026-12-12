@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ELEPHANT_MASCOT_WORLD } from '../data/catalog';
 import { CategoryFilter } from '../types/store';
+import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
 
 interface MascotElephantSectionProps {
@@ -21,7 +22,7 @@ export function MascotElephantSection({
     >
       {/* 50/50 Full-Bleed Split — Mirroring Polo Bear Shop & The Polo Bear Chronicles */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        {/* Left Tile: The Elephant Shop */}
+        {/* Left Tile: The Elephant Shop (Always Accompanied by Official Budderfly Logo) */}
         <motion.article
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -48,12 +49,21 @@ export function MascotElephantSection({
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20"
           />
 
+          {/* Companion House Crest Lockup Accompanying the 3D Elephant Mascot */}
+          <div className="pointer-events-none absolute top-5 right-5 flex items-center gap-2.5 border border-white/25 bg-black/50 px-3.5 py-2 backdrop-blur-xs sm:top-7 sm:right-7">
+            <BotanicalMark className="h-6 w-6 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]" />
+            <span className="text-[10px] font-medium tracking-[0.18em] text-white uppercase">
+              Budderfly Collection
+            </span>
+          </div>
+
           <div className="pointer-events-none absolute inset-x-0 bottom-0 p-7 sm:p-11">
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-white/85 uppercase">
-              {shopPanel.eyebrow}
+            <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-white/90 uppercase">
+              <BotanicalMark className="h-4 w-4" />
+              <span>{shopPanel.eyebrow}</span>
             </p>
             <h2 className="mt-2 font-serif text-3xl font-light text-white sm:text-5xl">
               {shopPanel.title}
@@ -96,7 +106,7 @@ export function MascotElephantSection({
           </div>
         </motion.article>
 
-        {/* Right Tile: The Budderfly Elephant Chronicles (Short Film + Studio Blogs) */}
+        {/* Right Tile: The Budderfly Elephant Chronicles (Always Accompanied by Official Budderfly Logo) */}
         <motion.article
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -123,12 +133,21 @@ export function MascotElephantSection({
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20"
           />
 
+          {/* Companion House Crest Lockup Accompanying the 3D Elephant Chronicles */}
+          <div className="pointer-events-none absolute top-5 right-5 flex items-center gap-2.5 border border-white/25 bg-black/50 px-3.5 py-2 backdrop-blur-xs sm:top-7 sm:right-7">
+            <BotanicalMark className="h-6 w-6 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]" />
+            <span className="text-[10px] font-medium tracking-[0.18em] text-[#E3CA94] uppercase">
+              Official House Feature
+            </span>
+          </div>
+
           <div className="pointer-events-none absolute inset-x-0 bottom-0 p-7 sm:p-11">
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-white/85 uppercase">
-              {chroniclesPanel.eyebrow}
+            <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-white/90 uppercase">
+              <BotanicalMark className="h-4 w-4" />
+              <span>{chroniclesPanel.eyebrow}</span>
             </p>
             <h2 className="mt-2 font-serif text-3xl font-light italic text-white sm:text-5xl">
               {chroniclesPanel.title}

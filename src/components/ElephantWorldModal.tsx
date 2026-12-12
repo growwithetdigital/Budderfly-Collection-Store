@@ -112,6 +112,14 @@ export function ElephantWorldModal({
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/25"
             />
 
+            {/* Official Budderfly Collection Crest Companion Lockup */}
+            <div className="pointer-events-none absolute top-4 right-4 flex items-center gap-2 border border-white/25 bg-black/55 px-3 py-1.5 backdrop-blur-xs sm:top-6 sm:right-8">
+              <BotanicalMark className="h-5 w-5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]" />
+              <span className="hidden text-[10px] font-medium tracking-[0.16em] text-white uppercase sm:inline">
+                Budderfly Collection
+              </span>
+            </div>
+
             {/* Scene Controls Top-Left */}
             <div className="absolute top-4 left-4 flex items-center gap-2.5 sm:top-6 sm:left-8">
               <button

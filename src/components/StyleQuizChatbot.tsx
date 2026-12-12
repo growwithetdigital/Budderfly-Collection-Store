@@ -98,13 +98,13 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
     };
   }
 
-  if (q.includes('hoodie') || q.includes('winter') || q.includes('fall') || q.includes('fleece')) {
+  if (q.includes('hoodie') || q.includes('winter') || q.includes('fall') || q.includes('fleece') || q.includes('beanie')) {
     const coldPicks = PRODUCTS.filter((p) =>
-      ['espresso-crest-hoodie', 'heritage-sanctuary-fleece', 'nocturne-panther-hoodie'].includes(p.id)
+      ['budderfly-cursive-hoodie', 'espresso-crest-hoodie', 'nocturne-panther-hoodie', 'plant-manager-beanie'].includes(p.id)
     );
     return {
-      text: 'For Fall / Winter warmth, explore our 480–500gsm heavyweight organic fleece hoodies ($75), tailored to layer cleanly beneath wool overcoats without excess bulk.',
-      recommendations: coldPicks,
+      text: 'For Fall / Winter warmth, explore our 480–500gsm heavyweight organic fleece hoodies ($75) and cuffed knit beanies ($35), tailored to layer cleanly beneath wool overcoats without excess bulk.',
+      recommendations: coldPicks.slice(0, 3),
     };
   }
 
@@ -112,15 +112,16 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
     q.includes('wildlife') ||
     q.includes('conservation') ||
     q.includes('preservation') ||
+    q.includes('sanctuary') ||
     q.includes('elephant') ||
     q.includes('panther') ||
     q.includes('chimp')
   ) {
     const wildlifePicks = PRODUCTS.filter((p) =>
-      ['sanctuary-elephant-tee', 'nocturne-panther-hoodie', 'sanctuary-chimp-tee', 'elephant-chronicle-crew'].includes(p.id)
+      ['sanctuary-elephant-tee', 'nocturne-panther-hoodie', 'sanctuary-chimp-tee', 'sanctuary-elephant-hoodie'].includes(p.id)
     );
     return {
-      text: 'Our Wildlife Preservation garments are crafted strictly from 100% organic cotton, with proceeds from every piece supporting wildlife preservation—alongside our tailored Budderfly Elephant Mascot signature tee.',
+      text: 'Our Wildlife Sanctuary garments come in Black and Chalk White organic cotton tees ($30) and 500gsm fleece hoodies ($75), crafted with water-based inks and waste-free fulfillment to protect endangered habitats.',
       recommendations: wildlifePicks.slice(0, 3),
     };
   }

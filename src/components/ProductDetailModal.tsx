@@ -211,7 +211,12 @@ export function ProductDetailModal({
                     <button
                       key={color.name}
                       type="button"
-                      onClick={() => setSelectedColorIndex(idx)}
+                      onClick={() => {
+                        setSelectedColorIndex(idx);
+                        if (product.images[idx]) {
+                          setActiveImageIndex(idx);
+                        }
+                      }}
                       aria-label={`Select color ${color.name}`}
                       className={`flex h-9 w-9 items-center justify-center border transition-all ${
                         idx === selectedColorIndex
