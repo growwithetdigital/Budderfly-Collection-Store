@@ -161,7 +161,7 @@ export function CollectionGrid({
             </div>
 
             {/* Minimalist Search & Sort */}
-            <div className="flex items-center gap-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
               <label className="relative flex-1 sm:w-52">
                 <span className="sr-only">Search garments</span>
                 <Search
@@ -186,7 +186,7 @@ export function CollectionGrid({
                 <select
                   value={sortBy}
                   onChange={(e) => onSortChange(e.target.value as SortOption)}
-                  className="min-h-[40px] appearance-none border-b border-black/20 bg-transparent pr-4 pl-6 text-xs font-medium text-[#141414] focus:border-[#141414] focus:outline-none"
+                  className="min-h-[40px] w-full appearance-none border-b border-black/20 bg-transparent pr-4 pl-6 text-xs font-medium text-[#141414] focus:border-[#141414] focus:outline-none sm:w-auto"
                 >
                   <option value="curated">Recommended Order</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -197,11 +197,11 @@ export function CollectionGrid({
           </div>
 
           {/* Category Tabs */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-black/8 pt-4">
+          <div className="mt-6 flex items-center justify-between gap-4 border-t border-black/8 pt-4">
             <div
               role="tablist"
               aria-label="Filter collection by category"
-              className="flex flex-wrap items-center gap-x-5 gap-y-2"
+              className="no-scrollbar flex w-full flex-nowrap items-center gap-x-5 gap-y-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
             >
               {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.id;

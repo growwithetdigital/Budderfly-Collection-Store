@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { FormEvent, useState } from 'react';
 import { CategoryFilter, OrderRecord } from '../types/store';
 import { BotanicalMark } from './BotanicalMark';
+import { SocialLinks } from './SocialLinks';
 
 interface FooterProps {
   recentOrders: OrderRecord[];
@@ -56,13 +57,13 @@ export function Footer({
         />
       </svg>
 
-      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* House Identity */}
+      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-10 sm:py-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* House Identity & Social Channels */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
               <BotanicalMark className="h-6 w-6" />
-              <p className="font-serif text-xl font-normal tracking-[0.24em] uppercase sm:text-2xl">
+              <p className="font-serif text-lg font-normal tracking-[0.22em] uppercase sm:text-2xl sm:tracking-[0.24em]">
                 BUDDERFLY COLLECTION
               </p>
             </div>
@@ -71,6 +72,7 @@ export function Footer({
               Tailored apparel, accessories, wildlife preservation editions, and studio prints built
               with restraint.
             </p>
+            <SocialLinks variant="dark" className="mt-6" />
             {recentOrders.length > 0 && (
               <div className="mt-6 border-t border-white/15 pt-5">
                 <p className="text-[11px] font-medium tracking-[0.14em] text-[#C5A567] uppercase">

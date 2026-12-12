@@ -12,6 +12,7 @@ import {
 import { BotanicalMark } from './BotanicalMark';
 import { MotionCard3D } from './MotionCard3D';
 import { ResilientImage } from './ResilientImage';
+import { SocialLinks } from './SocialLinks';
 
 interface DiscoverViewProps {
   onReturnToShop: () => void;
@@ -123,6 +124,7 @@ export function DiscoverView({
                   Wholesale &amp; Gifting
                 </button>
               </div>
+              <SocialLinks variant="light" className="mt-6 border-t border-black/10 pt-5" />
             </div>
           </div>
 
