@@ -91,7 +91,7 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
                 ? 'corporate executive gifting'
                 : 'independent boutique stockist'}{' '}
               request for <strong className="font-medium text-[#141414]">{organization}</strong> (
-              {estimatedUnits}). A tailored line sheet and made-to-order timeline will be sent to{' '}
+              {estimatedUnits}). A tailored line sheet and studio schedule will be sent to{' '}
               <strong className="font-medium text-[#141414]">{email}</strong> within one business
               day.
             </p>
@@ -106,8 +106,8 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-6">
             <p className="text-sm leading-relaxed text-[#141414]/75">
-              Built for scale without overproduction. Whether outfitting a Fortune 500 leadership
-              retreat or curating a neighborhood retail rack, every order is crafted on demand.
+              Whether outfitting a Fortune 500 leadership retreat or curating a neighborhood retail
+              rack, every allocation is tailored in small batches from organic cotton fibers.
             </p>
 
             {/* Track Selector */}

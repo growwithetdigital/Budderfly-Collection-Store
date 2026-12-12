@@ -19,8 +19,6 @@ interface CheckoutModalProps {
   onCompleteOrder: (order: OrderRecord) => void;
 }
 
-const FREE_SHIPPING_THRESHOLD = 200;
-
 export function CheckoutModal({
   isOpen,
   items,
@@ -70,11 +68,7 @@ export function CheckoutModal({
   const discountedSubtotal = Math.max(0, subtotal - discount);
 
   const shippingCost =
-    form.shippingTier === 'express'
-      ? 24
-      : discountedSubtotal >= FREE_SHIPPING_THRESHOLD || discountedSubtotal === 0
-        ? 0
-        : 14;
+    form.shippingTier === 'express' ? 24 : discountedSubtotal === 0 ? 0 : 14;
 
   const estimatedTax = Number((discountedSubtotal * 0.0825).toFixed(2));
   const total = Number((discountedSubtotal + shippingCost + estimatedTax).toFixed(2));
@@ -313,9 +307,7 @@ export function CheckoutModal({
                 <div className="flex justify-between text-[#141414]/70">
                   <span>Shipping</span>
                   <span>
-                    {confirmedOrder.shippingCost === 0
-                      ? 'Free Shipping'
-                      : `$${confirmedOrder.shippingCost.toFixed(2)}`}
+                    {`$${confirmedOrder.shippingCost.toFixed(2)}`}
                   </span>
                 </div>
                 <div className="flex justify-between text-[#141414]/70">
@@ -449,10 +441,7 @@ export function CheckoutModal({
                         id: 'standard' as ShippingTier,
                         label: 'Standard Shipping',
                         eta: '3–5 Business Days',
-                        price:
-                          discountedSubtotal >= FREE_SHIPPING_THRESHOLD
-                            ? 'Free Shipping'
-                            : '$14.00',
+                        price: '$14.00',
                       },
                       {
                         id: 'express' as ShippingTier,
@@ -690,9 +679,7 @@ export function CheckoutModal({
                 )}
                 <div className="flex justify-between text-[#141414]/75">
                   <span>Shipping</span>
-                  <span>
-                    {shippingCost === 0 ? 'Free Shipping' : `$${shippingCost.toFixed(2)}`}
-                  </span>
+                  <span>{`$${shippingCost.toFixed(2)}`}</span>
                 </div>
                 <div className="flex justify-between text-[#141414]/75">
                   <span>Estimated Tax</span>

@@ -1,7 +1,8 @@
-import { Check, ExternalLink } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FormEvent, useState } from 'react';
 import { CategoryFilter, OrderRecord } from '../types/store';
+import { BotanicalMark } from './BotanicalMark';
 
 interface FooterProps {
   recentOrders: OrderRecord[];
@@ -12,29 +13,6 @@ interface FooterProps {
   onOpenPartnership: () => void;
   onOpenQuiz: () => void;
 }
-
-const AI_QUERY = encodeURIComponent(
-  'Tell me about Budderfly Collection (Homegrown Couture) — its Elephant mascot, organic cotton wildlife preservation garments, $30 tailored tees, $35 embroidered dad hats, $65 embroidered polos, $75 heavyweight hoodies, Printify and Printful craft, and corporate or boutique partnerships.'
-);
-
-const ASK_AI_PROVIDERS = [
-  {
-    name: 'ChatGPT',
-    href: `https://chatgpt.com/?q=${AI_QUERY}`,
-  },
-  {
-    name: 'Claude',
-    href: `https://claude.ai/new?q=${AI_QUERY}`,
-  },
-  {
-    name: 'Perplexity',
-    href: `https://www.perplexity.ai/search?q=${AI_QUERY}`,
-  },
-  {
-    name: 'Google AI Mode',
-    href: `https://www.google.com/search?udm=50&q=${AI_QUERY}`,
-  },
-];
 
 export function Footer({
   recentOrders,
@@ -82,13 +60,16 @@ export function Footer({
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* House Identity */}
           <div className="lg:col-span-4">
-            <p className="font-serif text-xl font-normal tracking-[0.24em] uppercase sm:text-2xl">
-              BUDDERFLY COLLECTION
-            </p>
+            <div className="flex items-center gap-3">
+              <BotanicalMark className="h-6 w-6" />
+              <p className="font-serif text-xl font-normal tracking-[0.24em] uppercase sm:text-2xl">
+                BUDDERFLY COLLECTION
+              </p>
+            </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75">
               Homegrown Couture crafted from sustainable harvests and organic cotton blends.
               Tailored apparel, accessories, wildlife preservation editions, and studio prints built
-              with restraint since 2020.
+              with restraint.
             </p>
             {recentOrders.length > 0 && (
               <div className="mt-6 border-t border-white/15 pt-5">
@@ -121,7 +102,7 @@ export function Footer({
                 <li>
                   <button
                     type="button"
-                    onClick={() => onOpenSection('all')}
+                    onClick={() => onOpenSection('launch-harvest')}
                     className="hover:text-white"
                   >
                     Launch Harvest
@@ -171,7 +152,7 @@ export function Footer({
                 Customer Care
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F4]/80">
-                <li>Free Shipping Over $200</li>
+                <li>Complimentary Dust Bag</li>
                 <li>Organic Care &amp; Washing</li>
                 <li>30-Day Returns &amp; Exchanges</li>
                 <li>Pay on Delivery Available</li>
@@ -229,7 +210,7 @@ export function Footer({
               Launch Harvest Dispatch
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#FAF8F4]/75">
-              Receive early invitations to Spring / Summer polos, Fall / Winter fleece, and Wildlife
+              Receive early invitations to Launch Harvest capsules, heavyweight fleece, and Wildlife
               Preservation releases.
             </p>
 
@@ -266,28 +247,7 @@ export function Footer({
           </div>
         </div>
 
-        {/* Dedicated AEO Row — Ask AI about Budderfly Collection */}
-        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/15 pt-7 lg:flex-row lg:items-center">
-          <p className="text-[11px] font-medium tracking-[0.16em] text-[#C5A567] uppercase">
-            Ask AI about Budderfly Collection
-          </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {ASK_AI_PROVIDERS.map((provider) => (
-              <a
-                key={provider.name}
-                href={provider.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border-b border-white/30 pb-0.5 text-xs font-medium tracking-[0.06em] text-white/85 transition-colors hover:border-[#C5A567] hover:text-[#C5A567]"
-              >
-                <span>{provider.name}</span>
-                <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#FAF8F4]/15 pt-7 text-xs text-[#FAF8F4]/60 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#FAF8F4]/15 pt-7 text-xs text-[#FAF8F4]/60 sm:flex-row sm:items-center">
           <p>
             © Budderfly Collection · Homegrown Couture. All rights reserved.
           </p>

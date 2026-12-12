@@ -1,5 +1,6 @@
 export type CategoryFilter =
   | 'all'
+  | 'launch-harvest'
   | 'tees'
   | 'polos-hats'
   | 'fleece'
@@ -30,13 +31,14 @@ export interface Product {
   sku: string;
   name: string;
   subtitle: string;
-  category: Exclude<CategoryFilter, 'all'>;
+  category: Exclude<CategoryFilter, 'all' | 'launch-harvest'>;
   categoryLabel: string;
   season: Exclude<SeasonFilter, 'all'> | 'year-round';
   seasonLabel: string;
   toneFamily: ToneFamily;
   price: number;
   tag?: string;
+  isLaunchHarvest?: boolean;
   conservationNote?: string;
   description: string;
   fabricSpec: string;

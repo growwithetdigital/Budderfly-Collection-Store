@@ -2,11 +2,11 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useRef } from 'react';
 import { SEASONAL_CAROUSEL } from '../data/catalog';
-import { CategoryFilter, SeasonFilter } from '../types/store';
+import { CategoryFilter } from '../types/store';
 import { ResilientImage } from './ResilientImage';
 
 interface SeasonalCarouselSectionProps {
-  onSelectCollection: (category: CategoryFilter, season?: SeasonFilter) => void;
+  onSelectCollection: (category: CategoryFilter) => void;
 }
 
 export function SeasonalCarouselSection({
@@ -26,23 +26,23 @@ export function SeasonalCarouselSection({
 
   return (
     <section className="bg-white pt-10 pb-8 sm:pt-14 sm:pb-12">
-      {/* Ralph Lauren Header Strip: Serif Prompt Left + < | > Boxed Controls Right */}
+      {/* Header Strip: Serif Prompt Left + < | > Boxed Controls Right */}
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-10">
         <h2
           className="font-serif text-xl font-normal tracking-[-0.01em] text-[#141414] sm:text-2xl"
           style={{ textWrap: 'balance' }}
         >
-          Explore seasonal collections, iconic accessories, and more
+          Explore signature collections, iconic accessories, and more
         </h2>
 
         <div
           className="inline-flex shrink-0 items-center border border-black/15 bg-[#EFECE6]"
-          aria-label="Scroll seasonal collections"
+          aria-label="Scroll curated collections"
         >
           <button
             type="button"
             onClick={() => scrollRail('prev')}
-            aria-label="Previous seasonal collection"
+            aria-label="Previous collection"
             className="flex h-8 w-8 items-center justify-center text-[#141414]/75 transition-colors hover:bg-black/5 hover:text-[#141414]"
           >
             <ChevronLeft className="h-3.5 w-3.5 stroke-[1.6]" />
@@ -51,7 +51,7 @@ export function SeasonalCarouselSection({
           <button
             type="button"
             onClick={() => scrollRail('next')}
-            aria-label="Next seasonal collection"
+            aria-label="Next collection"
             className="flex h-8 w-8 items-center justify-center text-[#141414]/75 transition-colors hover:bg-black/5 hover:text-[#141414]"
           >
             <ChevronRight className="h-3.5 w-3.5 stroke-[1.6]" />
@@ -75,7 +75,7 @@ export function SeasonalCarouselSection({
           >
             <button
               type="button"
-              onClick={() => onSelectCollection(tile.category, tile.season)}
+              onClick={() => onSelectCollection(tile.category)}
               aria-label={`Open ${tile.title}`}
               className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
             >
@@ -105,7 +105,7 @@ export function SeasonalCarouselSection({
 
               <button
                 type="button"
-                onClick={() => onSelectCollection(tile.category, tile.season)}
+                onClick={() => onSelectCollection(tile.category)}
                 className="pointer-events-auto mt-3 inline-block border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
               >
                 {tile.cta}

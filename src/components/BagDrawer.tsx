@@ -2,7 +2,6 @@ import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { getComplementaryProducts, getProductById } from '../data/catalog';
 import { CartItem, Product } from '../types/store';
-import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
 
 interface BagDrawerProps {
@@ -14,8 +13,6 @@ interface BagDrawerProps {
   onAddComplementary: (product: Product, size: string, colorName: string, colorHex: string) => void;
   onProceedToCheckout: () => void;
 }
-
-const FREE_SHIPPING_THRESHOLD = 200;
 
 export function BagDrawer({
   isOpen,
@@ -32,9 +29,6 @@ export function BagDrawer({
     const product = getProductById(item.productId);
     return sum + (product ? product.price * item.quantity : 0);
   }, 0);
-
-  const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-  const progressPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
 
   const cartProductIds = items.map((item) => item.productId);
   const recommended = getComplementaryProducts(
@@ -77,31 +71,6 @@ export function BagDrawer({
           >
             <X className="h-4 w-4" />
           </button>
-        </div>
-
-        {/* Free Shipping Progress */}
-        <div className="border-b border-black/10 bg-[#F7F6F2] px-6 py-3.5">
-          <p className="text-xs text-[#141414]/80">
-            {remainingForFreeShipping === 0 ? (
-              <span className="font-medium text-[#1B4332]">
-                Free Shipping unlocked on your order.
-              </span>
-            ) : (
-              <span>
-                Add{' '}
-                <strong className="font-semibold tabular-nums">
-                  ${remainingForFreeShipping.toFixed(2)}
-                </strong>{' '}
-                more for Free Shipping on orders over $200.
-              </span>
-            )}
-          </p>
-          <div className="mt-2 h-1 w-full bg-[#14281D]/12">
-            <div
-              className="h-full bg-[#14281D] transition-all duration-300"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
         </div>
 
         {/* Scrollable Content */}
@@ -188,10 +157,9 @@ export function BagDrawer({
           {/* Recommended Complementary Pieces inside Bag Drawer */}
           {recommended.length > 0 && (
             <div className="mt-8 border-t border-[#14281D]/15 pt-6">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] text-[#9A7B3E] uppercase">
-                <BotanicalMark className="h-3.5 w-3.5 text-[#1B4332]" />
-                <span>Recommended Complementary Pieces</span>
-              </div>
+              <p className="text-[11px] font-medium tracking-[0.14em] text-[#9A7B3E] uppercase">
+                Recommended Complementary Pieces
+              </p>
               <p className="mt-1 text-xs text-[#141414]/65">
                 Handpicked garments designed to pair effortlessly with your bag.
               </p>

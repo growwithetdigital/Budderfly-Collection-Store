@@ -1,5 +1,6 @@
 import { ShoppingBag, X } from 'lucide-react';
 import { CategoryFilter } from '../types/store';
+import { BotanicalMark } from './BotanicalMark';
 
 interface HeaderProps {
   cartCount: number;
@@ -41,21 +42,21 @@ export function Header({
     <div className="sticky top-0 z-40 w-full">
       {showPromo && (
         <div className="flex h-8 items-center justify-between bg-[#102017] px-3 text-[11px] tracking-[0.06em] text-white/95 sm:px-10">
-          <span className="hidden w-24 text-[10px] tracking-[0.14em] text-white/65 uppercase lg:inline-block">
-            Est. 2020
+          <span className="hidden w-28 text-[10px] tracking-[0.14em] text-white/65 uppercase lg:inline-block">
+            Homegrown Couture
           </span>
           <p className="truncate text-center">
-            Free Shipping Over $200 · Use Code{' '}
+            Use Code{' '}
             <button
               type="button"
-              onClick={() => onOpenSection('all')}
+              onClick={() => onOpenSection('launch-harvest')}
               className="underline underline-offset-4 transition-opacity hover:opacity-80"
             >
               Harvest20
             </button>{' '}
             for 20% Off Launch Harvest
           </p>
-          <div className="flex w-auto shrink-0 items-center justify-end gap-3 lg:w-24">
+          <div className="flex w-auto shrink-0 items-center justify-end gap-3 lg:w-28">
             <button
               type="button"
               onClick={onDismissPromo}
@@ -70,13 +71,14 @@ export function Header({
 
       <header className="border-b border-black/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3.5 sm:gap-8 sm:px-10">
-          {/* Zone 1: Wide-Tracked Editorial Brand Wordmark */}
+          {/* Zone 1: Transparent Budderfly Logo Directly Beside Wide-Tracked Brand Wordmark */}
           <a
             href="#top"
             onClick={handleLogoClick}
-            className="shrink-0 whitespace-nowrap font-serif text-[15px] font-normal tracking-[0.2em] text-[#141414] uppercase sm:text-[21px] sm:tracking-[0.26em]"
+            className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-serif text-[14px] font-normal tracking-[0.2em] text-[#141414] uppercase sm:gap-3 sm:text-[20px] sm:tracking-[0.25em]"
           >
-            BUDDERFLY COLLECTION
+            <BotanicalMark className="h-6 w-6 sm:h-7 sm:w-7" />
+            <span>BUDDERFLY COLLECTION</span>
           </a>
 
           {/* Zone 2: Wide-Tracked 5-Item Single-Line Luxury Navigation */}
@@ -86,8 +88,10 @@ export function Header({
           >
             <button
               type="button"
-              onClick={() => onOpenSection('all')}
-              className={navLinkClass(activeView === 'collection' && activeCategory === 'all')}
+              onClick={() => onOpenSection('launch-harvest')}
+              className={navLinkClass(
+                activeView === 'collection' && activeCategory === 'launch-harvest'
+              )}
             >
               Launch Harvest
             </button>

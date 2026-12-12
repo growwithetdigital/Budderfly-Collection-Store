@@ -103,8 +103,8 @@ export function DiscoverView({
                 House Journal · Issue No. 01
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-[#141414]/75">
-                How homegrown roots, heavyweight organic textiles, and made-to-order discipline
-                shape every Budderfly Collection garment and print.
+                How homegrown roots, heavyweight organic textiles, and small-batch craft shape
+                every Budderfly Collection garment and print.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-6">
                 <button
@@ -278,7 +278,7 @@ export function DiscoverView({
               </MotionCard3D>
               <div className="mt-3 flex items-center justify-between text-[11px] tracking-[0.14em] text-white/65 uppercase">
                 <span>{FOUNDER_PROFILE.name}</span>
-                <span>{FOUNDER_PROFILE.role} · Est. 2020</span>
+                <span>{FOUNDER_PROFILE.role} · Budderfly Collection</span>
               </div>
             </div>
 
@@ -430,8 +430,8 @@ export function DiscoverView({
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#141414]/75">
                 Whether you represent a Fortune 500 hospitality or corporate gifting program or a
-                family-owned neighborhood shop, we tailor volume allocations on demand with zero
-                dead inventory.
+                family-owned neighborhood shop, we curate tailored garment allocations with personal
+                studio support.
               </p>
 
               <button

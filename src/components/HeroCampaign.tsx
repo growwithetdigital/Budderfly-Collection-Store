@@ -2,7 +2,6 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import { HERO_CAMPAIGN_MEDIA } from '../data/catalog';
 import { CategoryFilter } from '../types/store';
-import { BotanicalMark } from './BotanicalMark';
 
 interface HeroCampaignProps {
   onOpenSection: (category: CategoryFilter) => void;
@@ -24,7 +23,7 @@ export function HeroCampaign({
 
   return (
     <section ref={heroRef} id="top" className="relative overflow-hidden bg-[#102017]">
-      {/* Full-Bleed Campaign Hero Photograph */}
+      {/* Full-Bleed Malibu Coastal Campaign Hero Photograph */}
       <div className="relative h-[74vh] min-h-[500px] w-full overflow-hidden sm:h-[82vh] lg:h-[88vh]">
         <motion.div
           initial={{ opacity: 0.94, scale: 1.02 }}
@@ -42,26 +41,19 @@ export function HeroCampaign({
             loading="eager"
             decoding="sync"
             fetchPriority="high"
-            className="h-full w-full object-cover object-[center_28%]"
+            className="h-full w-full object-cover object-[center_26%]"
           />
         </motion.div>
 
         {/* Measured Gradient Scrim for White Typography Legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/15"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
         />
 
-        {/* Overlaid Ralph Lauren-Style Bottom-Centered Lockup with Exact Budderfly Logo */}
+        {/* Overlaid Ralph Lauren-Style Bottom-Centered Lockup */}
         <div className="absolute inset-x-0 bottom-0 px-4 pb-8 text-center text-white sm:px-10 sm:pb-12">
           <div className="mx-auto max-w-4xl">
-            <div className="mb-2 flex justify-center">
-              <BotanicalMark
-                animated
-                className="h-8 w-8 text-[#7AD680] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
-              />
-            </div>
-
             <p className="text-[10px] font-medium tracking-[0.26em] text-white/90 uppercase">
               Budderfly Collection · Launch Harvest
             </p>

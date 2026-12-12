@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { getComplementaryProducts } from '../data/catalog';
 import { Product } from '../types/store';
-import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
 
 interface ProductDetailModalProps {
@@ -235,7 +234,7 @@ export function ProductDetailModal({
                   <span className="font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
                     Select Size
                   </span>
-                  <span className="text-[#1B4332]">Made to Order · Ready to Dispatch</span>
+                  <span className="text-[#1B4332]">Small-Batch Craft · Ready to Ship</span>
                 </div>
                 <div className="mt-3 grid grid-cols-5 gap-2">
                   {product.sizes.map((size) => {
@@ -307,9 +306,8 @@ export function ProductDetailModal({
         <div className="border-t border-black/10 bg-[#F7F6F2] p-6 sm:p-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.16em] text-[#9A7B3E] uppercase">
-                <BotanicalMark className="h-3.5 w-3.5 text-[#1B4332]" />
-                <span>Styled Pairings</span>
+              <p className="text-[11px] font-medium tracking-[0.16em] text-[#9A7B3E] uppercase">
+                Styled Pairings
               </p>
               <h3 className="mt-1 font-serif text-2xl font-light text-[#141414]">
                 Recommended Complementary Pieces

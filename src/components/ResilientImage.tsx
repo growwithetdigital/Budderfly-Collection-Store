@@ -37,7 +37,7 @@ export function ResilientImage({
         <p className="font-serif text-base font-medium text-[#14281D]">
           {title || 'Budderfly Collection'}
         </p>
-        <p className="mt-1 text-xs text-[#14281D]/60">Homegrown Couture · Est. 2020</p>
+        <p className="mt-1 text-xs text-[#14281D]/60">Homegrown Couture</p>
       </div>
     );
   }

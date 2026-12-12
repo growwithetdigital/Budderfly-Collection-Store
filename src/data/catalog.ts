@@ -3,18 +3,18 @@ import { Product } from '../types/store';
 export const HERO_CAMPAIGN_MEDIA = {
   src: '/assets/optimized/ralph-hero-lg.webp',
   srcSm: '/assets/optimized/ralph-hero-sm.webp',
-  alt: 'Budderfly Collection Launch Harvest campaign featuring African American models in tailored houndstooth blazers, camel coats, and organic knits on a sunlit stone veranda',
+  alt: 'Budderfly Collection Malibu Point Dume overlook campaign featuring an African American man in an olive blazer and two visibly distinct African American women in autumn camel and navy layers beside coastal cliffs',
 };
 
 export const STORE_BANNER_MEDIA = {
   src: '/assets/optimized/hero-lg.webp',
   srcSm: '/assets/optimized/hero-sm.webp',
-  alt: 'Budderfly Collection showroom wall featuring framed tailored portraits, hanging ivy, and organic cotton garments on a brass rack, Est. 2020',
+  alt: 'Budderfly Collection showroom wall featuring framed tailored portraits, hanging ivy, and organic cotton garments on a brass rack',
 };
 
 export const BRAND_STORY = {
   headline: 'Budderfly Collection: Homegrown Couture for the Modern Cultivator & Connoisseur',
-  eyebrow: 'Our Story · Est. 2020',
+  eyebrow: 'Our Story',
   paragraphs: [
     'Budderfly Collection was founded at the intersection of plant culture, modern design, and subtle craftsmanship. Born from homegrown cultivation roots, we create tailored apparel, everyday accessories, and studio art prints for people who appreciate art, culture, business casual style, and restraint over loud logos.',
     'We build pieces designed to move seamlessly through your day—from office hours and gallery visits to weekend leisure.',
@@ -24,9 +24,9 @@ export const BRAND_STORY = {
 export const CRAFT_PILLARS = [
   {
     index: '01',
-    title: 'Made to Order',
+    title: 'Small-Batch Discipline',
     description:
-      'Every garment and print is produced on demand to eliminate excess inventory and reduce manufacturing waste.',
+      'Every garment and print is finished in measured studio batches to uphold archival tailoring and textile longevity.',
   },
   {
     index: '02',
@@ -89,19 +89,19 @@ export const ELEPHANT_MASCOT_WORLD = {
     {
       id: 'scene-sanctuary',
       act: 'Scene III · Sanctuary & Organic Craft',
-      title: 'Worn for Habitat Stewardship',
+      title: 'Stewardship of Living Habitats',
       narration:
-        'Stepping onto the stone veranda where collectors wear Black and Chalk White Sanctuary tees and hoodies paired with our green botanical butterfly emblem—uniting habitat preservation with chemical-free organic textiles.',
-      image: '/assets/optimized/wildlife-sanctuary-banner-lg.webp',
-      imageSm: '/assets/optimized/wildlife-sanctuary-banner-sm.webp',
+        'Looking out across an untouched wildlife sanctuary of golden acacia meadows and clear forest streams—where every Sanctuary organic cotton garment helps safeguard real habitats.',
+      image: '/assets/optimized/sanctuary-habitat-lg.webp',
+      imageSm: '/assets/optimized/sanctuary-habitat-sm.webp',
       productId: 'sanctuary-elephant-tee',
     },
     {
       id: 'scene-showroom',
       act: 'Scene IV · Homegrown Showroom',
-      title: 'Zero Deadstock, Built to Last',
+      title: 'Refined Tailoring, Built to Last',
       narration:
-        'Returning to the gallery showroom where framed heritage portraits meet made-to-order tees, embroidered polos, beanies, caps, and heavyweight fleece crafted without surplus waste.',
+        'Returning to the gallery showroom where framed heritage portraits meet tailored organic tees, embroidered polos, beanies, caps, and heavyweight fleece.',
       image: '/assets/optimized/hero-lg.webp',
       imageSm: '/assets/optimized/hero-sm.webp',
       productId: 'botanical-dad-hat',
@@ -125,17 +125,17 @@ export const ELEPHANT_MASCOT_WORLD = {
       readTime: 'Conservation Mission',
       body: [
         'Our Wildlife Sanctuary garments feature original charcoal and ink studies of the African Elephant, Black Panther, and Chimpanzee printed cleanly on Black and White organic cotton tees and heavyweight hoodies alongside the emerald Budderfly crest.',
-        'Wildlife sanctuaries rescue endangered animals and safeguard wild habitats—mirroring our eco-friendly production discipline using certified pesticide-free organic cotton, water-based inks, and waste-free made-to-order fulfillment.',
+        'Wildlife sanctuaries rescue endangered animals and safeguard wild habitats—mirroring our eco-friendly production discipline using certified pesticide-free organic cotton and water-based inks.',
       ],
     },
     {
       id: 'blog-craft',
-      category: '03 · Craft & Production',
-      title: 'Made-to-Order Discipline via Printify & Printful',
+      category: '03 · Craft & Construction',
+      title: 'Heavyweight Textiles & Botanical Embroidery',
       readTime: 'Atelier Standards',
       body: [
-        'Made to Order: Every garment and print is produced on demand to eliminate excess inventory and reduce manufacturing waste.',
-        'Premium Construction: We source structured heavyweight cottons, soft blends, and high-density embroidery threads built for daily wear. Original Design: Every visual concept is created in-house, drawing inspiration from fine art, post-impressionist history, and plant heritage.',
+        'Small-Batch Craftsmanship: Every garment and studio print is finished with measured attention to drape, stitch density, and timeless restraint.',
+        'Premium Construction: We source structured heavyweight cottons, soft organic blends, and high-density embroidery threads built for daily wear. Original Design: Every visual concept is created in-house, drawing inspiration from fine art, post-impressionist history, and plant heritage.',
       ],
     },
   ],
@@ -145,13 +145,13 @@ export const WILDLIFE_COLLECTION = {
   eyebrow: '100% Organic Cotton · Wildlife Sanctuary Apparel',
   headline: 'The Wildlife Sanctuary Series',
   subtitle:
-    'Tailored Black and Chalk White tees and heavyweight hoodies adorned with our emerald Budderfly emblem—never mass-produced, crafted exclusively in organic fibers.',
+    'Tailored Black and Chalk White tees and heavyweight hoodies adorned with our emerald Budderfly emblem—crafted exclusively in organic fibers.',
   sanctuaryEcoNote:
-    'Accredited wildlife sanctuaries rescue displaced wildlife and protect threatened ecosystems. Our Sanctuary Series pairs direct conservation proceeds with eco-friendly best practices: pesticide-free GOTS organic cotton, water-based inks, and zero-deadstock made-to-order production.',
+    'Accredited wildlife sanctuaries rescue displaced wildlife and protect threatened ecosystems. Our Sanctuary Series pairs direct conservation proceeds with eco-friendly best practices: pesticide-free GOTS organic cotton and non-toxic water-based inks.',
   bannerImage: {
-    src: '/assets/optimized/wildlife-sanctuary-banner-lg.webp',
-    srcSm: '/assets/optimized/wildlife-sanctuary-banner-sm.webp',
-    alt: 'Budderfly Collection models on a sunlit stone veranda wearing Black and Chalk White Wildlife Sanctuary organic cotton hoodies and tees',
+    src: '/assets/optimized/sanctuary-habitat-lg.webp',
+    srcSm: '/assets/optimized/sanctuary-habitat-sm.webp',
+    alt: 'Untouched protected wildlife sanctuary reserve at golden hour with acacia trees, lush woodland canopy, and a tranquil meandering river',
   },
   guardians: [
     {
@@ -180,7 +180,7 @@ export const WILDLIFE_COLLECTION = {
       id: 'chimp',
       title: 'Chimpanzee Sanctuary Tee',
       fabricLabel: 'Black & White 260gsm Organic Cotton',
-      subtitle: 'Zero-waste made-to-order jersey supporting wildlife sanctuary care.',
+      subtitle: '100% organic cotton jersey supporting accredited wildlife sanctuaries.',
       productId: 'sanctuary-chimp-tee',
       alternateProductId: undefined,
       primaryToggleLabel: '',
@@ -196,7 +196,7 @@ export const WILDLIFE_COLLECTION = {
     {
       id: 'elephant',
       title: 'African Elephant Tee & Hoodie',
-      fabricLabel: 'White Tee ($30) · Black Hoodie ($75)',
+      fabricLabel: 'White Tee · Black Hoodie · 100% Organic Cotton',
       subtitle: 'Organic ink prints uniting sanctuary protection with eco-conscious textiles.',
       productId: 'sanctuary-elephant-tee',
       alternateProductId: 'sanctuary-elephant-hoodie',
@@ -221,9 +221,9 @@ export const WILDLIFE_COLLECTION = {
 export const SEASONAL_CAROUSEL = [
   {
     id: 'car-veranda',
-    kicker: 'Spring / Summer',
+    kicker: 'Estate Tailoring',
     title: 'Veranda Polos & Linen Tailoring',
-    cta: 'Shop Spring / Summer',
+    cta: 'Shop Polos & Hats',
     category: 'polos-hats' as const,
     season: 'spring-summer' as const,
     image: {
@@ -249,9 +249,9 @@ export const SEASONAL_CAROUSEL = [
   },
   {
     id: 'car-autumn',
-    kicker: 'Fall / Winter',
+    kicker: 'Heavyweight Fleece',
     title: 'Heritage Cursive & Espresso Fleece',
-    cta: 'Shop Fall / Winter',
+    cta: 'Shop Heavyweight Fleece',
     category: 'fleece' as const,
     season: 'fall-winter' as const,
     image: {
@@ -264,14 +264,14 @@ export const SEASONAL_CAROUSEL = [
   {
     id: 'car-headwear',
     kicker: 'Iconic Accessories',
-    title: 'Botanical Caps & Cuffed Beanies',
-    cta: 'Shop Polos & Hats',
+    title: 'Embroidered Caps & Cuffed Beanies',
+    cta: 'Shop Headwear',
     category: 'polos-hats' as const,
     season: 'all' as const,
     image: {
       src: '/assets/optimized/dad-hat-lg.webp',
       srcSm: '/assets/optimized/dad-hat-sm.webp',
-      alt: 'Black female model wearing Washed Sage Botanical Crest Embroidered Dad Hat',
+      alt: 'African American woman in an ivory cable-knit sweater and camel coat wearing the off-white and olive Budderfly Collection cap with delicate embroidered green crest',
       focalPosition: 'center 16%',
     },
   },
@@ -292,29 +292,29 @@ export const FOUNDER_PROFILE = {
 
 export const TRADE_FAQS = [
   {
-    question: 'What pricing tiers does Budderfly Collection offer?',
+    question: 'What Launch Harvest silhouettes define the Budderfly Collection?',
     answer:
-      'Signature tailored tees and wildlife preservation organic tees are $30, embroidered caps and cuffed beanies are $35, embroidered pique polo shirts are $65, heavyweight organic fleece hoodies are $75, and matched lounge sets are $85.',
+      'Our curated Launch Harvest is reserved for four foundational icons: the Botanical Crest Embroidered Dad Hat, Budderfly Crest Embroidered Polo, Organic Botanical Script Tee, and Organic Botanical Script Hoodie—alongside our expanded tees, fleece, Wildlife Sanctuary series, and Elephant Shop garments.',
   },
   {
     question: 'How does the Wildlife Sanctuary Series connect to eco-friendly practices?',
     answer:
-      'Wildlife sanctuaries protect endangered animals and living habitats. Every Sanctuary Black & White garment mirrors that mission using 100% organic cotton free of synthetic pesticides, water-based inks, and waste-free made-to-order manufacturing with proceeds supporting preservation.',
+      'Wildlife sanctuaries protect endangered animals and living habitats. Every Sanctuary Black & White garment mirrors that mission using 100% organic cotton free of synthetic pesticides and non-toxic water-based inks with proceeds supporting preservation.',
   },
   {
-    question: 'How does your Printify and Printful made-to-order model work?',
+    question: 'How are Budderfly Collection garments constructed and sourced?',
     answer:
-      'Each piece is printed or embroidered on demand through verified Printify and Printful production partners when an order is placed—eliminating deadstock warehouse waste while maintaining tight embroidery and color consistency.',
+      'We weave structured 260–280gsm organic cotton jerseys, breathable cotton pique, 480–500gsm brushed fleece, and high-density multi-stitch embroidery designed to move effortlessly from office hours to weekend leisure.',
   },
   {
     question: 'Do you partner with corporate gifting teams and independent shops?',
     answer:
-      'Yes. We serve both Fortune 500 executive gifting programs and local independent boutiques with flexible on-demand allocations, organic dust bags, and dedicated studio support.',
+      'Yes. We serve both Fortune 500 executive gifting programs and local independent boutiques with curated allocations, organic cotton dust bags, and dedicated studio support.',
   },
   {
-    question: 'How do I claim Launch Harvest savings and Free Shipping?',
+    question: 'How do I claim Launch Harvest savings?',
     answer:
-      'Enter code Harvest20 at checkout for 20% off Launch Harvest orders. Standard orders over $200 automatically qualify for Free Shipping.',
+      'Enter code Harvest20 at checkout for 20% off Launch Harvest orders.',
   },
 ];
 
@@ -327,14 +327,14 @@ export const PRODUCTS: Product[] = [
     category: 'tees',
     categoryLabel: 'Signature Tees',
     season: 'spring-summer',
-    seasonLabel: 'Spring / Summer',
+    seasonLabel: 'Combed Organic Jersey',
     toneFamily: 'sand-camel',
     price: 30,
     tag: 'Elephant Chronicles Pick',
     description:
       'Tailored to sit cleanly beneath houndstooth, wool, or linen blazers. Pairs understated serif lettering with our official five-leaf emerald Budderfly emblem on substantial combed jersey.',
     fabricSpec: '100% Combed Ring-Spun Organic Cotton · Structured Rib Collar',
-    originNote: 'Produced on demand via Printify & Printful partners to eliminate overstock.',
+    originNote: 'Finished in small studio batches for clean drape under suiting.',
     fitNote: 'Tailored Fit — clean shoulder seam that stays flat under suiting.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -369,18 +369,19 @@ export const PRODUCTS: Product[] = [
     id: 'budderfly-crest-polo',
     sku: 'BC-PL-002',
     name: 'Budderfly Crest Embroidered Polo',
-    subtitle: 'Fine-Knit Organic Pique · Spring / Summer Flagship',
+    subtitle: 'Fine-Knit Organic Pique · Launch Harvest Flagship',
     category: 'polos-hats',
     categoryLabel: 'Embroidered Polos',
     season: 'spring-summer',
-    seasonLabel: 'Spring / Summer',
+    seasonLabel: 'Organic Pique',
     toneFamily: 'forest-sage',
     price: 65,
-    tag: 'The Elephant Shop',
+    tag: 'Launch Harvest',
+    isLaunchHarvest: true,
     description:
       'Where private-club tailoring meets homegrown plant heritage. Features our high-density embroidered green Budderfly emblem over breathable organic pique cotton in estate colorways.',
     fabricSpec: '100% Organic Cotton Pique · High-Density Chest Embroidery',
-    originNote: 'Embroidered to order with archival multi-stitch thread clarity.',
+    originNote: 'Crafted with high-density archival embroidery stitch clarity.',
     fitNote: 'Classic Polo Cut — structured three-button placket and clean ribbed sleeve.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -415,36 +416,37 @@ export const PRODUCTS: Product[] = [
     id: 'botanical-dad-hat',
     sku: 'BC-HT-003',
     name: 'Botanical Crest Cap & Snapback',
-    subtitle: 'Brushed Twill & Two-Tone Heritage Crowns · All-Season',
+    subtitle: 'Two-Tone Cream & Olive Twill · Satin-Stitch Embroidery',
     category: 'polos-hats',
     categoryLabel: 'Headwear',
     season: 'year-round',
-    seasonLabel: 'All-Season Essential',
+    seasonLabel: 'Launch Harvest Essential',
     toneFamily: 'forest-sage',
     price: 35,
-    tag: 'Most Gifted',
+    tag: 'Launch Harvest',
+    isLaunchHarvest: true,
     description:
-      'Offered in garment-washed brushed twill dad cap silhouettes and two-tone cream & olive structured snapbacks—each finished with our high-density emerald Budderfly stitchwork.',
-    fabricSpec: '100% Brushed Chino Cotton Twill · Embroidered Emblem',
-    originNote: 'Embroidered individually on demand; adjustable brass or snap closure.',
+      'Finished with delicate, high-density satin-stitch emerald Budderfly embroidery centered cleanly over our two-tone off-white cream crown and dark olive visor, alongside brushed twill and structured mesh silhouettes.',
+    fabricSpec: '100% Brushed Chino Cotton Twill · Fine Satin-Stitch Embroidery',
+    originNote: 'Finished individually with an adjustable antique brass or snap closure.',
     fitNote: 'One Size Fits Most — balanced curved visor built for year-round wear.',
     sizes: ['OS'],
     colors: [
-      { name: 'Washed Sage', hex: '#7A8670' },
       { name: 'Ivory & Olive Brim', hex: '#EAE5D9' },
+      { name: 'Washed Sage', hex: '#7A8670' },
       { name: 'Forest Mesh White', hex: '#233D2C' },
     ],
     images: [
       {
         src: '/assets/optimized/dad-hat-lg.webp',
         srcSm: '/assets/optimized/dad-hat-sm.webp',
-        alt: 'Black female model wearing Washed Sage Botanical Crest Embroidered Dad Hat with camel coat',
+        alt: 'African American woman wearing the Ivory and Olive Brim Budderfly Collection cap with delicate embroidered green crest and camel coat',
         focalPosition: 'center 16%',
       },
       {
         src: '/assets/optimized/snapback-olive-lg.webp',
         srcSm: '/assets/optimized/snapback-olive-sm.webp',
-        alt: 'Ivory cream structured crown cap with olive visor embroidered with green Budderfly crest',
+        alt: 'Off-white cream structured cap with dark olive brim and finely proportioned emerald Budderfly embroidered crest',
         focalPosition: 'center center',
       },
       {
@@ -455,7 +457,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['budderfly-crest-polo', 'plant-manager-tee', 'plant-manager-beanie'],
-    stylingNote: 'Pairs with embroidered polos in warm months or wool overcoats through winter.',
+    stylingNote: 'Pairs cleanly with camel knitwear, organic tees, and tailored olive suiting.',
   },
   {
     id: 'sanctuary-elephant-tee',
@@ -474,7 +476,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Pairs our crosshatched studio African Elephant reaching toward the emerald Budderfly crest on crisp Chalk White or Onyx Black pesticide-free organic jersey.',
     fabricSpec: '100% GOTS-Certified Organic Cotton · 260 GSM Soft Jersey',
-    originNote: 'Eco-friendly water-based inks printed on demand with zero surplus waste.',
+    originNote: 'Printed with eco-friendly water-based inks supporting wildlife habitats.',
     fitNote: 'Classic Studio Cut — structured ribbed neckline and clean waist drape.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -506,7 +508,7 @@ export const PRODUCTS: Product[] = [
     category: 'wildlife',
     categoryLabel: 'Wildlife Sanctuary Series',
     season: 'fall-winter',
-    seasonLabel: 'Fall / Winter',
+    seasonLabel: 'Organic Sanctuary',
     toneFamily: 'espresso-onyx',
     price: 75,
     tag: 'Proceeds Protect Wildlife',
@@ -515,7 +517,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Heavyweight 500gsm organic brushed fleece framing the African Elephant and vibrant green Budderfly emblem across crisp Onyx Black or Chalk White silhouettes.',
     fabricSpec: '100% GOTS-Certified Organic Brushed Fleece · 500 GSM',
-    originNote: 'Made to order with non-toxic water-based inks and conservation proceeds.',
+    originNote: 'Finished with non-toxic water-based inks and direct conservation proceeds.',
     fitNote: 'Structured Relaxed Cut — double-lined hood and reinforced rib trim.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -530,10 +532,10 @@ export const PRODUCTS: Product[] = [
         focalPosition: 'center 14%',
       },
       {
-        src: '/assets/optimized/wildlife-sanctuary-banner-lg.webp',
-        srcSm: '/assets/optimized/wildlife-sanctuary-banner-sm.webp',
-        alt: 'Budderfly Collection models wearing Black and White Wildlife Sanctuary hoodies and tees',
-        focalPosition: 'center 18%',
+        src: '/assets/optimized/sketch-elephant-lg.webp',
+        srcSm: '/assets/optimized/sketch-elephant-sm.webp',
+        alt: 'Original Budderfly Collection crosshatch ink study for Sanctuary Elephant Hoodie',
+        focalPosition: 'center center',
       },
     ],
     complementaryIds: ['sanctuary-elephant-tee', 'nocturne-panther-hoodie', 'plant-manager-beanie'],
@@ -547,7 +549,7 @@ export const PRODUCTS: Product[] = [
     category: 'wildlife',
     categoryLabel: 'Wildlife Sanctuary Series',
     season: 'fall-winter',
-    seasonLabel: 'Fall / Winter',
+    seasonLabel: 'Organic Sanctuary',
     toneFamily: 'espresso-onyx',
     price: 75,
     tag: 'Proceeds Protect Wildlife',
@@ -556,7 +558,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Our nocturnal Black Panther and emerald Budderfly emblem printed on heavyweight Chalk White or Onyx Black organic fleece—engineered cleanly for cool weather with wildlife sanctuary proceeds.',
     fabricSpec: '100% Organic Brushed Cotton Fleece · 500 GSM · Double-Lined Hood',
-    originNote: 'Printed on demand with breathable eco inks and sanctuary proceeds.',
+    originNote: 'Finished in small batches with breathable eco inks and sanctuary proceeds.',
     fitNote: 'Structured Drape — tailored shoulder seam and soft brushed interior.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -594,16 +596,16 @@ export const PRODUCTS: Product[] = [
     category: 'wildlife',
     categoryLabel: 'Wildlife Sanctuary Series',
     season: 'spring-summer',
-    seasonLabel: 'Spring / Summer',
+    seasonLabel: 'Organic Sanctuary',
     toneFamily: 'espresso-onyx',
     price: 30,
     tag: 'Proceeds Protect Wildlife',
     conservationNote:
       '100% GOTS Organic Cotton & Water-Based Inks · Supports Wildlife Sanctuaries',
     description:
-      'Adapted from our original charcoal wildlife study of a contemplative chimpanzee admiring the emerald Budderfly emblem. Produced on demand in Black or White pesticide-free organic jersey.',
+      'Adapted from our original charcoal wildlife study of a contemplative chimpanzee admiring the emerald Budderfly emblem in Black or White pesticide-free organic jersey.',
     fabricSpec: '100% GOTS-Certified Organic Cotton · 260 GSM Soft Jersey',
-    originNote: 'Zero-waste made-to-order printing supporting primate sanctuaries.',
+    originNote: 'Chemical-free organic cotton finished in support of primate sanctuaries.',
     fitNote: 'Classic Studio Fit — smooth breathable jersey built for year-round rotation.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -631,18 +633,18 @@ export const PRODUCTS: Product[] = [
     id: 'budderfly-cursive-hoodie',
     sku: 'BC-FL-008',
     name: 'Budderfly Cursive Heritage Hoodie',
-    subtitle: '480gsm Brushed Organic Fleece · Fall / Winter Flagship',
+    subtitle: '480gsm Brushed Organic Fleece · House Flagship',
     category: 'fleece',
     categoryLabel: 'Heavyweight Fleece',
     season: 'fall-winter',
-    seasonLabel: 'Fall / Winter',
+    seasonLabel: '480gsm Heavyweight Fleece',
     toneFamily: 'espresso-onyx',
     price: 75,
     tag: 'New Release',
     description:
       'A classic estate sweatshirt silhouette uniting vintage cream cursive lettering, an ivory swoosh, and our circular emerald five-leaf Budderfly crest over deep charcoal organic fleece.',
     fabricSpec: '85% Organic Combed Cotton / 15% Recycled Poly · 480 GSM Fleece',
-    originNote: 'Produced on demand via Printify & Printful with high-opacity archival ink.',
+    originNote: 'Finished in measured batches with high-opacity archival ink.',
     fitNote: 'Tailored Heavyweight Fit — layers cleanly beneath wool topcoats.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -664,18 +666,19 @@ export const PRODUCTS: Product[] = [
     id: 'organic-script-tee',
     sku: 'BC-TE-009',
     name: 'Organic Botanical Script Tee',
-    subtitle: '280gsm Certified Organic Jersey · Spring / Summer',
+    subtitle: '280gsm Certified Organic Jersey · Launch Harvest',
     category: 'tees',
     categoryLabel: 'Signature Tees',
     season: 'spring-summer',
-    seasonLabel: 'Spring / Summer',
+    seasonLabel: 'Launch Harvest Essential',
     toneFamily: 'sand-camel',
     price: 30,
-    tag: 'Organic Lineup',
+    tag: 'Launch Harvest',
+    isLaunchHarvest: true,
     description:
       'Pure typographic restraint: clean serif lettering spells ORGANIC with our emerald five-leaf Budderfly emblem centered directly in the typographic mark over warm mineral tones.',
     fabricSpec: '100% Certified Organic Combed Cotton · 280 GSM',
-    originNote: 'Sustainably grown cotton printed on demand with eco-friendly water-based inks.',
+    originNote: 'Sustainably grown organic cotton finished with water-based botanical inks.',
     fitNote: 'Tailored Fit — flat neckline designed for clean tucking or blazer layering.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -691,8 +694,43 @@ export const PRODUCTS: Product[] = [
         focalPosition: 'center 14%',
       },
     ],
-    complementaryIds: ['botanical-dad-hat', 'budderfly-crest-polo', 'espresso-crest-hoodie'],
+    complementaryIds: ['organic-mineral-hoodie', 'botanical-dad-hat', 'budderfly-crest-polo'],
     stylingNote: 'Pair with high-waisted olive twill trousers and gold hoops.',
+  },
+  {
+    id: 'organic-mineral-hoodie',
+    sku: 'BC-FL-017',
+    name: 'Organic Botanical Script Hoodie',
+    subtitle: 'Mineral-Dyed Organic Cotton · Launch Harvest',
+    category: 'fleece',
+    categoryLabel: 'Heavyweight Fleece',
+    season: 'fall-winter',
+    seasonLabel: 'Launch Harvest Essential',
+    toneFamily: 'sand-camel',
+    price: 75,
+    tag: 'Launch Harvest',
+    isLaunchHarvest: true,
+    description:
+      'Garment-dyed in sunlit earth minerals with crisp centered ORGANIC serif typography and our five-leaf emerald Budderfly emblem—the cool-weather counterpart to our Organic Script Tee.',
+    fabricSpec: '100% Mineral-Dyed Organic Cotton French Terry · 460 GSM',
+    originNote: 'Pigment mineral wash paired with eco-friendly emerald leaf screen printing.',
+    fitNote: 'Relaxed Coastal Cut — soft double-lined hood and structured rib cuffs.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colors: [
+      { name: 'Golden Ochre', hex: '#D8B168' },
+      { name: 'Sage Mist', hex: '#94A18B' },
+      { name: 'Charcoal Ash', hex: '#595957' },
+    ],
+    images: [
+      {
+        src: '/assets/optimized/organic-mineral-hoodie-lg.webp',
+        srcSm: '/assets/optimized/organic-mineral-hoodie-sm.webp',
+        alt: 'African American male model on coastal cliff wearing Golden Ochre Organic Botanical Script Hoodie',
+        focalPosition: 'center 16%',
+      },
+    ],
+    complementaryIds: ['organic-script-tee', 'botanical-dad-hat', 'budderfly-crest-polo'],
+    stylingNote: 'Wear solo with cream chinos along coastal overlooks or layer under a camel coat.',
   },
   {
     id: 'couture-crest-tee',
@@ -702,14 +740,14 @@ export const PRODUCTS: Product[] = [
     category: 'tees',
     categoryLabel: 'Signature Tees',
     season: 'year-round',
-    seasonLabel: 'All-Season Essential',
+    seasonLabel: 'Atelier Essential',
     toneFamily: 'forest-sage',
     price: 30,
     tag: 'House Crest',
     description:
       'Features the full-size vibrant green Budderfly crest set cleanly above our wide-tracked BUDDERFLY serif mark and subtle homegrown couture signature.',
     fabricSpec: '100% Combed Ring-Spun Organic Cotton · Smooth Preshrunk Jersey',
-    originNote: 'Printed on demand via Printify & Printful with vibrant emerald saturation.',
+    originNote: 'Archival botanical print crafted for rich emerald tone retention.',
     fitNote: 'Relaxed Everyday Fit — drapes easily tucked or loose.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -737,18 +775,18 @@ export const PRODUCTS: Product[] = [
     id: 'plant-manager-beanie',
     sku: 'BC-HT-011',
     name: 'Plant Manager Embroidered Knit Beanie',
-    subtitle: 'Ribbed Acrylic-Cotton Knit · Fall / Winter Essential',
+    subtitle: 'Ribbed Acrylic-Cotton Knit · Signature Essential',
     category: 'polos-hats',
     categoryLabel: 'Headwear',
     season: 'fall-winter',
-    seasonLabel: 'Fall / Winter',
+    seasonLabel: 'Ribbed Knit Essential',
     toneFamily: 'espresso-onyx',
     price: 35,
-    tag: 'Cold Weather Pick',
+    tag: 'Signature Knit',
     description:
-      'Double-cuffed ribbed winter beanie finished at front cuff with crisp high-density embroidery of the official green Budderfly emblem—minimal warmth for crisp mornings.',
+      'Double-cuffed ribbed knit beanie finished at front cuff with crisp high-density embroidery of the official green Budderfly emblem.',
     fabricSpec: 'Soft Ribbed Knit · Structured Folded Cuff · Multi-Stitch Crest',
-    originNote: 'Embroidered to order for sharp leaf-vein detail across textured ribbing.',
+    originNote: 'Embroidered with fine multi-stitch clarity across textured ribbing.',
     fitNote: 'One Size Fits Most — snug ribbed cuff maintains shape season after season.',
     sizes: ['OS'],
     colors: [
@@ -776,18 +814,18 @@ export const PRODUCTS: Product[] = [
     id: 'espresso-crest-hoodie',
     sku: 'BC-FL-012',
     name: 'Espresso Crest Heavyweight Hoodie',
-    subtitle: '480gsm Brushed Organic Fleece · Fall / Winter',
+    subtitle: '480gsm Brushed Organic Fleece · Heritage Roast',
     category: 'fleece',
     categoryLabel: 'Heavyweight Fleece',
     season: 'fall-winter',
-    seasonLabel: 'Fall / Winter',
+    seasonLabel: 'Heavyweight Fleece',
     toneFamily: 'espresso-onyx',
     price: 75,
-    tag: 'Fall / Winter',
+    tag: 'Heavyweight Fleece',
     description:
-      'Cold-weather earth-tone fleece engineered to layer neatly under wool overcoats. Cut in rich roasted espresso cotton with an ivory and gold crest embroidered at the chest.',
+      'Heavyweight earth-tone fleece engineered to layer neatly under wool overcoats. Cut in rich roasted espresso cotton with an ivory and gold crest embroidered at the chest.',
     fabricSpec: '85% Organic Combed Cotton / 15% Recycled Poly · 480 GSM Fleece',
-    originNote: 'Finished on demand with dense double-lined hood and reinforced cuffs.',
+    originNote: 'Constructed with a dense double-lined hood and reinforced cuffs.',
     fitNote: 'Tailored Heavyweight Fit — warm without bulky sleeve bunching under coats.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -822,7 +860,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Celebrates our distinguished elephant icon in tortoiseshell glasses, white Oxford shirting, blackwatch blazer, pocket square, and emerald Budderfly scarf.',
     fabricSpec: '100% Organic Ring-Spun Combed Cotton · 280 GSM',
-    originNote: 'Produced to order with high-definition fine-art print fidelity.',
+    originNote: 'Finished with fine-art archival print detail on combed jersey.',
     fitNote: 'Tailored Fit — pairs seamlessly under sport coats or solo with khakis.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -849,14 +887,14 @@ export const PRODUCTS: Product[] = [
     category: 'sets',
     categoryLabel: 'Atelier Sets',
     season: 'year-round',
-    seasonLabel: 'All-Season Essential',
+    seasonLabel: 'Studio Lounge Set',
     toneFamily: 'sand-camel',
     price: 85,
     tag: 'Studio Edition',
     description:
       'Conceived in our pattern room as a matched raw-ecru crewneck and lounge short set centered around our original horology dial with botanical hour markers.',
     fabricSpec: 'Organic Fleece Blend · 440 GSM Raglan Crewneck & Lounge Short',
-    originNote: 'Produced on demand with breathable inks and soft brushed backing.',
+    originNote: 'Finished with breathable archival inks and soft brushed backing.',
     fitNote: 'Sculpted Lounge Fit — relaxed shoulder with clean mid-thigh short.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -878,11 +916,11 @@ export const PRODUCTS: Product[] = [
     id: 'local-farmers-tee',
     sku: 'BC-TE-015',
     name: 'Support Your Local Farmers Tee',
-    subtitle: '270gsm Collegiate Organic Print · Spring / Summer',
+    subtitle: '270gsm Collegiate Organic Print · 100% Organic Cotton',
     category: 'tees',
     categoryLabel: 'Signature Tees',
     season: 'spring-summer',
-    seasonLabel: 'Spring / Summer',
+    seasonLabel: '270gsm Organic Jersey',
     toneFamily: 'forest-sage',
     price: 30,
     tag: 'Heritage Archive',
@@ -911,18 +949,18 @@ export const PRODUCTS: Product[] = [
     id: 'love-heritage-hoodie',
     sku: 'BC-FL-016',
     name: 'The Love Botanical Hoodie',
-    subtitle: '480gsm Brushed Organic French Terry · Fall / Winter',
+    subtitle: '480gsm Brushed Organic French Terry · Signature Fleece',
     category: 'fleece',
     categoryLabel: 'Heavyweight Fleece',
     season: 'fall-winter',
-    seasonLabel: 'Fall / Winter',
+    seasonLabel: 'Heavyweight French Terry',
     toneFamily: 'sand-camel',
     price: 75,
     tag: 'House Favorite',
     description:
       'Heavy brushed French terry finished with our balanced LOVE botanical lockup incorporating our emerald Budderfly mark. Substantial hood structure finished with zero-bulk seams.',
     fabricSpec: '100% Ring-Spun Organic French Terry · Double-Lined Hood',
-    originNote: 'Printed on demand and inspected for clean ink saturation.',
+    originNote: 'Finished in brushed organic French terry for clean ink saturation.',
     fitNote: 'Relaxed Fit — dropped shoulder with structured ribbed cuffs.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -945,7 +983,7 @@ export const PRODUCTS: Product[] = [
 export const ATELIER_LOOKBOOK = [
   {
     id: 'look-veranda',
-    title: '01. Spring / Summer Veranda',
+    title: '01. Estate Veranda Tailoring',
     caption: 'Warm sand polos, chalk knitwear, and olive linen suiting built for outdoor gatherings.',
     productId: 'budderfly-crest-polo',
     image: {
@@ -969,7 +1007,7 @@ export const ATELIER_LOOKBOOK = [
   },
   {
     id: 'look-heritage',
-    title: '03. Fall / Winter Heritage Fleece',
+    title: '03. Heavyweight Heritage Fleece',
     caption: 'Heavyweight brushed organic fleece anchored by our vintage script & emerald crest.',
     productId: 'budderfly-cursive-hoodie',
     image: {

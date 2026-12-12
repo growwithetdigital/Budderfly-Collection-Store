@@ -20,7 +20,6 @@ import {
   CategoryFilter,
   OrderRecord,
   Product,
-  SeasonFilter,
   SortOption,
 } from './types/store';
 
@@ -74,7 +73,6 @@ export default function App() {
   const [showPromo, setShowPromo] = useState(true);
   const [activeView, setActiveView] = useState<'home' | 'collection' | 'discover'>('home');
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
-  const [activeSeason, setActiveSeason] = useState<SeasonFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('curated');
 
@@ -182,9 +180,8 @@ export default function App() {
   }, []);
 
   const handleOpenSection = useCallback(
-    (category: CategoryFilter, season: SeasonFilter = 'all') => {
+    (category: CategoryFilter) => {
       setActiveCategory(category);
-      setActiveSeason(season);
       setSearchQuery('');
       setActiveView('collection');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -266,12 +263,10 @@ export default function App() {
                 <CollectionGrid
                   products={PRODUCTS}
                   activeCategory={activeCategory}
-                  activeSeason={activeSeason}
                   searchQuery={searchQuery}
                   sortBy={sortBy}
                   wishlist={wishlist}
                   onCategoryChange={setActiveCategory}
-                  onSeasonChange={setActiveSeason}
                   onSearchChange={setSearchQuery}
                   onSortChange={setSortBy}
                   onSelectProduct={setSelectedProduct}
@@ -302,10 +297,7 @@ export default function App() {
                   onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
                 />
 
-                <WildlifePreservationSection
-                  onOpenSection={handleOpenSection}
-                  onOpenProductById={handleOpenProductById}
-                />
+                <WildlifePreservationSection onOpenSection={handleOpenSection} />
 
                 <SeasonalAndGiftGuideSection
                   onSelectCollection={handleOpenSection}

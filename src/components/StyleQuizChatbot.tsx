@@ -68,13 +68,13 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
 
   if (q.includes('harvest20') || q.includes('promo') || q.includes('discount') || q.includes('code')) {
     return {
-      text: 'Enter code Harvest20 at checkout for 20% off your Launch Harvest order. Standard orders over $200 automatically qualify for Free Shipping.',
+      text: 'Enter code Harvest20 at checkout for 20% off your Launch Harvest order.',
     };
   }
 
-  if (q.includes('ship') || q.includes('printify') || q.includes('printful') || q.includes('delivery')) {
+  if (q.includes('ship') || q.includes('delivery')) {
     return {
-      text: 'Every Budderfly Collection piece is crafted to order through verified Printify and Printful partners to prevent surplus warehouse waste. Standard shipping arrives in 3–5 business days, and Express Air arrives in 1–2 business days.',
+      text: 'Every Budderfly Collection piece is crafted in small batches from organic textiles and heavy combed cotton. Standard shipping is $14 (3–5 business days), and Express Air is $24 (1–2 business days).',
     };
   }
 
@@ -83,27 +83,27 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
       ['botanical-dad-hat', 'budderfly-crest-polo', 'plant-manager-tee'].includes(p.id)
     );
     return {
-      text: 'For effortless gifting, the Botanical Crest Embroidered Dad Hat ($35, One Size) needs no size guesswork, while the Budderfly Crest Embroidered Polo ($65) and Plant Manager Tee ($30) elevate corporate or milestone presents. Every order includes an optional Organic Cotton Dust Bag and handwritten note.',
+      text: 'For effortless gifting, the Botanical Crest Embroidered Cap ($35, One Size) needs no size guesswork, while the Budderfly Crest Embroidered Polo ($65) and Plant Manager Tee ($30) elevate corporate or milestone presents. Every order includes an optional Organic Cotton Dust Bag and handwritten note.',
       recommendations: giftPicks,
     };
   }
 
-  if (q.includes('polo') || q.includes('hat') || q.includes('summer') || q.includes('spring')) {
+  if (q.includes('polo') || q.includes('hat') || q.includes('cap')) {
     const warmPicks = PRODUCTS.filter((p) =>
       ['budderfly-crest-polo', 'botanical-dad-hat', 'plant-manager-tee'].includes(p.id)
     );
     return {
-      text: 'Our Spring / Summer lineup centers on the Forest Pine Embroidered Polo ($65), Washed Sage Dad Hat ($35), and 280gsm Plant Manager Tee ($30) for crisp breathability.',
+      text: 'Explore our Launch Harvest Forest Pine Embroidered Polo ($65), Ivory & Olive Embroidered Cap ($35), and 280gsm Plant Manager Tee ($30) for tailored breathable poise.',
       recommendations: warmPicks,
     };
   }
 
-  if (q.includes('hoodie') || q.includes('winter') || q.includes('fall') || q.includes('fleece') || q.includes('beanie')) {
+  if (q.includes('hoodie') || q.includes('fleece') || q.includes('beanie')) {
     const coldPicks = PRODUCTS.filter((p) =>
-      ['budderfly-cursive-hoodie', 'espresso-crest-hoodie', 'nocturne-panther-hoodie', 'plant-manager-beanie'].includes(p.id)
+      ['budderfly-cursive-hoodie', 'organic-mineral-hoodie', 'espresso-crest-hoodie', 'nocturne-panther-hoodie', 'plant-manager-beanie'].includes(p.id)
     );
     return {
-      text: 'For Fall / Winter warmth, explore our 480–500gsm heavyweight organic fleece hoodies ($75) and cuffed knit beanies ($35), tailored to layer cleanly beneath wool overcoats without excess bulk.',
+      text: 'Explore our 460–500gsm heavyweight organic fleece hoodies ($75) and cuffed knit beanies ($35), tailored to layer cleanly beneath wool overcoats without excess bulk.',
       recommendations: coldPicks.slice(0, 3),
     };
   }
@@ -121,19 +121,19 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
       ['sanctuary-elephant-tee', 'nocturne-panther-hoodie', 'sanctuary-chimp-tee', 'sanctuary-elephant-hoodie'].includes(p.id)
     );
     return {
-      text: 'Our Wildlife Sanctuary garments come in Black and Chalk White organic cotton tees ($30) and 500gsm fleece hoodies ($75), crafted with water-based inks and waste-free fulfillment to protect endangered habitats.',
+      text: 'Our Wildlife Sanctuary garments come in Black and Chalk White organic cotton tees ($30) and 500gsm fleece hoodies ($75), crafted with water-based inks to protect endangered habitats.',
       recommendations: wildlifePicks.slice(0, 3),
     };
   }
 
   if (q.includes('size') || q.includes('fit')) {
     return {
-      text: 'Our tees ($30) and embroidered polos ($65) feature a clean tailored shoulder from XS to XL, our heavyweight hoodies ($75) offer a structured relaxed drape, and the embroidered dad hat ($35) is adjustable One Size Fits Most.',
+      text: 'Our tees ($30) and embroidered polos ($65) feature a clean tailored shoulder from XS to XL, our heavyweight hoodies ($75) offer a structured relaxed drape, and our embroidered caps ($35) are adjustable One Size Fits Most.',
     };
   }
 
   return {
-    text: 'I can recommend pieces by season, earth tone, wildlife preservation edition, or gift budget—or answer questions about sizing, Printify & Printful craft, Harvest20 savings (20% off), and Free Shipping over $200.',
+    text: 'I can recommend pieces by silhouette, earth tone, wildlife sanctuary edition, or gift budget—or answer questions about sizing, organic textiles, and Harvest20 savings (20% off Launch Harvest).',
   };
 }
 
@@ -418,10 +418,10 @@ export function StyleQuizChatbot({
           {step === 1 && (
             <div className="border border-black/10 bg-white p-4">
               <p className="text-[10px] font-semibold tracking-[0.18em] text-[#9A7B3E] uppercase">
-                Question 02 / 04 · Season &amp; Setting
+                Question 02 / 04 · Fabric Weight &amp; Styling
               </p>
               <p className="mt-1 font-serif text-lg text-[#141414]">
-                Which climate or setting fits best?
+                Which textile weight do you prefer?
               </p>
               <div className="mt-3 grid grid-cols-1 gap-2">
                 <button
@@ -429,13 +429,13 @@ export function StyleQuizChatbot({
                   onClick={() =>
                     handleSelectOption(
                       { season: 'spring-summer' },
-                      'Spring / Summer warmth & veranda outings',
+                      'Breathable organic cotton polos, tees & embroidered caps',
                       2
                     )
                   }
                   className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Spring / Summer (Polos, Tees &amp; Caps)</span>
+                  <span>Breathable Jersey &amp; Pique (Polos, Tees &amp; Caps)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
@@ -443,13 +443,13 @@ export function StyleQuizChatbot({
                   onClick={() =>
                     handleSelectOption(
                       { season: 'fall-winter' },
-                      'Fall / Winter layering & heavyweight fleece',
+                      'Heavyweight brushed organic fleece hoodies & knits',
                       2
                     )
                   }
                   className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Fall / Winter (480–500gsm Heavyweight Fleece)</span>
+                  <span>Heavyweight Fleece (460–500gsm Brushed Hoodies)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
@@ -457,13 +457,13 @@ export function StyleQuizChatbot({
                   onClick={() =>
                     handleSelectOption(
                       { season: 'year-round' },
-                      'Office hours & year-round layering',
+                      'Office hours & everyday blazer layering',
                       2
                     )
                   }
                   className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Year-Round Office &amp; Gallery Layering</span>
+                  <span>Everyday Office &amp; Gallery Layering</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
               </div>
