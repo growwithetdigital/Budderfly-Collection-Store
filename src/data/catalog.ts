@@ -271,7 +271,7 @@ export const SEASONAL_CAROUSEL = [
     image: {
       src: '/assets/optimized/beanie-charcoal-model-lg.webp',
       srcSm: '/assets/optimized/beanie-charcoal-model-sm.webp',
-      alt: 'African American woman outdoors by a stone coastal terrace wearing an oatmeal sweater, olive blazer, and the Heather Charcoal cuffed knit beanie embroidered with the green Budderfly crest',
+      alt: 'African American male model on a twilight coastal teak rooftop terrace wearing the Heather Charcoal cuffed knit beanie embroidered with the green Budderfly crest, paired with a neutral stone-oatmeal embroidered crewneck sweatshirt and matching sweatpants',
       focalPosition: 'center 16%',
     },
   },
@@ -797,7 +797,7 @@ export const PRODUCTS: Product[] = [
       {
         src: '/assets/optimized/beanie-charcoal-model-lg.webp',
         srcSm: '/assets/optimized/beanie-charcoal-model-sm.webp',
-        alt: 'African American woman outdoors by a stone coastal terrace wearing the Heather Charcoal cuffed knit beanie embroidered with the green Budderfly crest',
+        alt: 'African American male model on a twilight coastal rooftop terrace wearing the Heather Charcoal cuffed knit beanie embroidered with the green Budderfly crest, neutral stone-oatmeal embroidered crewneck sweatshirt, and matching sweatpants',
         focalPosition: 'center 16%',
       },
       {
@@ -813,8 +813,8 @@ export const PRODUCTS: Product[] = [
         focalPosition: 'center center',
       },
     ],
-    complementaryIds: ['budderfly-cursive-hoodie', 'espresso-crest-hoodie', 'nocturne-panther-hoodie'],
-    stylingNote: 'Pair Heather Charcoal with olive herringbone tailoring or Optic White with oatmeal knits.',
+    complementaryIds: ['budderfly-cursive-hoodie', 'atelier-timepiece-set', 'espresso-crest-hoodie'],
+    stylingNote: 'Style Heather Charcoal with a neutral stone-oatmeal embroidered sweatshirt, matching sweatpants, and cream suede sneakers.',
   },
   {
     id: 'espresso-crest-hoodie',
