@@ -31,8 +31,8 @@ export function SeasonalAndGiftGuideSection({
             src="/assets/optimized/gift-guide-hat-lg.webp"
             srcSm="/assets/optimized/gift-guide-hat-sm.webp"
             sizes="100vw"
-            alt="African American woman wearing the off-white and olive Budderfly Collection cap with delicate embroidered green crest, ivory cable-knit sweater, and camel wool coat"
-            focalPosition="center 18%"
+            alt="Young male model outdoors wearing the off-white and olive Budderfly Collection embroidered cap with delicate green crest, white Support Your Local Farmers tee, and olive herringbone overshirt"
+            focalPosition="62% 20%"
             hoverZoom
             title="The Gift Guide"
           />

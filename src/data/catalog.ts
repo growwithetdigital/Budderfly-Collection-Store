@@ -3,7 +3,7 @@ import { Product } from '../types/store';
 export const HERO_CAMPAIGN_MEDIA = {
   src: '/assets/optimized/ralph-hero-lg.webp',
   srcSm: '/assets/optimized/ralph-hero-sm.webp',
-  alt: 'Budderfly Collection Malibu Point Dume overlook campaign featuring an African American man in an olive blazer and two visibly distinct African American women in autumn camel and navy layers beside coastal cliffs',
+  alt: 'Budderfly Collection Malibu Point Dume overlook campaign featuring an African American man in an olive blazer over the Plant Manager tee, a braided African American woman in the crisp white Budderfly Love hoodie and dark trousers, and an African American woman in a tailored navy embroidered polo and cream trousers',
 };
 
 export const STORE_BANNER_MEDIA = {
@@ -50,18 +50,18 @@ export const ELEPHANT_MASCOT_WORLD = {
     image: {
       src: '/assets/optimized/elephant-shop-lg.webp',
       srcSm: '/assets/optimized/elephant-shop-sm.webp',
-      alt: '3D animated Budderfly Elephant mascot in tortoiseshell glasses, white Oxford shirt, blazer with white pocket handkerchief, khaki chinos, and emerald Budderfly botanical silk scarf',
+      alt: '3D animated collectible plush Budderfly Elephant mascot in tortoiseshell glasses, white Oxford shirt, blackwatch blazer with white pocket handkerchief, khaki chinos, and emerald Budderfly botanical silk scarf',
       focalPosition: 'center 25%',
     },
   },
   chroniclesPanel: {
     eyebrow: 'Chapter I · Short Film & Studio Journal',
     title: 'The Budderfly Elephant Chronicles',
-    subtitle: 'Our house mascot journeys from mahogany conservatory to sanctuary veranda',
+    subtitle: 'Our fluffy plush house mascot journeys from mahogany conservatory to sanctuary veranda',
     image: {
       src: '/assets/optimized/elephant-chronicles-lg.webp',
       srcSm: '/assets/optimized/elephant-chronicles-sm.webp',
-      alt: '3D animated Budderfly Elephant mascot standing on a misty estate pier in a forest tweed blazer, khakis, white shirt, pocket handkerchief, and Budderfly scarf',
+      alt: '3D animated collectible plush Budderfly Elephant mascot standing on a misty estate pier in aviator glasses, forest tweed blazer, khakis, white shirt, pocket handkerchief, and Budderfly silk scarf',
       focalPosition: 'center 22%',
     },
   },
@@ -236,15 +236,15 @@ export const SEASONAL_CAROUSEL = [
   {
     id: 'car-organic',
     kicker: 'Homegrown Jersey',
-    title: 'Organic & Plant Manager Tees',
+    title: 'Plant Based & Plant Manager Tees',
     cta: 'Shop Signature Tees',
     category: 'tees' as const,
     season: 'spring-summer' as const,
     image: {
-      src: '/assets/optimized/organic-script-tee-lg.webp',
-      srcSm: '/assets/optimized/organic-script-tee-sm.webp',
-      alt: 'Black female model wearing Warm Cream Budderfly Collection Organic Botanical Script Tee with tailored olive trousers',
-      focalPosition: 'center 14%',
+      src: '/assets/optimized/plant-based-tee-lg.webp',
+      srcSm: '/assets/optimized/plant-based-tee-sm.webp',
+      alt: 'Model seated before emerald ivy wearing crisp chalk-white Budderfly Collection Plant Based t-shirt',
+      focalPosition: 'center 24%',
     },
   },
   {
@@ -269,9 +269,9 @@ export const SEASONAL_CAROUSEL = [
     category: 'polos-hats' as const,
     season: 'all' as const,
     image: {
-      src: '/assets/optimized/dad-hat-lg.webp',
-      srcSm: '/assets/optimized/dad-hat-sm.webp',
-      alt: 'African American woman in an ivory cable-knit sweater and camel coat wearing the off-white and olive Budderfly Collection cap with delicate embroidered green crest',
+      src: '/assets/optimized/beanie-charcoal-model-lg.webp',
+      srcSm: '/assets/optimized/beanie-charcoal-model-sm.webp',
+      alt: 'African American woman outdoors by a stone coastal terrace wearing an oatmeal sweater, olive blazer, and the Heather Charcoal cuffed knit beanie embroidered with the green Budderfly crest',
       focalPosition: 'center 16%',
     },
   },
@@ -440,7 +440,7 @@ export const PRODUCTS: Product[] = [
       {
         src: '/assets/optimized/dad-hat-lg.webp',
         srcSm: '/assets/optimized/dad-hat-sm.webp',
-        alt: 'African American woman wearing the Ivory and Olive Brim Budderfly Collection cap with delicate embroidered green crest and camel coat',
+        alt: 'Young male model wearing the Ivory and Olive Brim Budderfly Collection cap with delicate embroidered green crest and olive herringbone overshirt',
         focalPosition: 'center 16%',
       },
       {
@@ -665,7 +665,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'organic-script-tee',
     sku: 'BC-TE-009',
-    name: 'Organic Botanical Script Tee',
+    name: 'Plant Based Organic Tee',
     subtitle: '280gsm Certified Organic Jersey · Launch Harvest',
     category: 'tees',
     categoryLabel: 'Signature Tees',
@@ -676,26 +676,26 @@ export const PRODUCTS: Product[] = [
     tag: 'Launch Harvest',
     isLaunchHarvest: true,
     description:
-      'Pure typographic restraint: clean serif lettering spells ORGANIC with our emerald five-leaf Budderfly emblem centered directly in the typographic mark over warm mineral tones.',
+      'Pure typographic restraint: crisp serif lettering marks PLANT BASED with our emerald five-leaf Budderfly emblem centered cleanly over combed certified organic cotton jersey.',
     fabricSpec: '100% Certified Organic Combed Cotton · 280 GSM',
     originNote: 'Sustainably grown organic cotton finished with water-based botanical inks.',
-    fitNote: 'Tailored Fit — flat neckline designed for clean tucking or blazer layering.',
+    fitNote: 'Relaxed Studio Cut — smooth neckline and breathable drape for everyday wear.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
+      { name: 'Chalk White', hex: '#F6F4EE' },
       { name: 'Warm Cream', hex: '#EFE7D4' },
-      { name: 'Mustard Ochre', hex: '#A5822D' },
       { name: 'Olive Moss', hex: '#555A38' },
     ],
     images: [
       {
-        src: '/assets/optimized/organic-script-tee-lg.webp',
-        srcSm: '/assets/optimized/organic-script-tee-sm.webp',
-        alt: 'Black female model on stone terrace wearing Warm Cream Organic Botanical Script Tee with olive trousers',
-        focalPosition: 'center 14%',
+        src: '/assets/optimized/plant-based-tee-lg.webp',
+        srcSm: '/assets/optimized/plant-based-tee-sm.webp',
+        alt: 'Model seated before emerald ivy wearing Chalk White Budderfly Collection Plant Based organic t-shirt',
+        focalPosition: 'center 24%',
       },
     ],
     complementaryIds: ['organic-mineral-hoodie', 'botanical-dad-hat', 'budderfly-crest-polo'],
-    stylingNote: 'Pair with high-waisted olive twill trousers and gold hoops.',
+    stylingNote: 'Wear relaxed with vintage denim or layer beneath an unstructured earth-tone overshirt.',
   },
   {
     id: 'organic-mineral-hoodie',
@@ -790,10 +790,16 @@ export const PRODUCTS: Product[] = [
     fitNote: 'One Size Fits Most — snug ribbed cuff maintains shape season after season.',
     sizes: ['OS'],
     colors: [
-      { name: 'Optic White', hex: '#F7F7F7' },
       { name: 'Heather Charcoal', hex: '#2F2D2C' },
+      { name: 'Optic White', hex: '#F7F7F7' },
     ],
     images: [
+      {
+        src: '/assets/optimized/beanie-charcoal-model-lg.webp',
+        srcSm: '/assets/optimized/beanie-charcoal-model-sm.webp',
+        alt: 'African American woman outdoors by a stone coastal terrace wearing the Heather Charcoal cuffed knit beanie embroidered with the green Budderfly crest',
+        focalPosition: 'center 16%',
+      },
       {
         src: '/assets/optimized/beanie-white-model-lg.webp',
         srcSm: '/assets/optimized/beanie-white-model-sm.webp',
@@ -808,7 +814,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     complementaryIds: ['budderfly-cursive-hoodie', 'espresso-crest-hoodie', 'nocturne-panther-hoodie'],
-    stylingNote: 'Pair Optic White with camel wool knits or Heather Charcoal with heavyweight fleece.',
+    stylingNote: 'Pair Heather Charcoal with olive herringbone tailoring or Optic White with oatmeal knits.',
   },
   {
     id: 'espresso-crest-hoodie',
@@ -858,7 +864,7 @@ export const PRODUCTS: Product[] = [
     tag: 'The Elephant Shop',
     conservationNote: 'Includes Organic Dust Bag · Mascot Signature Edition',
     description:
-      'Celebrates our distinguished elephant icon in tortoiseshell glasses, white Oxford shirting, blackwatch blazer, pocket square, and emerald Budderfly scarf.',
+      'Celebrates our distinguished plush elephant icon in tortoiseshell glasses, white Oxford shirting, blackwatch blazer, pocket square, and emerald Budderfly scarf.',
     fabricSpec: '100% Organic Ring-Spun Combed Cotton · 280 GSM',
     originNote: 'Finished with fine-art archival print detail on combed jersey.',
     fitNote: 'Tailored Fit — pairs seamlessly under sport coats or solo with khakis.',
@@ -872,7 +878,7 @@ export const PRODUCTS: Product[] = [
       {
         src: '/assets/optimized/elephant-shop-lg.webp',
         srcSm: '/assets/optimized/elephant-shop-sm.webp',
-        alt: '3D animated Budderfly Elephant mascot in glasses, blazer, pocket square, khakis, and botanical silk scarf',
+        alt: '3D animated collectible plush Budderfly Elephant mascot in glasses, blazer, pocket square, khakis, and botanical silk scarf',
         focalPosition: 'center 25%',
       },
     ],
@@ -1019,14 +1025,14 @@ export const ATELIER_LOOKBOOK = [
   },
   {
     id: 'look-overcoat',
-    title: '04. Organic Studio Tailoring',
-    caption: 'Structured organic jersey silhouettes styled smoothly beneath studio blazers.',
+    title: '04. Plant Based Atelier Jersey',
+    caption: 'Structured 280gsm combed organic jersey anchored by our emerald five-leaf crest.',
     productId: 'organic-script-tee',
     image: {
-      src: '/assets/optimized/organic-script-tee-lg.webp',
-      srcSm: '/assets/optimized/organic-script-tee-sm.webp',
-      alt: 'Black female model wearing Warm Cream Organic Botanical Script Tee with olive trousers',
-      focalPosition: 'center 14%',
+      src: '/assets/optimized/plant-based-tee-lg.webp',
+      srcSm: '/assets/optimized/plant-based-tee-sm.webp',
+      alt: 'Model seated before emerald ivy wearing Chalk White Budderfly Collection Plant Based organic cotton tee',
+      focalPosition: 'center 24%',
     },
   },
 ];
