@@ -73,7 +73,6 @@ export default function App() {
     readStorage(STORAGE_KEYS.ORDERS, [])
   );
 
-  const [showPromo, setShowPromo] = useState(true);
   const [activeView, setActiveView] = useState<'home' | 'collection' | 'discover'>('home');
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -222,10 +221,8 @@ export default function App() {
       <div className="min-h-screen bg-white text-[#141414]">
         <Header
           cartCount={cartCount}
-          showPromo={showPromo}
           activeView={activeView}
           activeCategory={activeCategory}
-          onDismissPromo={() => setShowPromo(false)}
           onOpenBag={() => setIsBagOpen(true)}
           onOpenSection={handleOpenSection}
           onOpenElephantWorld={() => setIsElephantWorldOpen(true)}

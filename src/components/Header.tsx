@@ -7,10 +7,8 @@ import { SocialLinks } from './SocialLinks';
 
 interface HeaderProps {
   cartCount: number;
-  showPromo: boolean;
   activeView: 'home' | 'collection' | 'discover';
   activeCategory: CategoryFilter;
-  onDismissPromo: () => void;
   onOpenBag: () => void;
   onOpenSection: (category: CategoryFilter) => void;
   onOpenElephantWorld: () => void;
@@ -19,10 +17,8 @@ interface HeaderProps {
 
 export function Header({
   cartCount,
-  showPromo,
   activeView,
   activeCategory,
-  onDismissPromo,
   onOpenBag,
   onOpenSection,
   onOpenElephantWorld,
@@ -51,34 +47,6 @@ export function Header({
 
   return (
     <div className="sticky top-0 z-40 w-full">
-      {showPromo && (
-        <div className="flex h-8 items-center justify-between bg-[#102017] px-3 text-[11px] tracking-[0.06em] text-white/95 sm:px-10">
-          <span className="hidden w-28 text-[10px] tracking-[0.14em] text-white/65 uppercase lg:inline-block">
-            Homegrown Couture
-          </span>
-          <p className="truncate text-center">
-            Use Code{' '}
-            <button
-              type="button"
-              onClick={() => handleMobileSection('launch-harvest')}
-              className="underline underline-offset-4 transition-opacity hover:opacity-80"
-            >
-              Harvest20
-            </button>{' '}
-            for 20% Off Signature Collection
-          </p>
-          <div className="flex w-auto shrink-0 items-center justify-end gap-3 lg:w-28">
-            <button
-              type="button"
-              onClick={onDismissPromo}
-              aria-label="Dismiss announcement"
-              className="flex h-6 w-6 items-center justify-center text-white/65 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
 
       <header className="border-b border-black/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-3 sm:gap-8 sm:px-10 sm:py-3.5">
