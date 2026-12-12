@@ -77,9 +77,9 @@ export function CheckoutModal({
     const code = promoCode.trim().toUpperCase();
     if (code === 'HARVEST20') {
       setAppliedPromo('HARVEST20');
-      setPromoFeedback('Applied: 20% Launch Harvest discount.');
+      setPromoFeedback('Applied: 20% Harvest20 house discount.');
     } else if (!code) {
-      setPromoFeedback('Enter code Harvest20 for 20% off your Launch Harvest order.');
+      setPromoFeedback('Enter code Harvest20 for 20% off your order.');
     } else {
       setAppliedPromo(null);
       setPromoFeedback('Unrecognized code. Enter Harvest20 for 20% off.');
@@ -300,7 +300,7 @@ export function CheckoutModal({
                 </div>
                 {confirmedOrder.discount > 0 && (
                   <div className="flex justify-between text-[#1B4332]">
-                    <span>Launch Harvest Promo (20%)</span>
+                    <span>House Promo Harvest20 (20%)</span>
                     <span>-${confirmedOrder.discount.toFixed(2)}</span>
                   </div>
                 )}
@@ -642,7 +642,7 @@ export function CheckoutModal({
               {/* Promo Code */}
               <div className="mt-6 border-t border-[#14281D]/12 pt-5">
                 <label className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
-                  Launch Harvest Promo Code
+                  House Promo Code
                 </label>
                 <div className="mt-2 flex gap-2">
                   <input
@@ -673,7 +673,7 @@ export function CheckoutModal({
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-[#1B4332]">
-                    <span>Launch Harvest Promo (20%)</span>
+                    <span>House Promo Harvest20 (20%)</span>
                     <span>-${discount.toFixed(2)}</span>
                   </div>
                 )}

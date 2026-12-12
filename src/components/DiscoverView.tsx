@@ -43,7 +43,7 @@ export function DiscoverView({
             className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.15em] text-[#141414] uppercase transition-colors hover:text-[#9A7B3E]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to Launch Harvest Shop</span>
+            <span>Back to Collection Shop</span>
           </button>
 
           <nav
@@ -113,7 +113,7 @@ export function DiscoverView({
                   onClick={onReturnToShop}
                   className="inline-flex items-center gap-2 border-b border-[#141414] pb-1 text-[11px] font-semibold tracking-[0.16em] text-[#141414] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
                 >
-                  <span>Shop Launch Harvest</span>
+                  <span>Shop Signature Collection</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
                 <button
@@ -187,7 +187,7 @@ export function DiscoverView({
                   <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#141414]/80">
                     <li>Restraint over loud logos</li>
                     <li>Office hours to weekend leisure</li>
-                    <li>Small-batch Launch Harvest drops</li>
+                    <li>Small-batch signature drops</li>
                   </ul>
                 </div>
               </div>
@@ -322,7 +322,7 @@ export function DiscoverView({
                     onClick={onReturnToShop}
                     className="inline-flex items-center gap-2 border-b border-white pb-1 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
                   >
-                    <span>Explore Launch Harvest</span>
+                    <span>Explore Signature Collection</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                   <button
@@ -348,7 +348,7 @@ export function DiscoverView({
           <div className="flex flex-col justify-between gap-6 border-b border-black/10 pb-8 sm:flex-row sm:items-end">
             <div>
               <p className="text-[10px] font-medium tracking-[0.2em] text-[#9A7B3E] uppercase">
-                04 · Launch Harvest Folio
+                04 · House Archive Folio
               </p>
               <h2 className="mt-2 font-serif text-3xl font-light text-[#141414] sm:text-5xl">
                 From Office Hours to Gallery Nights

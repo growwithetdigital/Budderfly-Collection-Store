@@ -66,10 +66,10 @@ export function ElephantWorldModal({
             <BotanicalMark className="h-4 w-4 text-[#7AD680]" />
             <div>
               <p className="text-[10px] font-medium tracking-[0.2em] text-[#C5A567] uppercase">
-                Budderfly Collection · House Feature
+                Mascot Lore &amp; Origin · Unnamed House Icon
               </p>
               <h2 className="font-serif text-xl font-light italic text-white sm:text-2xl">
-                The Budderfly Elephant Chronicles
+                Budderfly Elephant Chronicles
               </h2>
             </div>
           </div>
@@ -214,11 +214,43 @@ export function ElephantWorldModal({
           </div>
         </div>
 
-        {/* House Blogs Inside the 3D Elephant's World */}
+        {/* Mascot Origin & Unnamed Legend + House Blogs */}
         <div className="bg-[#FAF8F4] px-5 py-12 text-[#141414] sm:px-10 sm:py-16">
+          {/* Origin Prologue */}
+          <div className="mb-12 border border-[#102017]/15 bg-[#102017] p-6 text-white sm:p-10">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
+                <p className="text-[10px] font-semibold tracking-[0.22em] text-[#C5A567] uppercase">
+                  {ELEPHANT_MASCOT_WORLD.originLegend.eyebrow}
+                </p>
+                <h3 className="mt-2 font-serif text-3xl font-light italic text-white sm:text-4xl">
+                  {ELEPHANT_MASCOT_WORLD.originLegend.title}
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-white/80">
+                  {ELEPHANT_MASCOT_WORLD.originLegend.epitaph}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-4 border-t border-white/15 pt-6 sm:grid-cols-2 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                {ELEPHANT_MASCOT_WORLD.originLegend.aphorisms.map((line, i) => (
+                  <div
+                    key={line}
+                    className="border border-white/12 bg-white/5 p-4"
+                  >
+                    <span className="text-[10px] font-semibold tracking-[0.18em] text-[#C5A567] uppercase">
+                      Lore 0{i + 1}
+                    </span>
+                    <p className="mt-2 font-serif text-lg leading-snug font-light text-white/92">
+                      &ldquo;{line}&rdquo;
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
           <div className="border-b border-black/10 pb-8">
             <p className="text-[10px] font-medium tracking-[0.22em] text-[#9A7B3E] uppercase">
-              From the Elephant&apos;s Library
+              From the Unnamed Gentleman&apos;s Library
             </p>
             <h3 className="mt-2 font-serif text-3xl font-light text-[#141414] sm:text-4xl">
               Studio Journal &amp; House Dispatches

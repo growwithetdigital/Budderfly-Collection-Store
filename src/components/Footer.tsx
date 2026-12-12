@@ -12,6 +12,7 @@ interface FooterProps {
   onOpenDiscover: () => void;
   onOpenElephantWorld: () => void;
   onOpenPartnership: () => void;
+  onOpenPrivacy: () => void;
   onOpenQuiz: () => void;
 }
 
@@ -22,6 +23,7 @@ export function Footer({
   onOpenDiscover,
   onOpenElephantWorld,
   onOpenPartnership,
+  onOpenPrivacy,
   onOpenQuiz,
 }: FooterProps) {
   const [email, setEmail] = useState('');
@@ -107,7 +109,7 @@ export function Footer({
                     onClick={() => onOpenSection('launch-harvest')}
                     className="hover:text-white"
                   >
-                    Launch Harvest
+                    Signature Collection
                   </button>
                 </li>
                 <li>
@@ -172,7 +174,7 @@ export function Footer({
                     onClick={onOpenElephantWorld}
                     className="text-left hover:text-white"
                   >
-                    Elephant Film &amp; Blogs
+                    Budderfly Elephant Chronicles
                   </button>
                 </li>
                 <li>
@@ -202,6 +204,15 @@ export function Footer({
                     Wholesale &amp; Corporate
                   </button>
                 </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenPrivacy}
+                    className="text-left hover:text-white"
+                  >
+                    Our Privacy Code
+                  </button>
+                </li>
               </ul>
             </div>
           </div>
@@ -209,10 +220,10 @@ export function Footer({
           {/* Private Harvest List */}
           <div className="lg:col-span-4">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#C5A567] uppercase">
-              Launch Harvest Dispatch
+              Private Harvest Dispatch
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#FAF8F4]/75">
-              Receive early invitations to Launch Harvest capsules, heavyweight fleece, and Wildlife
+              Receive early invitations to signature capsules, heavyweight fleece, and Wildlife
               Preservation releases.
             </p>
 

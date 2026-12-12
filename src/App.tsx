@@ -44,6 +44,9 @@ const StyleQuizChatbot = lazy(() =>
 const ElephantWorldModal = lazy(() =>
   import('./components/ElephantWorldModal').then((m) => ({ default: m.ElephantWorldModal }))
 );
+const PrivacyModal = lazy(() =>
+  import('./components/PrivacyModal').then((m) => ({ default: m.PrivacyModal }))
+);
 
 const STORAGE_KEYS = {
   CART: 'budderfly_bag_v1',
@@ -82,6 +85,7 @@ export default function App() {
   const [isPartnershipOpen, setIsPartnershipOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
   const [isElephantWorldOpen, setIsElephantWorldOpen] = useState(false);
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -315,6 +319,7 @@ export default function App() {
           onOpenDiscover={() => handleSelectView('discover')}
           onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
           onOpenPartnership={() => setIsPartnershipOpen(true)}
+          onOpenPrivacy={() => setIsPrivacyOpen(true)}
           onOpenQuiz={() => setIsQuizOpen(true)}
         />
 
@@ -381,6 +386,13 @@ export default function App() {
               onOpenProductById={handleOpenProductById}
               onOpenElephantShop={() => handleOpenSection('elephant-shop')}
               onOpenPartnership={() => setIsPartnershipOpen(true)}
+            />
+          )}
+
+          {isPrivacyOpen && (
+            <PrivacyModal
+              isOpen={isPrivacyOpen}
+              onClose={() => setIsPrivacyOpen(false)}
             />
           )}
         </Suspense>

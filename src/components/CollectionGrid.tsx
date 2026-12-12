@@ -23,7 +23,7 @@ interface CollectionGridProps {
 
 const CATEGORIES: Array<{ id: CategoryFilter; label: string }> = [
   { id: 'all', label: 'All Pieces' },
-  { id: 'launch-harvest', label: 'Launch Harvest' },
+  { id: 'launch-harvest', label: 'Signature Collection' },
   { id: 'tees', label: 'T-Shirts' },
   { id: 'polos-hats', label: 'Polos & Hats' },
   { id: 'elephant-shop', label: 'The Elephant Shop' },
@@ -38,8 +38,8 @@ const SECTION_HEADLINES: Record<CategoryFilter, { eyebrow: string; title: string
     title: 'All Signature Silhouettes',
   },
   'launch-harvest': {
-    eyebrow: 'Budderfly Collection · Launch Harvest',
-    title: 'Launch Harvest Editions',
+    eyebrow: 'Budderfly Collection · House Archive',
+    title: 'Signature Collection Editions',
   },
   tees: {
     eyebrow: 'Budderfly Collection · Signature Jersey',

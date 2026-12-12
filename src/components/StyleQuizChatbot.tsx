@@ -68,7 +68,7 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
 
   if (q.includes('harvest20') || q.includes('promo') || q.includes('discount') || q.includes('code')) {
     return {
-      text: 'Enter code Harvest20 at checkout for 20% off your Launch Harvest order.',
+      text: 'Enter code Harvest20 at checkout for 20% off your Signature Collection order.',
     };
   }
 
@@ -93,7 +93,7 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
       ['budderfly-crest-polo', 'botanical-dad-hat', 'plant-manager-tee'].includes(p.id)
     );
     return {
-      text: 'Explore our Launch Harvest Forest Pine Embroidered Polo ($65), Ivory & Olive Embroidered Cap ($35), and 280gsm Plant Manager Tee ($30) for tailored breathable poise.',
+      text: 'Explore our Signature Collection Forest Pine Embroidered Polo ($65), Ivory & Olive Embroidered Cap ($35), and 280gsm Plant Manager Tee ($30) for tailored breathable poise.',
       recommendations: warmPicks,
     };
   }
@@ -133,7 +133,7 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
   }
 
   return {
-    text: 'I can recommend pieces by silhouette, earth tone, wildlife sanctuary edition, or gift budget—or answer questions about sizing, organic textiles, and Harvest20 savings (20% off Launch Harvest).',
+    text: 'I can recommend pieces by silhouette, earth tone, wildlife sanctuary edition, or gift budget—or answer questions about sizing, organic textiles, and Harvest20 savings (20% off Signature Collection orders).',
   };
 }
 

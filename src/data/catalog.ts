@@ -55,9 +55,9 @@ export const ELEPHANT_MASCOT_WORLD = {
     },
   },
   chroniclesPanel: {
-    eyebrow: 'Chapter I · Short Film & Studio Journal',
-    title: 'The Budderfly Elephant Chronicles',
-    subtitle: 'Our fluffy plush house mascot journeys from mahogany conservatory to sanctuary veranda',
+    eyebrow: 'Mascot Origin & Lore',
+    title: 'Budderfly Elephant Chronicles',
+    subtitle: 'He travels without an itinerary, speaks without raising his voice, and has never once needed a name',
     image: {
       src: '/assets/optimized/elephant-chronicles-lg.webp',
       srcSm: '/assets/optimized/elephant-chronicles-sm.webp',
@@ -65,43 +65,55 @@ export const ELEPHANT_MASCOT_WORLD = {
       focalPosition: 'center 22%',
     },
   },
+  originLegend: {
+    eyebrow: 'Origin & Lore · An Unnamed House Icon',
+    title: 'The Quietest Legend in the Room',
+    epitaph:
+      'He carries no calling card and answers to no given name—yet every tailored salon keeps his armchair unreserved.',
+    aphorisms: [
+      'Botanists still ask how the rarest coastal ferns flourish faster simply from standing near his lapel.',
+      'Even in Milanese fabric mills, master weavers fall silent when he brushes a sleeve between thumb and trunk.',
+      'Monarch butterflies routinely forsake an entire greenhouse of blooms just to rest along his emerald silk scarf.',
+      'Chess grandmasters consult him on patience—though he has never agreed to finish a match.',
+    ],
+  },
   filmScenes: [
     {
       id: 'scene-library',
-      act: 'Scene I · The Morning Chronicle',
-      title: 'Tailored Restraint at Dawn',
+      act: 'Chapter I · The Unmarked Leather Chair',
+      title: 'Origin Without a Name',
       narration:
-        'Seated in the mahogany study in crisp khakis, white Oxford shirting, a blackwatch blazer with folded pocket handkerchief, and his emerald Budderfly silk scarf, our mascot reviews the harvest dispatch beside our signature house crest.',
+        'Legend holds that he arrived at the conservatory one misty autumn morning in tortoiseshell eyewear, pleated khakis, a pressed white Oxford, blackwatch blazer, and an emerald Budderfly silk scarf. Nobody ever caught his name—and no one has dared assign him one since.',
       image: '/assets/optimized/elephant-shop-lg.webp',
       imageSm: '/assets/optimized/elephant-shop-sm.webp',
       productId: 'plant-manager-tee',
     },
     {
       id: 'scene-pier',
-      act: 'Scene II · Along the Misty Waters',
-      title: 'The Long Way Home',
+      act: 'Chapter II · The Long Way Home',
+      title: 'Poise Along the Misty Coast',
       narration:
-        'Strolling past cedar pines at daybreak, structured tweed and breathable organic cotton move cleanly between quiet reflection and city hours.',
+        'Even seagulls pause mid-tide when his forest tweed jacket passes the jetty. Whether boarding a cedar launch at dawn or strolling past gallery openings by dusk, his quiet discipline sets the standard for every garment bearing the Budderfly crest.',
       image: '/assets/optimized/elephant-chronicles-lg.webp',
       imageSm: '/assets/optimized/elephant-chronicles-sm.webp',
       productId: 'budderfly-crest-polo',
     },
     {
       id: 'scene-sanctuary',
-      act: 'Scene III · Sanctuary & Organic Craft',
+      act: 'Chapter III · Sanctuary & Organic Craft',
       title: 'Stewardship of Living Habitats',
       narration:
-        'Looking out across an untouched wildlife sanctuary of golden acacia meadows and clear forest streams—where every Sanctuary organic cotton garment helps safeguard real habitats.',
+        'Before dawn breaks over untouched acacia meadows and clear rivers, he surveys the wild habitats that inspired our organic Sanctuary Series—ensuring pesticide-free cotton and conservation stewardship travel together.',
       image: '/assets/optimized/sanctuary-habitat-lg.webp',
       imageSm: '/assets/optimized/sanctuary-habitat-sm.webp',
       productId: 'sanctuary-elephant-tee',
     },
     {
       id: 'scene-showroom',
-      act: 'Scene IV · Homegrown Showroom',
+      act: 'Chapter IV · Homegrown Showroom',
       title: 'Refined Tailoring, Built to Last',
       narration:
-        'Returning to the gallery showroom where framed heritage portraits meet tailored organic tees, embroidered polos, beanies, caps, and heavyweight fleece.',
+        'Back inside the gallery showroom, framed portraits hang beside crisp organic tees, embroidered polos, cuffed beanies, caps, and brushed fleece—each finished with the understated confidence he prefers.',
       image: '/assets/optimized/hero-lg.webp',
       imageSm: '/assets/optimized/hero-sm.webp',
       productId: 'botanical-dad-hat',
@@ -110,12 +122,12 @@ export const ELEPHANT_MASCOT_WORLD = {
   journalPosts: [
     {
       id: 'blog-our-story',
-      category: '01 · Our Story',
-      title: 'Homegrown Couture for the Modern Cultivator & Connoisseur',
-      readTime: 'House Origin',
+      category: '01 · Mascot Mystique',
+      title: 'Why Our House Icon Remained Unnamed',
+      readTime: 'Elephant Lore',
       body: [
-        'Budderfly Collection was founded at the intersection of plant culture, modern design, and subtle craftsmanship. Born from homegrown cultivation roots, we create tailored apparel, everyday accessories, and studio art prints for people who appreciate art, culture, business casual style, and restraint over loud logos.',
-        'We build pieces designed to move seamlessly through your day—from office hours and gallery visits to weekend leisure.',
+        'Every great house eventually produces a figure too self-possessed for ordinary introductions. Appearing first in our pattern room sketched beside a folded silk square, our plush gentleman in velvet charcoal-wool needed neither biography nor title.',
+        'His rule is simple: let impeccable tailoring, tranquil patience, and organic fabric speak while loud logos stay home. Stay composed, friends.',
       ],
     },
     {
@@ -292,9 +304,9 @@ export const FOUNDER_PROFILE = {
 
 export const TRADE_FAQS = [
   {
-    question: 'What Launch Harvest silhouettes define the Budderfly Collection?',
+    question: 'What foundational silhouettes define the Budderfly Collection?',
     answer:
-      'Our curated Launch Harvest is reserved for four foundational icons: the Botanical Crest Embroidered Dad Hat, Budderfly Crest Embroidered Polo, Organic Botanical Script Tee, and Organic Botanical Script Hoodie—alongside our expanded tees, fleece, Wildlife Sanctuary series, and Elephant Shop garments.',
+      'Our Signature Collection centers on four foundational icons: the Botanical Crest Embroidered Dad Hat, Budderfly Crest Embroidered Polo, Organic Botanical Script Tee, and Organic Botanical Script Hoodie—alongside our expanded tees, fleece, Wildlife Sanctuary series, and Elephant Shop garments.',
   },
   {
     question: 'How does the Wildlife Sanctuary Series connect to eco-friendly practices?',
@@ -312,9 +324,9 @@ export const TRADE_FAQS = [
       'Yes. We serve both Fortune 500 executive gifting programs and local independent boutiques with curated allocations, organic cotton dust bags, and dedicated studio support.',
   },
   {
-    question: 'How do I claim Launch Harvest savings?',
+    question: 'How do I claim Harvest20 savings?',
     answer:
-      'Enter code Harvest20 at checkout for 20% off Launch Harvest orders.',
+      'Enter promo code Harvest20 at checkout for 20% off your Signature Collection order.',
   },
 ];
 
@@ -369,14 +381,14 @@ export const PRODUCTS: Product[] = [
     id: 'budderfly-crest-polo',
     sku: 'BC-PL-002',
     name: 'Budderfly Crest Embroidered Polo',
-    subtitle: 'Fine-Knit Organic Pique · Launch Harvest Flagship',
+    subtitle: 'Fine-Knit Organic Pique · House Flagship',
     category: 'polos-hats',
     categoryLabel: 'Embroidered Polos',
     season: 'spring-summer',
     seasonLabel: 'Organic Pique',
     toneFamily: 'forest-sage',
     price: 65,
-    tag: 'Launch Harvest',
+    tag: 'Signature Edition',
     isLaunchHarvest: true,
     description:
       'Where private-club tailoring meets homegrown plant heritage. Features our high-density embroidered green Budderfly emblem over breathable organic pique cotton in estate colorways.',
@@ -420,10 +432,10 @@ export const PRODUCTS: Product[] = [
     category: 'polos-hats',
     categoryLabel: 'Headwear',
     season: 'year-round',
-    seasonLabel: 'Launch Harvest Essential',
+    seasonLabel: 'House Essential',
     toneFamily: 'forest-sage',
     price: 35,
-    tag: 'Launch Harvest',
+    tag: 'Signature Crest',
     isLaunchHarvest: true,
     description:
       'Finished with delicate, high-density satin-stitch emerald Budderfly embroidery centered cleanly over our two-tone off-white cream crown and dark olive visor, alongside brushed twill and structured mesh silhouettes.',
@@ -655,25 +667,25 @@ export const PRODUCTS: Product[] = [
       {
         src: '/assets/optimized/budderfly-cursive-hoodie-lg.webp',
         srcSm: '/assets/optimized/budderfly-cursive-hoodie-sm.webp',
-        alt: 'Black male model leaning by brass veranda railing wearing Charcoal Budderfly Cursive Heritage Hoodie',
+        alt: 'Black male model leaning by brass veranda railing wearing Charcoal Budderfly Cursive Heritage Hoodie with a camel-tan wool coat draped along the rail',
         focalPosition: 'center 14%',
       },
     ],
     complementaryIds: ['plant-manager-beanie', 'budderfly-crest-polo', 'organic-script-tee'],
-    stylingNote: 'Drape a dark grey wool coat over the shoulder for crisp gallery evenings.',
+    stylingNote: 'Drape a camel-tan wool overcoat over your forearm or shoulder for crisp gallery evenings.',
   },
   {
     id: 'organic-script-tee',
     sku: 'BC-TE-009',
     name: 'Plant Based Organic Tee',
-    subtitle: '280gsm Certified Organic Jersey · Launch Harvest',
+    subtitle: '280gsm Certified Organic Jersey · House Flagship',
     category: 'tees',
     categoryLabel: 'Signature Tees',
     season: 'spring-summer',
-    seasonLabel: 'Launch Harvest Essential',
+    seasonLabel: 'House Essential',
     toneFamily: 'sand-camel',
     price: 30,
-    tag: 'Launch Harvest',
+    tag: 'Signature Tee',
     isLaunchHarvest: true,
     description:
       'Pure typographic restraint: crisp serif lettering marks PLANT BASED with our emerald five-leaf Budderfly emblem centered cleanly over combed certified organic cotton jersey.',
@@ -701,14 +713,14 @@ export const PRODUCTS: Product[] = [
     id: 'organic-mineral-hoodie',
     sku: 'BC-FL-017',
     name: 'Organic Botanical Script Hoodie',
-    subtitle: 'Mineral-Dyed Organic Cotton · Launch Harvest',
+    subtitle: 'Mineral-Dyed Organic Cotton · House Flagship',
     category: 'fleece',
     categoryLabel: 'Heavyweight Fleece',
     season: 'fall-winter',
-    seasonLabel: 'Launch Harvest Essential',
+    seasonLabel: 'House Essential',
     toneFamily: 'sand-camel',
     price: 75,
-    tag: 'Launch Harvest',
+    tag: 'Signature Fleece',
     isLaunchHarvest: true,
     description:
       'Garment-dyed in sunlit earth minerals with crisp centered ORGANIC serif typography and our five-leaf emerald Budderfly emblem—the cool-weather counterpart to our Organic Script Tee.',

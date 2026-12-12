@@ -65,7 +65,7 @@ export function Header({
             >
               Harvest20
             </button>{' '}
-            for 20% Off Launch Harvest
+            for 20% Off Signature Collection
           </p>
           <div className="flex w-auto shrink-0 items-center justify-end gap-3 lg:w-28">
             <button
@@ -104,7 +104,7 @@ export function Header({
                 activeView === 'collection' && activeCategory === 'launch-harvest'
               )}
             >
-              Launch Harvest
+              Signature Collection
             </button>
             <button
               type="button"
@@ -180,7 +180,7 @@ export function Header({
                   onClick={() => handleMobileSection('launch-harvest')}
                   className="flex min-h-[44px] w-full items-center justify-between text-left text-xs font-medium tracking-[0.16em] text-[#141414] uppercase"
                 >
-                  <span>Launch Harvest</span>
+                  <span>Signature Collection</span>
                 </button>
                 <button
                   type="button"
