@@ -405,7 +405,7 @@ export const PRODUCTS: Product[] = [
       {
         src: '/assets/optimized/polo-forest-lg.webp',
         srcSm: '/assets/optimized/polo-forest-sm.webp',
-        alt: 'Black male model on a sunlit stone terrace wearing Forest Pine Budderfly Crest Embroidered Polo and pleated sand trousers',
+        alt: 'Black male model on a sunlit stone terrace wearing Forest Pine Budderfly Crest Embroidered Polo, pleated sand trousers, and tailored espresso-brown suede penny loafers',
         focalPosition: 'center 14%',
       },
       {

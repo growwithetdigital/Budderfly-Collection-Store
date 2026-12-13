@@ -22,7 +22,7 @@ const PRIVACY_CHAPTERS = [
   {
     code: '03',
     title: 'Zero Third-Party Data Brokerage',
-    body: 'We do not sell, rent, trade, or syndicate client profiles, purchase preferences, or email addresses to external advertising brokers or data aggregators. Private Harvest Dispatch invitations are issued exclusively by Budderfly Collection.',
+    body: "We do not sell, rent, trade, or syndicate client profiles, purchase preferences, or email addresses to external advertising brokers or data aggregators. The Collector's Dispatch invitations are issued exclusively by Budderfly Collection.",
   },
   {
     code: '04',

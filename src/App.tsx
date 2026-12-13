@@ -311,6 +311,7 @@ export default function App() {
 
         <Footer
           recentOrders={recentOrders}
+          onOpenBag={() => setIsBagOpen(true)}
           onOpenSection={handleOpenSection}
           onViewOrder={handleViewPastOrder}
           onOpenDiscover={() => handleSelectView('discover')}
