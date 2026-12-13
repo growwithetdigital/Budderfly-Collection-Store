@@ -25,8 +25,8 @@ interface AnnouncementSlide {
 
 const ANNOUNCEMENT_SLIDES: AnnouncementSlide[] = [
   {
-    id: 'dust-bag',
-    text: 'Complimentary Organic Cotton Dust Bag Included with Every Order',
+    id: 'organic-atelier',
+    text: 'Homegrown Couture · Crafted from 100% Combed Organic Cotton',
     ctaLabel: 'Shop All',
     actionType: 'section',
     category: 'all',

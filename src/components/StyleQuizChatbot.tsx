@@ -83,7 +83,7 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
       ['botanical-dad-hat', 'budderfly-crest-polo', 'plant-manager-tee'].includes(p.id)
     );
     return {
-      text: 'For effortless gifting, the Botanical Crest Embroidered Cap ($35, One Size) needs no size guesswork, while the Budderfly Crest Embroidered Polo ($65) and Plant Manager Tee ($30) elevate corporate or milestone presents. Every order includes an optional Organic Cotton Dust Bag and handwritten note.',
+      text: 'For effortless gifting, the Botanical Crest Embroidered Cap ($35, One Size) needs no size guesswork, while the Budderfly Crest Embroidered Polo ($65) and Plant Manager Tee ($30) elevate corporate or milestone presents. Every order may include an optional handwritten note at checkout.',
       recommendations: giftPicks,
     };
   }

@@ -1,4 +1,4 @@
-import { CheckCircle2, CreditCard, Lock, Package, ShieldCheck, Truck, X } from 'lucide-react';
+import { CheckCircle2, CreditCard, Lock, ShieldCheck, Truck, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FormEvent, useEffect, useState } from 'react';
 import { getProductById } from '../data/catalog';
@@ -37,7 +37,7 @@ export function CheckoutModal({
     shippingTier: 'standard',
     paymentMethod: 'card',
     cardLast4: '4242',
-    giftBag: true,
+    giftBag: false,
     giftNote: '',
   });
   const [promoCode, setPromoCode] = useState('');
@@ -247,10 +247,7 @@ export function CheckoutModal({
                         ? 'Express Wallet Settled'
                         : 'Card Settled'}
                     <br />
-                    Packaging:{' '}
-                    {confirmedOrder.giftBag
-                      ? 'Organic Cotton Dust Bag Included'
-                      : 'Standard Plastic-Free Parcel'}
+                    Packaging: Standard Plastic-Free Parcel
                     {confirmedOrder.giftNote && (
                       <>
                         <br />
@@ -572,33 +569,21 @@ export function CheckoutModal({
                 )}
               </section>
 
-              {/* 4. Atelier Packaging */}
+              {/* 4. Parcel Note */}
               <section className="border-t border-[#14281D]/12 pt-6">
-                <label className="flex cursor-pointer items-start gap-3">
-                  <input
-                    type="checkbox"
-                    checked={form.giftBag}
-                    onChange={(e) => setForm({ ...form, giftBag: e.target.checked })}
-                    className="mt-0.5 h-4 w-4 accent-[#14281D]"
-                  />
-                  <div>
-                    <span className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#14281D] uppercase">
-                      <Package className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Free Organic Garment Dust Bag</span>
-                    </span>
-                    <span className="mt-0.5 block text-xs text-[#141414]/65">
-                      Include reusable unbleached cotton storage bag & sealed Budderfly Collection
-                      card.
-                    </span>
-                  </div>
+                <label
+                  htmlFor="checkout-gift-note"
+                  className="block text-xs font-semibold tracking-[0.06em] text-[#14281D] uppercase"
+                >
+                  Handwritten Parcel Note
                 </label>
-
                 <input
+                  id="checkout-gift-note"
                   type="text"
                   value={form.giftNote}
                   onChange={(e) => setForm({ ...form, giftNote: e.target.value })}
                   placeholder="Optional handwritten note for the parcel..."
-                  className="mt-3 min-h-[40px] w-full border border-[#14281D]/18 bg-white px-3.5 text-xs text-[#141414] focus:border-[#14281D] focus:outline-none"
+                  className="mt-2.5 min-h-[40px] w-full border border-[#14281D]/18 bg-white px-3.5 text-xs text-[#141414] focus:border-[#14281D] focus:outline-none"
                 />
               </section>
             </div>

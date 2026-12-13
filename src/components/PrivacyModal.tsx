@@ -12,7 +12,7 @@ const PRIVACY_CHAPTERS = [
   {
     code: '01',
     title: 'Client Discretion & Measured Collection',
-    body: 'Budderfly Collection collects only the personal details strictly required to fulfill tailored garment orders, prepare complimentary organic dust bags, and deliver requested styling notes—specifically your name, delivery destination, preferred contact email, and telephone number.',
+    body: 'Budderfly Collection collects only the personal details strictly required to fulfill tailored garment orders and deliver requested styling notes—specifically your name, delivery destination, preferred contact email, and telephone number.',
   },
   {
     code: '02',

@@ -321,7 +321,7 @@ export const TRADE_FAQS = [
   {
     question: 'Do you partner with corporate gifting teams and independent shops?',
     answer:
-      'Yes. We serve both Fortune 500 executive gifting programs and local independent boutiques with curated allocations, organic cotton dust bags, and dedicated studio support.',
+      'Yes. We serve both Fortune 500 executive gifting programs and local independent boutiques with curated allocations, custom presentation options, and dedicated studio support.',
   },
   {
     question: 'How do I claim Harvest20 savings?',
@@ -874,7 +874,7 @@ export const PRODUCTS: Product[] = [
     toneFamily: 'forest-sage',
     price: 30,
     tag: 'The Elephant Shop',
-    conservationNote: 'Includes Organic Dust Bag · Mascot Signature Edition',
+    conservationNote: 'Mascot Signature Edition · 100% Combed Organic Cotton',
     description:
       'Celebrates our distinguished plush elephant icon in tortoiseshell glasses, white Oxford shirting, blackwatch blazer, pocket square, and emerald Budderfly scarf.',
     fabricSpec: '100% Organic Ring-Spun Combed Cotton · 280 GSM',

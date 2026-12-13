@@ -89,7 +89,6 @@ export function Footer({
                   Shipping &amp; Delivery Standards
                 </button>
               </li>
-              <li>Complimentary Organic Dust Bag</li>
               <li>Organic Textile Care &amp; Washing</li>
               <li>30-Day Returns &amp; Exchanges</li>
               <li>Pay on Delivery Available</li>
