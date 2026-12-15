@@ -324,9 +324,9 @@ export const TRADE_FAQS = [
       'Yes. We serve both Fortune 500 executive gifting programs and local independent boutiques with curated allocations, custom presentation options, and dedicated studio support.',
   },
   {
-    question: 'How do I claim Harvest20 savings?',
+    question: 'Where do I complete my purchase and qualify for free shipping?',
     answer:
-      'Enter promo code Harvest20 at checkout for 20% off your Signature Collection order.',
+      'Preview colorways, sizing, and textile specs directly on this site, then select Buy on Etsy on any piece to complete your order safely through our official Etsy store—with Free Shipping on Orders Over $200.',
   },
 ];
 

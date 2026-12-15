@@ -1,80 +1,28 @@
-import { ChevronLeft, ChevronRight, Menu, ShoppingBag, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { CategoryFilter } from '../types/store';
 import { BotanicalMark } from './BotanicalMark';
 import { SocialLinks } from './SocialLinks';
 
 interface HeaderProps {
-  cartCount: number;
   activeView: 'home' | 'collection' | 'discover';
   activeCategory: CategoryFilter;
-  onOpenBag: () => void;
   onOpenSection: (category: CategoryFilter) => void;
   onOpenElephantWorld: () => void;
   onSelectView: (view: 'home' | 'collection' | 'discover') => void;
 }
 
-interface AnnouncementSlide {
-  id: string;
-  text: string;
-  ctaLabel: string;
-  actionType: 'section' | 'elephant' | 'discover';
-  category?: CategoryFilter;
-}
-
-const ANNOUNCEMENT_SLIDES: AnnouncementSlide[] = [
-  {
-    id: 'organic-atelier',
-    text: 'Homegrown Couture · Crafted from 100% Combed Organic Cotton',
-    ctaLabel: 'Shop All',
-    actionType: 'section',
-    category: 'all',
-  },
-  {
-    id: 'sanctuary',
-    text: 'Wildlife Sanctuary Series · 100% Organic Cotton Protecting Habitats',
-    ctaLabel: 'Explore Wildlife',
-    actionType: 'section',
-    category: 'wildlife',
-  },
-  {
-    id: 'elephant',
-    text: 'Now Showing · Budderfly Elephant Chronicles & Mascot Lore',
-    ctaLabel: 'Enter World',
-    actionType: 'elephant',
-  },
-  {
-    id: 'signature',
-    text: 'Signature Polos, Embroidered Botanical Caps & Heavyweight Fleece',
-    ctaLabel: 'Explore Archive',
-    actionType: 'section',
-    category: 'polos-hats',
-  },
-];
-
 export function Header({
-  cartCount,
   activeView,
   activeCategory,
-  onOpenBag,
   onOpenSection,
   onOpenElephantWorld,
   onSelectView,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (!showAnnouncement || isPaused || prefersReducedMotion) return;
-    const timer = window.setInterval(() => {
-      setSlideIndex((prev) => (prev + 1) % ANNOUNCEMENT_SLIDES.length);
-    }, 4800);
-    return () => window.clearInterval(timer);
-  }, [showAnnouncement, isPaused, prefersReducedMotion]);
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -88,18 +36,6 @@ export function Header({
     onOpenSection(category);
   };
 
-  const handleSlideAction = (slide: AnnouncementSlide) => {
-    if (slide.actionType === 'elephant') {
-      onOpenElephantWorld();
-    } else if (slide.actionType === 'discover') {
-      onSelectView('discover');
-    } else if (slide.category) {
-      onOpenSection(slide.category);
-    }
-  };
-
-  const currentSlide = ANNOUNCEMENT_SLIDES[slideIndex];
-
   const navLinkClass = (isActive: boolean) =>
     `shrink-0 whitespace-nowrap border-b py-1 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102017] ${
       isActive
@@ -109,70 +45,29 @@ export function Header({
 
   return (
     <div className="sticky top-0 z-40 w-full">
-      {/* Rotating Luxury Announcement Carousel Bar */}
+      {/* Single-Offer Top Announcement Banner with Subtle Slow Fade-In */}
       {showAnnouncement && (
-        <div
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          className="relative flex h-9 items-center justify-between border-b border-white/10 bg-[#102017] px-2 text-[11px] tracking-[0.06em] text-white sm:px-8"
-        >
-          <div className="hidden w-32 text-[10px] tracking-[0.14em] text-white/65 uppercase lg:block">
+        <div className="relative flex h-9 items-center justify-between border-b border-white/10 bg-[#102017] px-3 text-[11px] tracking-[0.06em] text-white sm:px-8">
+          <div className="hidden w-36 text-[10px] tracking-[0.14em] text-white/65 uppercase lg:block">
             Homegrown Couture
           </div>
 
-          <div className="mx-auto flex max-w-2xl flex-1 items-center justify-center gap-2 overflow-hidden sm:gap-4">
-            <button
-              type="button"
-              onClick={() =>
-                setSlideIndex(
-                  (prev) => (prev - 1 + ANNOUNCEMENT_SLIDES.length) % ANNOUNCEMENT_SLIDES.length
-                )
-              }
-              aria-label="Previous announcement"
-              className="flex h-6 w-6 shrink-0 items-center justify-center text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
-            >
-              <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto flex min-w-0 flex-1 items-center justify-center px-2 text-center"
+          >
+            <span className="truncate text-[10px] tracking-[0.12em] text-white/95 uppercase sm:text-[11px]">
+              Free Shipping on Orders Over $200
+            </span>
+          </motion.div>
 
-            <div className="min-w-0 flex-1 text-center">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentSlide.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-center justify-center gap-2 truncate"
-                >
-                  <span className="truncate text-[10px] tracking-[0.08em] text-white/92 uppercase sm:text-[11px]">
-                    {currentSlide.text}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleSlideAction(currentSlide)}
-                    className="shrink-0 border-b border-[#C5A567] text-[10px] font-medium tracking-[0.1em] text-[#E9D19C] uppercase transition-colors hover:border-white hover:text-white sm:text-[11px]"
-                  >
-                    {currentSlide.ctaLabel}
-                  </button>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setSlideIndex((prev) => (prev + 1) % ANNOUNCEMENT_SLIDES.length)}
-              aria-label="Next announcement"
-              className="flex h-6 w-6 shrink-0 items-center justify-center text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
-            >
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="flex w-auto shrink-0 items-center justify-end lg:w-32">
+          <div className="flex w-auto shrink-0 items-center justify-end lg:w-36">
             <button
               type="button"
               onClick={() => setShowAnnouncement(false)}
-              aria-label="Dismiss announcement bar"
+              aria-label="Dismiss announcement banner"
               className="flex h-6 w-6 items-center justify-center text-white/65 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -238,23 +133,14 @@ export function Header({
             </button>
           </nav>
 
-          {/* Zone 3: Minimalist Luxury Bag & Mobile Menu Drawer Toggle */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-            <button
-              type="button"
-              onClick={onOpenBag}
-              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap border-b border-transparent px-1 py-1.5 text-[11px] font-medium tracking-[0.14em] text-[#141414] uppercase transition-colors duration-200 hover:border-[#141414] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102017] sm:gap-2 sm:tracking-[0.15em]"
-            >
-              <ShoppingBag className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
-              <span className="tabular-nums">Bag ({cartCount})</span>
-            </button>
-
+          {/* Zone 3: Mobile Menu Drawer Toggle */}
+          <div className="flex shrink-0 items-center lg:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-10 w-10 items-center justify-center text-[#141414] transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center text-[#141414] transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
@@ -322,7 +208,7 @@ export function Header({
                   onClick={() => handleMobileSection('all')}
                   className="flex min-h-[44px] w-full items-center justify-between text-left text-xs font-semibold tracking-[0.16em] text-[#102017] uppercase"
                 >
-                  <span>Shop All Pieces</span>
+                  <span>Browse All Pieces</span>
                 </button>
               </nav>
 

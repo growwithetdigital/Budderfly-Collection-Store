@@ -1,6 +1,7 @@
-import { ArrowLeft, Heart, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Heart, Search, SlidersHorizontal } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
+import { getProductEtsyUrl } from '../data/etsyLinks';
 import { CategoryFilter, Product, SortOption } from '../types/store';
 import { MotionCard3D } from './MotionCard3D';
 import { ResilientImage } from './ResilientImage';
@@ -15,7 +16,6 @@ interface CollectionGridProps {
   onSearchChange: (q: string) => void;
   onSortChange: (sort: SortOption) => void;
   onSelectProduct: (product: Product) => void;
-  onQuickAdd: (product: Product) => void;
   onToggleWishlist: (productId: string) => void;
   onOpenQuiz: () => void;
   onReturnHome: () => void;
@@ -77,7 +77,6 @@ export function CollectionGrid({
   onSearchChange,
   onSortChange,
   onSelectProduct,
-  onQuickAdd,
   onToggleWishlist,
   onOpenQuiz,
   onReturnHome,
@@ -250,6 +249,7 @@ export function CollectionGrid({
             {filteredProducts.map((product, index) => {
               const primaryImage = product.images[0];
               const isWishlisted = wishlist.includes(product.id);
+              const etsyUrl = getProductEtsyUrl(product);
 
               return (
                 <motion.article
@@ -310,13 +310,15 @@ export function CollectionGrid({
                           >
                             Quick View
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => onQuickAdd(product)}
-                            className="min-h-[42px] bg-[#102017] px-3 py-2 text-[10px] font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+                          <a
+                            href={etsyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 bg-[#102017] px-3 py-2 text-[10px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1B3527]"
                           >
-                            Add to Bag
-                          </button>
+                            <span>Buy on Etsy</span>
+                            <ExternalLink className="h-3 w-3 text-[#E9D19C]" aria-hidden="true" />
+                          </a>
                         </div>
                       </div>
                     </MotionCard3D>
@@ -372,13 +374,15 @@ export function CollectionGrid({
                       >
                         Details
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => onQuickAdd(product)}
-                        className="border-b border-[#102017] pb-0.5 text-[10px] font-semibold tracking-[0.15em] text-[#102017] uppercase transition-all duration-150 hover:translate-x-0.5 hover:opacity-75"
+                      <a
+                        href={etsyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 border-b border-[#C5A567] pb-0.5 text-[10px] font-semibold tracking-[0.15em] text-[#102017] uppercase transition-all duration-150 hover:translate-x-0.5 hover:text-[#9A7B3E]"
                       >
-                        Add to Bag
-                      </button>
+                        <span>Buy on Etsy</span>
+                        <ExternalLink className="h-2.5 w-2.5 text-[#9A7B3E]" aria-hidden="true" />
+                      </a>
                     </div>
                   </div>
                 </motion.article>

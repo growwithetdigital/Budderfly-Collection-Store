@@ -1,7 +1,8 @@
-import { ArrowRight, RotateCcw, Send, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, RotateCcw, Send, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { PRODUCTS } from '../data/catalog';
+import { getProductEtsyUrl } from '../data/etsyLinks';
 import { Product, ToneFamily } from '../types/store';
 import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
@@ -9,7 +10,6 @@ import { ResilientImage } from './ResilientImage';
 interface StyleQuizChatbotProps {
   isOpen: boolean;
   onClose: () => void;
-  onAddToBag: (product: Product, size: string, colorName: string, colorHex: string) => void;
   onSelectProduct: (product: Product) => void;
 }
 
@@ -66,15 +66,9 @@ function scoreProduct(product: Product, answers: QuizAnswers): number {
 function answerGeneralQuestion(input: string): { text: string; recommendations?: Product[] } {
   const q = input.toLowerCase();
 
-  if (q.includes('harvest20') || q.includes('promo') || q.includes('discount') || q.includes('code')) {
+  if (q.includes('ship') || q.includes('delivery') || q.includes('free') || q.includes('etsy')) {
     return {
-      text: 'Enter code Harvest20 at checkout for 20% off your Signature Collection order.',
-    };
-  }
-
-  if (q.includes('ship') || q.includes('delivery')) {
-    return {
-      text: 'Every Budderfly Collection piece is crafted in small batches from organic textiles and heavy combed cotton. Standard shipping is $14 (3–5 business days), and Express Air is $24 (1–2 business days).',
+      text: 'All purchases are fulfilled seamlessly through our official Budderfly Collection Etsy store—with Free Shipping on Orders Over $200 automatically applied on qualifying orders.',
     };
   }
 
@@ -83,7 +77,7 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
       ['botanical-dad-hat', 'budderfly-crest-polo', 'plant-manager-tee'].includes(p.id)
     );
     return {
-      text: 'For effortless gifting, the Botanical Crest Embroidered Cap ($35, One Size) needs no size guesswork, while the Budderfly Crest Embroidered Polo ($65) and Plant Manager Tee ($30) elevate corporate or milestone presents. Every order may include an optional handwritten note at checkout.',
+      text: 'For effortless gifting, the Botanical Crest Embroidered Cap ($35, One Size) needs no size guesswork, while the Budderfly Crest Embroidered Polo ($65) and Plant Manager Tee ($30) elevate corporate or milestone presents. You can add a personal gift note directly when ordering on Etsy.',
       recommendations: giftPicks,
     };
   }
@@ -133,14 +127,13 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
   }
 
   return {
-    text: 'I can recommend pieces by silhouette, earth tone, wildlife sanctuary edition, or gift budget—or answer questions about sizing, organic textiles, and Harvest20 savings (20% off Signature Collection orders).',
+    text: 'I can recommend pieces by silhouette, earth tone, wildlife sanctuary edition, or gift budget—or answer questions about sizing, organic textiles, and Etsy Free Shipping on Orders Over $200.',
   };
 }
 
 export function StyleQuizChatbot({
   isOpen,
   onClose,
-  onAddToBag,
   onSelectProduct,
 }: StyleQuizChatbotProps) {
   const [step, setStep] = useState<number>(0);
@@ -207,7 +200,7 @@ export function StyleQuizChatbot({
       newMsgs.push({
         id: `advisor-${Date.now() + 1}`,
         sender: 'advisor',
-        text: `Here are three tailored Budderfly Collection recommendations selected for ${contextTag}. Apply code Harvest20 at checkout for 20% off.`,
+        text: `Here are three tailored Budderfly Collection recommendations selected for ${contextTag}. Preview any piece or open its Etsy listing to order (Free Shipping on Orders Over $200).`,
         recommendations: topMatches,
       });
     }
@@ -318,6 +311,7 @@ export function StyleQuizChatbot({
                 <div className="mt-3 w-full space-y-2.5">
                   {msg.recommendations.map((rec) => {
                     const defaultSize = rec.sizes.includes('M') ? 'M' : rec.sizes[0];
+                    const etsyUrl = getProductEtsyUrl(rec);
                     return (
                       <div
                         key={rec.id}
@@ -350,15 +344,15 @@ export function StyleQuizChatbot({
                             ${rec.price.toFixed(2)} · {rec.colors[0].name} · Size {defaultSize}
                           </p>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onAddToBag(rec, defaultSize, rec.colors[0].name, rec.colors[0].hex)
-                          }
-                          className="shrink-0 bg-[#102017] px-3 py-2 text-[10px] font-medium tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+                        <a
+                          href={etsyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 border border-[#C5A567]/75 bg-[#102017] px-3 py-2 text-[10px] font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-[#1B3527]"
                         >
-                          + Bag
-                        </button>
+                          <span>Buy on Etsy</span>
+                          <ExternalLink className="h-2.5 w-2.5 text-[#E9D19C]" aria-hidden="true" />
+                        </a>
                       </div>
                     );
                   })}
@@ -614,14 +608,14 @@ export function StyleQuizChatbot({
         >
           <div className="flex items-center gap-2">
             <label htmlFor="advisor-question" className="sr-only">
-              Ask about sizing, gifting, or promo codes
+              Ask about sizing, gifting, or Etsy shipping
             </label>
             <input
               id="advisor-question"
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder="Ask about Harvest20, gifting, sizing, or seasons..."
+              placeholder="Ask about sizing, gifting, fabrics, or Etsy shipping..."
               className="min-h-[42px] flex-1 border border-black/20 bg-[#FAF9F6] px-3.5 text-xs text-[#141414] placeholder:text-[#141414]/45 focus:border-[#102017] focus:outline-none"
             />
             <button

@@ -3,9 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Check } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { CollectionGrid } from './components/CollectionGrid';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -15,22 +14,10 @@ import { SeasonalAndGiftGuideSection } from './components/SeasonalAndGiftGuideSe
 import { SeasonalCarouselSection } from './components/SeasonalCarouselSection';
 import { WildlifePreservationSection } from './components/WildlifePreservationSection';
 import { PRODUCTS, getProductById } from './data/catalog';
-import {
-  CartItem,
-  CategoryFilter,
-  OrderRecord,
-  Product,
-  SortOption,
-} from './types/store';
+import { CategoryFilter, Product, SortOption } from './types/store';
 
 const ProductDetailModal = lazy(() =>
   import('./components/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal }))
-);
-const BagDrawer = lazy(() =>
-  import('./components/BagDrawer').then((m) => ({ default: m.BagDrawer }))
-);
-const CheckoutModal = lazy(() =>
-  import('./components/CheckoutModal').then((m) => ({ default: m.CheckoutModal }))
 );
 const DiscoverView = lazy(() =>
   import('./components/DiscoverView').then((m) => ({ default: m.DiscoverView }))
@@ -48,30 +35,20 @@ const PrivacyModal = lazy(() =>
   import('./components/PrivacyModal').then((m) => ({ default: m.PrivacyModal }))
 );
 
-const STORAGE_KEYS = {
-  CART: 'budderfly_bag_v1',
-  WISHLIST: 'budderfly_wishlist_v1',
-  ORDERS: 'budderfly_orders_v1',
-};
+const WISHLIST_STORAGE_KEY = 'budderfly_wishlist_v1';
 
-function readStorage<T>(key: string, fallback: T): T {
+function readWishlist(): string[] {
   try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
+    const raw = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
+    if (!raw) return [];
+    return JSON.parse(raw) as string[];
   } catch {
-    return fallback;
+    return [];
   }
 }
 
 export default function App() {
-  const [cart, setCart] = useState<CartItem[]>(() => readStorage(STORAGE_KEYS.CART, []));
-  const [wishlist, setWishlist] = useState<string[]>(() =>
-    readStorage(STORAGE_KEYS.WISHLIST, [])
-  );
-  const [recentOrders, setRecentOrders] = useState<OrderRecord[]>(() =>
-    readStorage(STORAGE_KEYS.ORDERS, [])
-  );
+  const [wishlist, setWishlist] = useState<string[]>(() => readWishlist());
 
   const [activeView, setActiveView] = useState<'home' | 'collection' | 'discover'>('home');
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
@@ -79,95 +56,18 @@ export default function App() {
   const [sortBy, setSortBy] = useState<SortOption>('curated');
 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [isBagOpen, setIsBagOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isPartnershipOpen, setIsPartnershipOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
   const [isElephantWorldOpen, setIsElephantWorldOpen] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
-  const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [cart]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
+      window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist));
     } catch {
       // Ignore storage quota errors
     }
   }, [wishlist]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(recentOrders));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [recentOrders]);
-
-  useEffect(() => {
-    if (!toastMessage) return;
-    const timer = window.setTimeout(() => setToastMessage(null), 2800);
-    return () => window.clearTimeout(timer);
-  }, [toastMessage]);
-
-  const cartCount = useMemo(
-    () => cart.reduce((sum, item) => sum + item.quantity, 0),
-    [cart]
-  );
-
-  const handleAddToBag = useCallback(
-    (
-      product: Product,
-      size = product.sizes.includes('M') ? 'M' : product.sizes[0],
-      colorName = product.colors[0].name,
-      colorHex = product.colors[0].hex
-    ) => {
-      const key = `${product.id}::${size}::${colorName}`;
-      setCart((prev) => {
-        const existing = prev.find((item) => item.key === key);
-        if (existing) {
-          return prev.map((item) =>
-            item.key === key ? { ...item, quantity: item.quantity + 1 } : item
-          );
-        }
-        return [
-          ...prev,
-          {
-            key,
-            productId: product.id,
-            size,
-            colorName,
-            colorHex,
-            quantity: 1,
-          },
-        ];
-      });
-      setToastMessage(`Added ${product.name} (Size ${size}) to Bag`);
-    },
-    []
-  );
-
-  const handleUpdateQuantity = useCallback((key: string, delta: number) => {
-    setCart((prev) =>
-      prev
-        .map((item) =>
-          item.key === key ? { ...item, quantity: item.quantity + delta } : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  }, []);
-
-  const handleRemoveItem = useCallback((key: string) => {
-    setCart((prev) => prev.filter((item) => item.key !== key));
-  }, []);
 
   const handleToggleWishlist = useCallback((productId: string) => {
     setWishlist((prev) =>
@@ -182,15 +82,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleOpenSection = useCallback(
-    (category: CategoryFilter) => {
-      setActiveCategory(category);
-      setSearchQuery('');
-      setActiveView('collection');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    },
-    []
-  );
+  const handleOpenSection = useCallback((category: CategoryFilter) => {
+    setActiveCategory(category);
+    setSearchQuery('');
+    setActiveView('collection');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const handleOpenProductById = useCallback((productId: string) => {
     const found = getProductById(productId);
@@ -199,31 +96,12 @@ export default function App() {
     }
   }, []);
 
-  const handleProceedToCheckout = useCallback(() => {
-    setConfirmedOrder(null);
-    setIsBagOpen(false);
-    setIsCheckoutOpen(true);
-  }, []);
-
-  const handleCompleteOrder = useCallback((order: OrderRecord) => {
-    setConfirmedOrder(order);
-    setRecentOrders((prev) => [order, ...prev].slice(0, 8));
-    setCart([]);
-  }, []);
-
-  const handleViewPastOrder = useCallback((order: OrderRecord) => {
-    setConfirmedOrder(order);
-    setIsCheckoutOpen(true);
-  }, []);
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-white text-[#141414]">
         <Header
-          cartCount={cartCount}
           activeView={activeView}
           activeCategory={activeCategory}
-          onOpenBag={() => setIsBagOpen(true)}
           onOpenSection={handleOpenSection}
           onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
           onSelectView={handleSelectView}
@@ -271,7 +149,6 @@ export default function App() {
                   onSearchChange={setSearchQuery}
                   onSortChange={setSortBy}
                   onSelectProduct={setSelectedProduct}
-                  onQuickAdd={(product) => handleAddToBag(product)}
                   onToggleWishlist={handleToggleWishlist}
                   onOpenQuiz={() => setIsQuizOpen(true)}
                   onReturnHome={() => handleSelectView('home')}
@@ -310,10 +187,7 @@ export default function App() {
         </main>
 
         <Footer
-          recentOrders={recentOrders}
-          onOpenBag={() => setIsBagOpen(true)}
           onOpenSection={handleOpenSection}
-          onViewOrder={handleViewPastOrder}
           onOpenDiscover={() => handleSelectView('discover')}
           onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
           onOpenPartnership={() => setIsPartnershipOpen(true)}
@@ -327,34 +201,8 @@ export default function App() {
               product={selectedProduct}
               isWishlisted={wishlist.includes(selectedProduct.id)}
               onClose={() => setSelectedProduct(null)}
-              onAddToBag={handleAddToBag}
               onToggleWishlist={handleToggleWishlist}
               onSelectProduct={setSelectedProduct}
-            />
-          )}
-
-          {isBagOpen && (
-            <BagDrawer
-              isOpen={isBagOpen}
-              items={cart}
-              onClose={() => setIsBagOpen(false)}
-              onUpdateQuantity={handleUpdateQuantity}
-              onRemoveItem={handleRemoveItem}
-              onAddComplementary={handleAddToBag}
-              onProceedToCheckout={handleProceedToCheckout}
-            />
-          )}
-
-          {isCheckoutOpen && (
-            <CheckoutModal
-              isOpen={isCheckoutOpen}
-              items={cart}
-              confirmedOrder={confirmedOrder}
-              onClose={() => {
-                setIsCheckoutOpen(false);
-                setConfirmedOrder(null);
-              }}
-              onCompleteOrder={handleCompleteOrder}
             />
           )}
 
@@ -369,7 +217,6 @@ export default function App() {
             <StyleQuizChatbot
               isOpen={isQuizOpen}
               onClose={() => setIsQuizOpen(false)}
-              onAddToBag={handleAddToBag}
               onSelectProduct={(prod) => {
                 setIsQuizOpen(false);
                 setSelectedProduct(prod);
@@ -394,30 +241,6 @@ export default function App() {
             />
           )}
         </Suspense>
-
-        {/* Non-blocking Add-to-Bag Feedback Toast */}
-        {toastMessage && !isBagOpen && !isCheckoutOpen && (
-          <motion.div
-            role="status"
-            aria-live="polite"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="fixed right-4 bottom-4 z-40 flex items-center gap-3 border border-white/15 bg-[#102017] px-4 py-3 text-xs text-white shadow-lg sm:right-5 sm:bottom-5"
-          >
-            <Check className="h-4 w-4 shrink-0 text-[#C5A567]" aria-hidden="true" />
-            <span className="max-w-[210px] truncate sm:max-w-[260px]">{toastMessage}</span>
-            <button
-              type="button"
-              onClick={() => {
-                setToastMessage(null);
-                setIsBagOpen(true);
-              }}
-              className="shrink-0 border-b border-[#C5A567] pb-0.5 font-semibold tracking-[0.08em] text-[#C5A567] uppercase hover:text-white"
-            >
-              View Bag
-            </button>
-          </motion.div>
-        )}
       </div>
     </MotionConfig>
   );

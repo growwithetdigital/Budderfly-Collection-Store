@@ -1,7 +1,8 @@
-import { Check, Heart, Plus, X } from 'lucide-react';
+import { ExternalLink, Heart, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { getComplementaryProducts } from '../data/catalog';
+import { getProductEtsyUrl } from '../data/etsyLinks';
 import { Product } from '../types/store';
 import { ResilientImage } from './ResilientImage';
 
@@ -9,7 +10,6 @@ interface ProductDetailModalProps {
   product: Product | null;
   isWishlisted: boolean;
   onClose: () => void;
-  onAddToBag: (product: Product, size: string, colorName: string, colorHex: string) => void;
   onToggleWishlist: (productId: string) => void;
   onSelectProduct: (product: Product) => void;
 }
@@ -18,23 +18,18 @@ export function ProductDetailModal({
   product,
   isWishlisted,
   onClose,
-  onAddToBag,
   onToggleWishlist,
   onSelectProduct,
 }: ProductDetailModalProps) {
   const [selectedSize, setSelectedSize] = useState<string>('M');
   const [selectedColorIndex, setSelectedColorIndex] = useState<number>(0);
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
-  const [addedFeedback, setAddedFeedback] = useState<boolean>(false);
-  const [compAddedId, setCompAddedId] = useState<string | null>(null);
 
   useEffect(() => {
     if (product) {
       setSelectedSize(product.sizes.includes('M') ? 'M' : product.sizes[0]);
       setSelectedColorIndex(0);
       setActiveImageIndex(0);
-      setAddedFeedback(false);
-      setCompAddedId(null);
     }
   }, [product]);
 
@@ -51,44 +46,12 @@ export function ProductDetailModal({
 
   const activeColor = product.colors[selectedColorIndex] || product.colors[0];
   const activeImage = product.images[activeImageIndex] || product.images[0];
+  const productEtsyUrl = getProductEtsyUrl(product);
   const complementary = getComplementaryProducts(
     product.complementaryIds,
     [product.id],
     3
   );
-
-  const handlePrimaryAdd = () => {
-    onAddToBag(product, selectedSize, activeColor.name, activeColor.hex);
-    setAddedFeedback(true);
-    window.setTimeout(() => setAddedFeedback(false), 1800);
-  };
-
-  const handleQuickAddComplementary = (comp: Product) => {
-    const defaultSize = comp.sizes.includes(selectedSize)
-      ? selectedSize
-      : comp.sizes.includes('M')
-        ? 'M'
-        : comp.sizes[0];
-    const defaultColor = comp.colors[0];
-    onAddToBag(comp, defaultSize, defaultColor.name, defaultColor.hex);
-    setCompAddedId(comp.id);
-    window.setTimeout(() => setCompAddedId(null), 1600);
-  };
-
-  const handleAddCompleteLook = () => {
-    onAddToBag(product, selectedSize, activeColor.name, activeColor.hex);
-    if (complementary[0]) {
-      const comp = complementary[0];
-      const defaultSize = comp.sizes.includes(selectedSize)
-        ? selectedSize
-        : comp.sizes.includes('M')
-          ? 'M'
-          : comp.sizes[0];
-      onAddToBag(comp, defaultSize, comp.colors[0].name, comp.colors[0].hex);
-    }
-    setAddedFeedback(true);
-    window.setTimeout(() => setAddedFeedback(false), 1800);
-  };
 
   return (
     <div
@@ -114,9 +77,9 @@ export function ProductDetailModal({
           <X className="h-4 w-4" />
         </button>
 
-        {/* Contiguous Purchase Module */}
+        {/* Contiguous Product Preview & Etsy Purchase Module */}
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left: Gallery with Multi-Plate Support (3D Cinema vs Original Studio Sketch) */}
+          {/* Left: Gallery with Multi-Plate Support */}
           <div className="bg-[#F5F4F0] p-5 sm:p-8 lg:col-span-6">
             <div className="aspect-[3/4] w-full overflow-hidden bg-[#ECEAE4]">
               <ResilientImage
@@ -156,7 +119,7 @@ export function ProductDetailModal({
             )}
           </div>
 
-          {/* Right: Purchase Controls & Details */}
+          {/* Right: Colorway & Size Availability Preview + Etsy CTA */}
           <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-6">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#141414]/55 uppercase">
@@ -197,11 +160,11 @@ export function ProductDetailModal({
                 {product.description}
               </p>
 
-              {/* Color Selector */}
+              {/* Colorway Availability Preview */}
               <div className="mt-7 border-t border-[#14281D]/12 pt-6">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
-                    Colorway
+                    Available Colorways
                   </span>
                   <span className="font-medium text-[#141414]">{activeColor.name}</span>
                 </div>
@@ -216,7 +179,7 @@ export function ProductDetailModal({
                           setActiveImageIndex(idx);
                         }
                       }}
-                      aria-label={`Select color ${color.name}`}
+                      aria-label={`Preview color ${color.name}`}
                       className={`flex h-9 w-9 items-center justify-center border transition-all ${
                         idx === selectedColorIndex
                           ? 'border-[#14281D] ring-1 ring-[#14281D] ring-offset-2 ring-offset-[#FAF8F4]'
@@ -228,13 +191,13 @@ export function ProductDetailModal({
                 </div>
               </div>
 
-              {/* Size Selector */}
+              {/* Size Availability Preview */}
               <div className="mt-6">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
-                    Select Size
+                    Available Sizes
                   </span>
-                  <span className="text-[#1B4332]">Small-Batch Craft · Ready to Ship</span>
+                  <span className="text-[#1B4332]">Small-Batch Craft · Select on Etsy</span>
                 </div>
                 <div className="mt-3 grid grid-cols-5 gap-2">
                   {product.sizes.map((size) => {
@@ -257,35 +220,39 @@ export function ProductDetailModal({
                 </div>
               </div>
 
-              {/* Primary Buy Actions */}
-              <div className="mt-7 flex gap-3">
-                <button
-                  type="button"
-                  onClick={handlePrimaryAdd}
-                  className="flex min-h-[48px] flex-1 items-center justify-center gap-2 bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
-                >
-                  {addedFeedback ? (
-                    <>
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                      <span>Added to Shopping Bag</span>
-                    </>
-                  ) : (
-                    <span>Add to Shopping Bag — ${product.price.toFixed(2)}</span>
-                  )}
-                </button>
+              {/* Primary Etsy Purchase Action */}
+              <div className="mt-7">
+                <div className="flex gap-3">
+                  <a
+                    href={productEtsyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[50px] flex-1 items-center justify-center gap-2.5 border border-[#C5A567] bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-white uppercase shadow-sm transition-all hover:border-[#E9D19C] hover:bg-[#1B3527] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
+                  >
+                    <span>Buy on Etsy — ${product.price.toFixed(2)}</span>
+                    <ExternalLink className="h-3.5 w-3.5 text-[#E9D19C]" aria-hidden="true" />
+                  </a>
 
-                <button
-                  type="button"
-                  onClick={() => onToggleWishlist(product.id)}
-                  aria-label={isWishlisted ? 'Remove from saved pieces' : 'Save piece'}
-                  className="flex min-h-[48px] w-12 shrink-0 items-center justify-center border border-[#14281D]/25 bg-white text-[#14281D] transition-colors hover:border-[#14281D]"
-                >
-                  <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-[#14281D]' : ''}`} />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => onToggleWishlist(product.id)}
+                    aria-label={isWishlisted ? 'Remove from saved pieces' : 'Save piece'}
+                    className="flex min-h-[50px] w-12 shrink-0 items-center justify-center border border-[#14281D]/25 bg-white text-[#14281D] transition-colors hover:border-[#14281D]"
+                  >
+                    <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-[#14281D]' : ''}`} />
+                  </button>
+                </div>
+
+                <p className="mt-2.5 text-[11px] tracking-[0.04em] text-[#141414]/65">
+                  Opens our official Etsy listing in a new tab ·{' '}
+                  <span className="font-medium text-[#1B4332]">
+                    Free Shipping on Orders Over $200
+                  </span>
+                </p>
               </div>
 
               {/* Technical & Atelier Provenance */}
-              <div className="mt-7 space-y-2.5 border-t border-[#14281D]/12 pt-5 text-xs leading-relaxed text-[#141414]/75">
+              <div className="mt-6 space-y-2.5 border-t border-[#14281D]/12 pt-5 text-xs leading-relaxed text-[#141414]/75">
                 <p>
                   <strong className="font-semibold text-[#141414]">Textile:</strong>{' '}
                   {product.fabricSpec}
@@ -314,30 +281,11 @@ export function ProductDetailModal({
               </h3>
               <p className="mt-1 text-xs text-[#141414]/70">{product.stylingNote}</p>
             </div>
-
-            {complementary[0] && (
-              <button
-                type="button"
-                onClick={handleAddCompleteLook}
-                className="inline-flex min-h-[40px] shrink-0 items-center gap-2 border border-[#14281D] bg-white px-4 py-2 text-xs font-medium tracking-[0.1em] text-[#14281D] uppercase transition-colors hover:bg-[#14281D] hover:text-[#FAF8F4]"
-              >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="tabular-nums">
-                  Pair With {complementary[0].name.split(' ')[0]} ($
-                  {(product.price + complementary[0].price).toFixed(0)})
-                </span>
-              </button>
-            )}
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {complementary.map((comp) => {
-              const isJustAdded = compAddedId === comp.id;
-              const defaultSize = comp.sizes.includes(selectedSize)
-                ? selectedSize
-                : comp.sizes.includes('M')
-                  ? 'M'
-                  : comp.sizes[0];
+              const compEtsyUrl = getProductEtsyUrl(comp);
               return (
                 <div
                   key={comp.id}
@@ -369,23 +317,15 @@ export function ProductDetailModal({
                     <p className="mt-0.5 text-xs font-medium text-[#141414] tabular-nums">
                       ${comp.price.toFixed(2)}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => handleQuickAddComplementary(comp)}
-                      className="mt-2.5 inline-flex min-h-[32px] items-center gap-1.5 border border-[#14281D]/30 px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] text-[#14281D] uppercase transition-colors hover:bg-[#14281D] hover:text-white"
+                    <a
+                      href={compEtsyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2.5 inline-flex min-h-[32px] items-center gap-1.5 border border-[#C5A567]/75 bg-[#102017] px-3 py-1 text-[10px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[#1B3527]"
                     >
-                      {isJustAdded ? (
-                        <>
-                          <Check className="h-3 w-3" aria-hidden="true" />
-                          <span>Added ({defaultSize})</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="h-3 w-3" aria-hidden="true" />
-                          <span>Add Size {defaultSize}</span>
-                        </>
-                      )}
-                    </button>
+                      <span>Buy on Etsy</span>
+                      <ExternalLink className="h-2.5 w-2.5 text-[#E9D19C]" aria-hidden="true" />
+                    </a>
                   </div>
                 </div>
               );

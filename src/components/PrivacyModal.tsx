@@ -12,12 +12,12 @@ const PRIVACY_CHAPTERS = [
   {
     code: '01',
     title: 'Client Discretion & Measured Collection',
-    body: 'Budderfly Collection collects only the personal details strictly required to fulfill tailored garment orders and deliver requested styling notes—specifically your name, delivery destination, preferred contact email, and telephone number.',
+    body: 'Budderfly Collection collects only the details strictly required to deliver requested Collector’s Dispatch updates, style concierge guidance, and corporate or boutique trade inquiries.',
   },
   {
     code: '02',
-    title: 'Atelier Payment Integrity & Local Safeguards',
-    body: 'All checkout details are handled over encrypted transport channels. Payment selections and local order histories stored in your browser remain strictly on your device so returning clients may revisit sizing or receipts privately at any hour.',
+    title: 'Etsy Order Fulfillment & Security',
+    body: 'All garment purchases are completed securely on Etsy via protected encrypted checkout, ensuring your payment credentials never pass through or reside on this editorial showcase.',
   },
   {
     code: '03',
@@ -27,7 +27,7 @@ const PRIVACY_CHAPTERS = [
   {
     code: '04',
     title: 'Minimal Telemetry & Cookie Restraint',
-    body: 'Our digital flagship operates without invasive behavioral surveillance trackers. Essential storage is reserved solely for preserving your shopping bag, saved pieces, and stated wardrobe preferences between sessions.',
+    body: 'Our digital flagship operates without invasive behavioral surveillance trackers. Essential local browser storage is reserved solely for preserving your saved pieces between visits.',
   },
   {
     code: '05',

@@ -49,65 +49,6 @@ export interface Product {
   images: ProductMedia[];
   complementaryIds: string[];
   stylingNote: string;
+  etsyUrl?: string;
 }
 
-export interface CartItem {
-  key: string;
-  productId: string;
-  size: string;
-  colorName: string;
-  colorHex: string;
-  quantity: number;
-}
-
-export type PaymentMethod = 'card' | 'express' | 'cod';
-
-export type ShippingTier = 'standard' | 'express';
-
-export interface CheckoutFormState {
-  fullName: string;
-  email: string;
-  phone: string;
-  address: string;
-  city: string;
-  postalCode: string;
-  country: string;
-  shippingTier: ShippingTier;
-  paymentMethod: PaymentMethod;
-  cardLast4: string;
-  giftBag: boolean;
-  giftNote: string;
-}
-
-export interface OrderRecord {
-  orderNumber: string;
-  createdAt: string;
-  items: Array<{
-    productId: string;
-    name: string;
-    sku: string;
-    size: string;
-    colorName: string;
-    quantity: number;
-    unitPrice: number;
-    image: ProductMedia;
-  }>;
-  subtotal: number;
-  discount: number;
-  shippingCost: number;
-  tax: number;
-  total: number;
-  shippingTier: ShippingTier;
-  paymentMethod: PaymentMethod;
-  customer: {
-    fullName: string;
-    email: string;
-    phone: string;
-    address: string;
-    city: string;
-    postalCode: string;
-    country: string;
-  };
-  giftBag: boolean;
-  giftNote?: string;
-}

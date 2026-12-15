@@ -1,15 +1,12 @@
 import { Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FormEvent, useState } from 'react';
-import { CategoryFilter, OrderRecord } from '../types/store';
+import { CategoryFilter } from '../types/store';
 import { BotanicalMark } from './BotanicalMark';
 import { SocialLinks } from './SocialLinks';
 
 interface FooterProps {
-  recentOrders: OrderRecord[];
-  onOpenBag: () => void;
   onOpenSection: (cat: CategoryFilter) => void;
-  onViewOrder: (order: OrderRecord) => void;
   onOpenDiscover: () => void;
   onOpenElephantWorld: () => void;
   onOpenPartnership: () => void;
@@ -18,10 +15,7 @@ interface FooterProps {
 }
 
 export function Footer({
-  recentOrders,
-  onOpenBag,
   onOpenSection,
-  onViewOrder,
   onOpenDiscover,
   onOpenElephantWorld,
   onOpenPartnership,
@@ -71,8 +65,12 @@ export function Footer({
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F4]/80">
               <li>
-                <button type="button" onClick={onOpenBag} className="text-left hover:text-white">
-                  Shopping Bag &amp; Atelier Parcel
+                <button
+                  type="button"
+                  onClick={() => onOpenSection('all')}
+                  className="text-left hover:text-white"
+                >
+                  Browse All Pieces
                 </button>
               </li>
               <li>
@@ -86,33 +84,13 @@ export function Footer({
                   onClick={onOpenDiscover}
                   className="text-left hover:text-white"
                 >
-                  Shipping &amp; Delivery Standards
+                  Craft &amp; Production Standards
                 </button>
               </li>
+              <li>Free Shipping on Orders Over $200</li>
               <li>Organic Textile Care &amp; Washing</li>
-              <li>30-Day Returns &amp; Exchanges</li>
-              <li>Pay on Delivery Available</li>
+              <li>Protected Checkout via Etsy</li>
             </ul>
-
-            {recentOrders.length > 0 && (
-              <div className="mt-6 border-t border-white/12 pt-4">
-                <p className="text-[11px] font-medium tracking-[0.14em] text-[#C5A567] uppercase">
-                  Check Recent Orders
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {recentOrders.slice(0, 3).map((order) => (
-                    <button
-                      key={order.orderNumber}
-                      type="button"
-                      onClick={() => onViewOrder(order)}
-                      className="border border-white/25 px-3 py-1.5 text-xs text-white tabular-nums transition-colors hover:border-white hover:bg-white/10"
-                    >
-                      #{order.orderNumber} · ${order.total.toFixed(2)}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Column 2: Collections */}

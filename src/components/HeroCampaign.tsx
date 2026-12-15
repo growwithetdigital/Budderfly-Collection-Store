@@ -602,14 +602,14 @@ export function HeroCampaign({
       </div>
 
       {/* Bottom-Centered Editorial Lockup */}
-      <div className="relative bg-[#102017] px-4 pt-3 pb-7 text-center text-white md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent md:px-10 md:pt-0 md:pb-12">
-        <div className="mx-auto max-w-4xl md:pointer-events-auto">
-          <p className="text-[10px] font-medium tracking-[0.24em] text-white/90 uppercase">
-            Budderfly Collection · House Archive
+      <div className="relative bg-[#102017] px-4 pt-4 pb-7 text-center text-white md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent md:px-10 md:pt-0 md:pb-12">
+        <div className="mx-auto max-w-4xl text-center md:pointer-events-auto">
+          <p className="mx-auto text-center text-xs font-medium tracking-[0.28em] text-white/95 uppercase sm:text-sm md:text-base">
+            Budderfly Collection
           </p>
 
           <h1
-            className="mt-1.5 font-serif text-3xl leading-[1.06] font-light tracking-[-0.01em] text-white sm:mt-2 sm:text-5xl lg:text-[68px]"
+            className="mt-2 font-serif text-3xl leading-[1.06] font-light tracking-[-0.01em] text-white sm:mt-2.5 sm:text-5xl lg:text-[68px]"
             style={{ textWrap: 'balance' }}
           >
             <span className="block overflow-hidden pb-1">
