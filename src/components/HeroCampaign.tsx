@@ -20,15 +20,15 @@ export function HeroCampaign({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const plateY = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
+  const plateY = useTransform(scrollYProgress, [0, 1], ['-2%', '4%']);
 
   return (
     <section ref={heroRef} id="top" className="relative overflow-hidden bg-[#102017]">
       {/* Responsive Frame: Full 16:9 Uncropped Campaign Scene on Mobile, Full-Bleed Atmospheric Plate on Desktop */}
       <div className="relative w-full overflow-hidden md:h-[80vh] md:min-h-[540px] lg:h-[88vh]">
         <motion.div
-          initial={{ opacity: 0.94, scale: 1.02 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0.94, scale: 1.07 }}
+          animate={{ opacity: 1, scale: 1.05 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           style={{ y: plateY }}
           className="relative flex aspect-[16/9] w-full items-center justify-center will-change-transform md:aspect-auto md:h-full"
@@ -37,12 +37,14 @@ export function HeroCampaign({
           <div className="relative aspect-[16/9] min-h-full w-full min-w-full shrink-0">
             <img
               src={HERO_CAMPAIGN_MEDIA.srcSm}
-              srcSet={`${HERO_CAMPAIGN_MEDIA.srcSm} 800w, ${HERO_CAMPAIGN_MEDIA.src} 1600w`}
+              srcSet={`${HERO_CAMPAIGN_MEDIA.srcSm} 800w, ${HERO_CAMPAIGN_MEDIA.src} 1376w`}
               sizes="100vw"
+              width={1376}
+              height={768}
               alt={HERO_CAMPAIGN_MEDIA.alt}
               referrerPolicy="no-referrer"
               loading="eager"
-              decoding="sync"
+              decoding="async"
               fetchPriority="high"
               className="h-full w-full object-cover object-center"
             />
@@ -56,6 +58,14 @@ export function HeroCampaign({
                 className="pointer-events-none absolute inset-0 h-full w-full"
               >
                 <defs>
+                  {/* Shared base image definition so the browser decodes a single asset for ripples & breeze masks */}
+                  <image
+                    id="hero-base-img"
+                    href={HERO_CAMPAIGN_MEDIA.src}
+                    width="1376"
+                    height="768"
+                  />
+
                   {/* 1. Open Ocean Clip: strictly excluded from the first model (olive blazer) and other models */}
                   <clipPath id="malibu-ocean-clip">
                     {/* Far-left open Pacific strictly left of the olive-blazer model & above coastal succulents */}
@@ -73,7 +83,7 @@ export function HeroCampaign({
                     <feTurbulence
                       type="fractalNoise"
                       baseFrequency="0.011 0.046"
-                      numOctaves="2"
+                      numOctaves="1"
                       seed="4"
                       result="noise"
                     >
@@ -149,7 +159,7 @@ export function HeroCampaign({
                 {/* Live Rippling Ocean Surface Layer (Actual photo water warped smoothly, strictly behind/clear of olive-blazer model) */}
                 <g clipPath="url(#malibu-ocean-clip)" opacity="0.86">
                   <g filter="url(#ocean-ripple-turbulence)">
-                    <image href={HERO_CAMPAIGN_MEDIA.src} width="1376" height="768" />
+                    <use href="#hero-base-img" />
                   </g>
                 </g>
 
@@ -537,7 +547,7 @@ export function HeroCampaign({
                 {/* Light Coastal Wind Gently Rustling Real Shrubs & Grasses Around the Models */}
                 <g mask="url(#mask-plant-left)">
                   <g>
-                    <image href={HERO_CAMPAIGN_MEDIA.src} width="1376" height="768" />
+                    <use href="#hero-base-img" />
                     <animateTransform
                       attributeName="transform"
                       type="rotate"
@@ -550,7 +560,7 @@ export function HeroCampaign({
 
                 <g mask="url(#mask-plant-mid-left)">
                   <g>
-                    <image href={HERO_CAMPAIGN_MEDIA.src} width="1376" height="768" />
+                    <use href="#hero-base-img" />
                     <animateTransform
                       attributeName="transform"
                       type="rotate"
@@ -564,7 +574,7 @@ export function HeroCampaign({
 
                 <g mask="url(#mask-plant-mid-right)">
                   <g>
-                    <image href={HERO_CAMPAIGN_MEDIA.src} width="1376" height="768" />
+                    <use href="#hero-base-img" />
                     <animateTransform
                       attributeName="transform"
                       type="rotate"
@@ -578,7 +588,7 @@ export function HeroCampaign({
 
                 <g mask="url(#mask-plant-right)">
                   <g>
-                    <image href={HERO_CAMPAIGN_MEDIA.src} width="1376" height="768" />
+                    <use href="#hero-base-img" />
                     <animateTransform
                       attributeName="transform"
                       type="rotate"

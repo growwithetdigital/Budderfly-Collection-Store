@@ -31,6 +31,7 @@ export function SeasonalAndGiftGuideSection({
             <ResilientImage
               src="/assets/optimized/gift-guide-hat-lg.webp"
               srcSm="/assets/optimized/gift-guide-hat-sm.webp"
+              srcSetWidths={[800, 1376]}
               sizes="100vw"
               alt="Young male model outdoors wearing the off-white and olive Budderfly Collection embroidered cap with delicate green crest, white Support Your Local Farmers tee, and olive herringbone overshirt"
               focalPosition="62% 20%"

@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FormEvent, useState } from 'react';
+import { STORE_CONFIG } from '../config/storeConfig';
 import { CategoryFilter } from '../types/store';
 import { BotanicalMark } from './BotanicalMark';
 import { SocialLinks } from './SocialLinks';
@@ -87,7 +88,7 @@ export function Footer({
                   Craft &amp; Production Standards
                 </button>
               </li>
-              <li>Free Shipping on Orders Over $200</li>
+              <li>{STORE_CONFIG.etsy.freeShippingSummary}</li>
               <li>Organic Textile Care &amp; Washing</li>
               <li>Protected Checkout via Etsy</li>
             </ul>
@@ -226,7 +227,11 @@ export function Footer({
             </p>
 
             {subscribed ? (
-              <div className="mt-5 flex items-center gap-2 border border-[#FAF8F4]/25 bg-[#FAF8F4]/10 px-4 py-3 text-xs text-[#FAF8F4]">
+              <div
+                role="status"
+                aria-live="polite"
+                className="mt-5 flex items-center gap-2 border border-[#FAF8F4]/25 bg-[#FAF8F4]/10 px-4 py-3 text-xs text-[#FAF8F4]"
+              >
                 <Check className="h-4 w-4 shrink-0 text-[#C5A567]" aria-hidden="true" />
                 <span>
                   Welcome to The Collector&apos;s Dispatch. Early invitations to upcoming seasonal
@@ -242,6 +247,7 @@ export function Footer({
                   id="newsletter-email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ENTER EMAIL ADDRESS"

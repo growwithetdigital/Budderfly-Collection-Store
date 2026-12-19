@@ -38,7 +38,7 @@ const SECTION_HEADLINES: Record<CategoryFilter, { eyebrow: string; title: string
     title: 'All Signature Silhouettes',
   },
   'launch-harvest': {
-    eyebrow: 'Budderfly Collection · House Archive',
+    eyebrow: 'Budderfly Collection · Flagship Editions',
     title: 'Signature Collection Editions',
   },
   tees: {
@@ -302,7 +302,7 @@ export function CollectionGrid({
                           />
                         </button>
 
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 grid-cols-2 divide-x divide-black/10 border-t border-black/10 bg-white/92 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 lg:grid">
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 grid-cols-2 divide-x divide-black/10 border-t border-black/10 bg-white/92 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 lg:grid">
                           <button
                             type="button"
                             onClick={() => onSelectProduct(product)}
@@ -362,7 +362,9 @@ export function CollectionGrid({
                         />
                       ))}
                       <span className="ml-1 truncate text-[11px] text-[#141414]/55">
-                        {product.colors[0].name}
+                        {product.colors.length > 1
+                          ? `${product.colors[0].name} +${product.colors.length - 1}`
+                          : product.colors[0].name}
                       </span>
                     </div>
 

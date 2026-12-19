@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102017" />
     <title>Budderfly Collection — Homegrown Couture &amp; Luxury Apparel</title>
     <meta
       name="description"
@@ -46,21 +47,13 @@
     />
     <meta name="twitter:image" content="/assets/optimized/ralph-hero-lg.webp" />
 
-    <!-- Critical Above-the-Fold Image Preloads -->
+    <!-- Critical Above-the-Fold Hero Preload -->
     <link
       rel="preload"
       as="image"
       href="/assets/optimized/ralph-hero-lg.webp"
-      imagesrcset="/assets/optimized/ralph-hero-sm.webp 800w, /assets/optimized/ralph-hero-lg.webp 1600w"
+      imagesrcset="/assets/optimized/ralph-hero-sm.webp 800w, /assets/optimized/ralph-hero-lg.webp 1376w"
       imagesizes="100vw"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/assets/optimized/elephant-shop-lg.webp"
-      imagesrcset="/assets/optimized/elephant-shop-sm.webp 640w, /assets/optimized/elephant-shop-lg.webp 1200w"
-      imagesizes="(max-width: 1024px) 100vw, 50vw"
       fetchpriority="high"
     />
 
@@ -72,16 +65,7 @@
       rel="stylesheet"
     />
 
-    <!-- Canonical & OpenGraph URL Hydration -->
-    <script>
-      (function () {
-        var url = window.location.origin + window.location.pathname;
-        var canonical = document.getElementById('canonical-link');
-        var ogUrl = document.getElementById('og-url');
-        if (canonical) canonical.setAttribute('href', url);
-        if (ogUrl) ogUrl.setAttribute('content', url);
-      })();
-    </script>
+    <!-- Keep production canonical URL stable across preview environments -->
 
     <!-- Schema.org SEO & AEO Structured Data -->
     <script type="application/ld+json">
@@ -163,7 +147,7 @@
                 "position": 3,
                 "item": {
                   "@type": "Product",
-                  "name": "Botanical Crest Embroidered Dad Hat",
+                  "name": "Botanical Crest Cap & Snapback",
                   "sku": "BC-HT-003",
                   "category": "Headwear",
                   "brand": { "@type": "Brand", "name": "Budderfly Collection" },
@@ -182,7 +166,7 @@
                 "item": {
                   "@type": "Product",
                   "name": "Espresso Crest Heavyweight Hoodie",
-                  "sku": "BC-FL-004",
+                  "sku": "BC-FL-012",
                   "category": "Heavyweight Fleece",
                   "brand": { "@type": "Brand", "name": "Budderfly Collection" },
                   "image": "/assets/optimized/autumn-hoodie-lg.webp",
@@ -228,7 +212,7 @@
                 "name": "Do you partner with corporate gifting teams and independent shops?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Budderfly Collection serves Fortune 500 corporate gifting programs and independent boutiques with curated seasonal allocations, organic cotton packaging, and direct studio support."
+                  "text": "Yes. Budderfly Collection serves Fortune 500 corporate gifting programs and independent boutiques with curated seasonal allocations, custom presentation options, and direct studio support."
                 }
               }
             ]

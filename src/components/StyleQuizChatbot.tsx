@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { PRODUCTS } from '../data/catalog';
 import { getProductEtsyUrl } from '../data/etsyLinks';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { Product, ToneFamily } from '../types/store';
 import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
@@ -147,6 +148,8 @@ export function StyleQuizChatbot({
   ]);
   const [inputText, setInputText] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
+
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;

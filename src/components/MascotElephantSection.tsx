@@ -18,7 +18,7 @@ export function MascotElephantSection({
   return (
     <section
       id="elephant-world"
-      className="section-lazy bg-white py-2 sm:py-3"
+      className="section-lazy scroll-mt-28 bg-white py-2 sm:py-3"
     >
       {/* 50/50 Full-Bleed Split on Desktop, Full 4:3 Plush Framing on Mobile */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -40,6 +40,7 @@ export function MascotElephantSection({
               <ResilientImage
                 src={shopPanel.image.src}
                 srcSm={shopPanel.image.srcSm}
+                srcSetWidths={[640, 1200]}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 alt={shopPanel.image.alt}
                 focalPosition={shopPanel.image.focalPosition}
@@ -125,6 +126,7 @@ export function MascotElephantSection({
               <ResilientImage
                 src={chroniclesPanel.image.src}
                 srcSm={chroniclesPanel.image.srcSm}
+                srcSetWidths={[640, 1200]}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 alt={chroniclesPanel.image.alt}
                 focalPosition={chroniclesPanel.image.focalPosition}

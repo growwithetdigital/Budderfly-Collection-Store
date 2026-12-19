@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { getComplementaryProducts } from '../data/catalog';
 import { getProductEtsyUrl } from '../data/etsyLinks';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { Product } from '../types/store';
 import { ResilientImage } from './ResilientImage';
 
@@ -21,17 +22,13 @@ export function ProductDetailModal({
   onToggleWishlist,
   onSelectProduct,
 }: ProductDetailModalProps) {
-  const [selectedSize, setSelectedSize] = useState<string>('M');
+  const [selectedSize, setSelectedSize] = useState<string>(() =>
+    product ? (product.sizes.includes('M') ? 'M' : product.sizes[0]) : 'M'
+  );
   const [selectedColorIndex, setSelectedColorIndex] = useState<number>(0);
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 
-  useEffect(() => {
-    if (product) {
-      setSelectedSize(product.sizes.includes('M') ? 'M' : product.sizes[0]);
-      setSelectedColorIndex(0);
-      setActiveImageIndex(0);
-    }
-  }, [product]);
+  useBodyScrollLock(Boolean(product));
 
   useEffect(() => {
     if (!product) return;
@@ -112,6 +109,7 @@ export function ProductDetailModal({
                       sizes="100px"
                       alt={img.alt}
                       focalPosition={img.focalPosition}
+                      decorative
                     />
                   </button>
                 ))}
@@ -180,6 +178,7 @@ export function ProductDetailModal({
                         }
                       }}
                       aria-label={`Preview color ${color.name}`}
+                      aria-pressed={idx === selectedColorIndex}
                       className={`flex h-9 w-9 items-center justify-center border transition-all ${
                         idx === selectedColorIndex
                           ? 'border-[#14281D] ring-1 ring-[#14281D] ring-offset-2 ring-offset-[#FAF8F4]'
@@ -206,6 +205,7 @@ export function ProductDetailModal({
                       <button
                         key={size}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setSelectedSize(size)}
                         className={`min-h-[42px] border text-xs font-medium tracking-[0.08em] uppercase transition-colors ${
                           active

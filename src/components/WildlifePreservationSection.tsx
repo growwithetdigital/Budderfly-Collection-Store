@@ -11,7 +11,7 @@ export function WildlifePreservationSection({
   onOpenSection,
 }: WildlifePreservationSectionProps) {
   return (
-    <section id="wildlife" className="section-lazy bg-white py-2 sm:py-3">
+    <section id="wildlife" className="section-lazy scroll-mt-28 bg-white py-2 sm:py-3">
       {/* Full-Bleed Sanctuary Banner: Full 16:9 View on Mobile, Cinematic Overlay on Desktop */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -30,6 +30,7 @@ export function WildlifePreservationSection({
             <ResilientImage
               src={WILDLIFE_COLLECTION.bannerImage.src}
               srcSm={WILDLIFE_COLLECTION.bannerImage.srcSm}
+              srcSetWidths={[800, 1600]}
               sizes="100vw"
               alt={WILDLIFE_COLLECTION.bannerImage.alt}
               focalPosition="center center"

@@ -1,6 +1,7 @@
 import { Building2, CheckCircle2, Store, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FormEvent, useEffect, useState } from 'react';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 interface PartnershipModalProps {
   isOpen: boolean;
@@ -15,6 +16,8 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
   const [estimatedUnits, setEstimatedUnits] = useState('25–100 pieces');
   const [notes, setNotes] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -35,6 +38,13 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
   };
 
   const resetAndClose = () => {
+    if (submittedRef) {
+      setContactName('');
+      setOrganization('');
+      setEmail('');
+      setEstimatedUnits('25–100 pieces');
+      setNotes('');
+    }
     setSubmittedRef(null);
     onClose();
   };
@@ -155,12 +165,17 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
+                <label
+                  htmlFor="trade-contact-name"
+                  className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase"
+                >
                   Your Name *
                 </label>
                 <input
+                  id="trade-contact-name"
                   type="text"
                   required
+                  autoComplete="name"
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   placeholder="Morgan Ellis"
@@ -169,12 +184,17 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
+                <label
+                  htmlFor="trade-organization"
+                  className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase"
+                >
                   Company or Shop Name *
                 </label>
                 <input
+                  id="trade-organization"
                   type="text"
                   required
+                  autoComplete="organization"
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
                   placeholder="Company or Boutique LLC"
@@ -183,12 +203,17 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
+                <label
+                  htmlFor="trade-email"
+                  className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase"
+                >
                   Work Email *
                 </label>
                 <input
+                  id="trade-email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="buyers@company.com"
@@ -197,10 +222,14 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
+                <label
+                  htmlFor="trade-volume"
+                  className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase"
+                >
                   Estimated Volume
                 </label>
                 <select
+                  id="trade-volume"
                   value={estimatedUnits}
                   onChange={(e) => setEstimatedUnits(e.target.value)}
                   className="mt-1.5 min-h-[42px] w-full border border-black/20 bg-white px-3.5 text-sm text-[#141414] focus:border-[#102017] focus:outline-none"
@@ -215,10 +244,14 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
+                <label
+                  htmlFor="trade-notes"
+                  className="block text-[11px] font-medium tracking-[0.1em] text-[#141414]/70 uppercase"
+                >
                   Silhouettes, Timeline or Packaging Notes
                 </label>
                 <textarea
+                  id="trade-notes"
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}

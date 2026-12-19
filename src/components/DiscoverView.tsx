@@ -135,10 +135,12 @@ export function DiscoverView({
                 src={STORE_BANNER_MEDIA.srcSm}
                 srcSet={`${STORE_BANNER_MEDIA.srcSm} 792w, ${STORE_BANNER_MEDIA.src} 1584w`}
                 sizes="(max-width: 1440px) 100vw, 1440px"
+                width={1584}
+                height={672}
                 alt={STORE_BANNER_MEDIA.alt}
                 referrerPolicy="no-referrer"
                 loading="eager"
-                decoding="sync"
+                decoding="async"
                 className="h-full w-full object-cover object-center"
               />
             </div>
@@ -149,7 +151,7 @@ export function DiscoverView({
       {/* Chapter 01 — Our Story */}
       <section
         id="discover-story"
-        className="border-b border-black/10 bg-white py-16 sm:py-24"
+        className="scroll-mt-28 border-b border-black/10 bg-white py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           <motion.div
@@ -199,7 +201,7 @@ export function DiscoverView({
       {/* Chapter 02 — Craft & Production */}
       <section
         id="discover-craft"
-        className="border-b border-black/10 bg-[#F7F6F2] py-16 sm:py-24"
+        className="scroll-mt-28 border-b border-black/10 bg-[#F7F6F2] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           <div className="flex flex-col justify-between gap-6 border-b border-black/10 pb-10 lg:flex-row lg:items-end">
@@ -257,7 +259,7 @@ export function DiscoverView({
       {/* Chapter 03 — Founder & Owner Portrait Spotlight */}
       <section
         id="discover-founder"
-        className="bg-[#102017] py-16 text-white sm:py-24"
+        className="scroll-mt-28 bg-[#102017] py-16 text-white sm:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -342,13 +344,13 @@ export function DiscoverView({
       {/* Chapter 04 — Campaign Lookbook Folio */}
       <section
         id="discover-lookbook"
-        className="section-lazy border-b border-black/10 bg-white py-16 sm:py-24"
+        className="section-lazy scroll-mt-28 border-b border-black/10 bg-white py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           <div className="flex flex-col justify-between gap-6 border-b border-black/10 pb-8 sm:flex-row sm:items-end">
             <div>
               <p className="text-[10px] font-medium tracking-[0.2em] text-[#9A7B3E] uppercase">
-                04 · House Archive Folio
+                04 · House Lookbook Folio
               </p>
               <h2 className="mt-2 font-serif text-3xl font-light text-[#141414] sm:text-5xl">
                 From Office Hours to Gallery Nights
@@ -417,7 +419,7 @@ export function DiscoverView({
       </section>
 
       {/* Chapter 05 — Trade Partnerships & AEO Answer Hub */}
-      <section id="discover-partnerships" className="bg-[#F7F6F2] py-16 sm:py-24">
+      <section id="discover-partnerships" className="scroll-mt-28 bg-[#F7F6F2] py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">

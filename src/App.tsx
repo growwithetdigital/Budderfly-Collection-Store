@@ -34,6 +34,9 @@ const ElephantWorldModal = lazy(() =>
 const PrivacyModal = lazy(() =>
   import('./components/PrivacyModal').then((m) => ({ default: m.PrivacyModal }))
 );
+const ConciergeWidget = lazy(() =>
+  import('./components/ConciergeWidget').then((m) => ({ default: m.ConciergeWidget }))
+);
 
 const WISHLIST_STORAGE_KEY = 'budderfly_wishlist_v1';
 
@@ -198,6 +201,7 @@ export default function App() {
         <Suspense fallback={null}>
           {selectedProduct && (
             <ProductDetailModal
+              key={selectedProduct.id}
               product={selectedProduct}
               isWishlisted={wishlist.includes(selectedProduct.id)}
               onClose={() => setSelectedProduct(null)}
@@ -240,6 +244,23 @@ export default function App() {
               onClose={() => setIsPrivacyOpen(false)}
             />
           )}
+
+          <ConciergeWidget
+            hidden={Boolean(
+              selectedProduct ||
+                isPartnershipOpen ||
+                isQuizOpen ||
+                isElephantWorldOpen ||
+                isPrivacyOpen
+            )}
+            onSelectProduct={setSelectedProduct}
+            onOpenSection={handleOpenSection}
+            onOpenDiscover={() => handleSelectView('discover')}
+            onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
+            onOpenPartnership={() => setIsPartnershipOpen(true)}
+            onOpenPrivacy={() => setIsPrivacyOpen(true)}
+            onOpenQuiz={() => setIsQuizOpen(true)}
+          />
         </Suspense>
       </div>
     </MotionConfig>

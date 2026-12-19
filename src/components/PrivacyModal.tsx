@@ -1,6 +1,7 @@
 import { Lock, ShieldCheck, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect } from 'react';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { BotanicalMark } from './BotanicalMark';
 
 interface PrivacyModalProps {
@@ -37,6 +38,8 @@ const PRIVACY_CHAPTERS = [
 ];
 
 export function PrivacyModal({ isOpen, onClose }: PrivacyModalProps) {
+  useBodyScrollLock(isOpen);
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {

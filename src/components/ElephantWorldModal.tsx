@@ -1,7 +1,8 @@
 import { ArrowRight, Pause, Play, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { ELEPHANT_MASCOT_WORLD, FOUNDER_PROFILE } from '../data/catalog';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
 
@@ -21,8 +22,11 @@ export function ElephantWorldModal({
   onOpenPartnership,
 }: ElephantWorldModalProps) {
   const scenes = ELEPHANT_MASCOT_WORLD.filmScenes;
+  const prefersReducedMotion = useReducedMotion();
   const [sceneIndex, setSceneIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(!prefersReducedMotion);
+
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -34,12 +38,12 @@ export function ElephantWorldModal({
   }, [isOpen, onClose]);
 
   useEffect(() => {
-    if (!isOpen || !isPlaying) return;
+    if (!isOpen || !isPlaying || prefersReducedMotion) return;
     const timer = window.setInterval(() => {
       setSceneIndex((prev) => (prev + 1) % scenes.length);
     }, 5200);
     return () => window.clearInterval(timer);
-  }, [isOpen, isPlaying, scenes.length]);
+  }, [isOpen, isPlaying, prefersReducedMotion, scenes.length]);
 
   if (!isOpen) return null;
 
