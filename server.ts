@@ -5,7 +5,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STORE_CONFIG } from './src/config/storeConfig';
 import { PRODUCTS } from './src/data/catalog';
-import { getProductEtsyUrl } from './src/data/etsyLinks';
 import type {
   ConciergeActionType,
   ConciergeHistoryEntry,
@@ -51,7 +50,6 @@ function buildCatalogDigest(): string {
   return PRODUCTS.map((p) => {
     const colors = p.colors.map((c) => c.name).join(', ');
     const sizes = p.sizes.join(', ');
-    const etsyUrl = getProductEtsyUrl(p);
     return [
       `- ID: ${p.id} | SKU: ${p.sku} | Name: ${p.name} | Price: $${p.price} USD`,
       `  Category: ${p.category} (${p.categoryLabel}) | Season: ${p.seasonLabel}`,
@@ -59,7 +57,6 @@ function buildCatalogDigest(): string {
       `  Fabric: ${p.fabricSpec} | Fit: ${p.fitNote}`,
       `  Description: ${p.description}`,
       `  Styling: ${p.stylingNote}`,
-      `  Etsy Link: ${etsyUrl}`,
     ].join('\n');
   }).join('\n\n');
 }
@@ -107,7 +104,7 @@ Policies, Shipping, Returns & Checkout Flow:
 - Never invent specific return day counts, carrier names, promo codes (there are NO discount codes), or payment plans. If a policy detail is set per-listing on Etsy or not yet finalized, state that honestly and direct the shopper to the Etsy listing or ${STORE_CONFIG.brand.supportEmail}.
 
 Strict Catalog Grounding (${PRODUCTS.length} Items Total):
-- Recommend ONLY products listed below. NEVER invent SKUs, fabrics, prices, colorways, sizes, stock counts, restock dates, or external brand items.
+- Recommend ONLY products listed below. NEVER invent SKUs, fabrics, certifications (do NOT claim "GOTS-certified", "Fair Trade", or "OEKO-TEX" unless explicitly stated verbatim in a product's Fabric line), prices, colorways, sizes, stock counts, restock dates, or external brand items.
 - Do NOT say an item is "in stock" or "selling fast"—say it can be previewed here and purchased via Buy on Etsy.
 - If a shopper asks for something NOT in the catalog (e.g., leather jackets, denim, shoes, dresses, fragrances), say plainly and politely that we do not carry it, then recommend 1–2 closest matching items from the catalog below (or offer to point them to a relevant collection/page).
 - Put exact product IDs you recommend in "recommendedProductIds" (max 3 IDs, empty array if none apply). Do not repeat raw URLs or SKUs inside "reply"—the interface renders clean Buy on Etsy cards for every recommended ID.
@@ -239,7 +236,10 @@ function getGeminiClient(): GoogleGenAI | null {
   if (!apiKey) return null;
   return new GoogleGenAI({
     apiKey,
-    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    httpOptions: {
+      headers: { 'User-Agent': 'aistudio-build' },
+      timeout: 15_000,
+    },
   });
 }
 
@@ -322,12 +322,12 @@ async function startServer() {
 
     try {
       const interaction = await ai.interactions.create({
-        model: 'gemini-helium',
+        model: 'gemini-3.5-flash-lite',
         system_instruction: SYSTEM_INSTRUCTION,
         input: promptInput,
         store: false,
         generation_config: {
-          thinking_level: 'low',
+          thinking_level: 'minimal',
         },
         response_format: {
           type: 'text',
@@ -385,12 +385,28 @@ async function startServer() {
         error && typeof error === 'object' && 'status' in error && typeof (error as { status?: unknown }).status === 'number'
           ? (error as { status: number }).status
           : 502;
+      const errName = error instanceof Error ? error.name : '';
+      const errMessage = error instanceof Error ? error.message : 'Unknown error';
 
-      console.error('Concierge API error:', error instanceof Error ? error.message : 'Unknown error');
+      console.error('Concierge API error:', status, errName, errMessage);
 
       if (status === 429) {
         res.status(429).json({
           error: 'The concierge is momentarily busy. Please try again in a few seconds.',
+        });
+        return;
+      }
+
+      if (
+        status === 408 ||
+        status === 504 ||
+        errName === 'AbortError' ||
+        errName === 'TimeoutError' ||
+        errName === 'APIConnectionTimeoutError' ||
+        /timeout/i.test(errMessage)
+      ) {
+        res.status(504).json({
+          error: 'The concierge took too long to respond. Please try sending your question again.',
         });
         return;
       }

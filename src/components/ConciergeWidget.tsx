@@ -231,6 +231,11 @@ export function ConciergeWidget({
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
+      let didTimeout = false;
+      const timeoutId = window.setTimeout(() => {
+        didTimeout = true;
+        controller.abort();
+      }, 20_000);
 
       const history: ConciergeHistoryEntry[] = messages
         .filter((m) => m.id !== 'welcome')
@@ -293,6 +298,10 @@ export function ConciergeWidget({
         ]);
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') {
+          if (didTimeout) {
+            setErrorMsg('The concierge took too long to respond. Please try again.');
+            setLastFailedPrompt(trimmed);
+          }
           return;
         }
         setErrorMsg(
@@ -302,6 +311,7 @@ export function ConciergeWidget({
         );
         setLastFailedPrompt(trimmed);
       } finally {
+        window.clearTimeout(timeoutId);
         if (abortRef.current === controller) {
           abortRef.current = null;
           setIsLoading(false);
