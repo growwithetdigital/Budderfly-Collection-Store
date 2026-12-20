@@ -1,0 +1,140 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net — default deny all paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Reusable Security Primitives
+    // ------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'ericlamarthomas@gmail.com';
+    }
+
+    function isValidEmail(val) {
+      return val is string &&
+        val.size() >= 5 &&
+        val.size() <= 254 &&
+        val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    // ------------------------------------------------------------------
+    // Entity Validation Blueprints (verbatim sync with firebase-blueprint.json)
+    // ------------------------------------------------------------------
+    function isValidNewsletterSubscriber(data) {
+      return data.keys().hasAll(['email', 'source', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'source', 'createdAt']) &&
+        isValidEmail(data.email) &&
+        data.source is string &&
+        data.source in ['footer_dispatch'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidWholesaleInquiry(data) {
+      return data.keys().hasAll([
+          'referenceCode',
+          'partnerType',
+          'contactName',
+          'organization',
+          'email',
+          'estimatedUnits',
+          'notes',
+          'status',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'referenceCode',
+          'partnerType',
+          'contactName',
+          'organization',
+          'email',
+          'estimatedUnits',
+          'notes',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.referenceCode is string &&
+        data.referenceCode.size() >= 13 &&
+        data.referenceCode.size() <= 20 &&
+        data.referenceCode.matches('^BC-TRADE-[A-Z0-9]{4,10}$') &&
+        data.partnerType is string &&
+        data.partnerType in ['corporate', 'boutique'] &&
+        data.contactName is string &&
+        data.contactName.size() >= 1 &&
+        data.contactName.size() <= 120 &&
+        data.organization is string &&
+        data.organization.size() >= 1 &&
+        data.organization.size() <= 160 &&
+        isValidEmail(data.email) &&
+        data.estimatedUnits is string &&
+        data.estimatedUnits in [
+          '15–25 pieces (Boutique Trial)',
+          '25–100 pieces',
+          '100–500 pieces',
+          '500+ pieces (Enterprise Program)'
+        ] &&
+        data.notes is string &&
+        data.notes.size() >= 0 &&
+        data.notes.size() <= 2000 &&
+        data.status is string &&
+        data.status in ['new', 'reviewed', 'archived'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // ------------------------------------------------------------------
+    // Collection 1: The Collector's Dispatch Newsletter Signups (PII)
+    // ------------------------------------------------------------------
+    match /newsletter_subscribers/{subscriberId} {
+      allow get: if isValidId(subscriberId) && isAdmin();
+      allow list: if isAdmin() && resource.data.email is string;
+      allow create: if isValidId(subscriberId) &&
+        isValidNewsletterSubscriber(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(subscriberId) && isAdmin();
+    }
+
+    // ------------------------------------------------------------------
+    // Collection 2: Wholesale & Corporate Gifting Inquiries (PII)
+    // ------------------------------------------------------------------
+    match /wholesale_inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin() && resource.data.status in ['new', 'reviewed', 'archived'];
+      allow create: if isValidId(inquiryId) &&
+        isValidWholesaleInquiry(incoming()) &&
+        !('updatedAt' in incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(inquiryId) &&
+        isValidWholesaleInquiry(incoming()) &&
+        existing().status != 'archived' &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+  }
+}

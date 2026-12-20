@@ -18,6 +18,7 @@ interface CollectionGridProps {
   onSelectProduct: (product: Product) => void;
   onToggleWishlist: (productId: string) => void;
   onOpenQuiz: () => void;
+  onOpenSizeGuide: () => void;
   onReturnHome: () => void;
 }
 
@@ -79,6 +80,7 @@ export function CollectionGrid({
   onSelectProduct,
   onToggleWishlist,
   onOpenQuiz,
+  onOpenSizeGuide,
   onReturnHome,
 }: CollectionGridProps) {
   const filteredProducts = useMemo(() => {
@@ -127,13 +129,22 @@ export function CollectionGrid({
             <span>Return to Campaign Home</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenQuiz}
-            className="inline-flex items-center gap-1.5 border-b border-[#102017]/50 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
-          >
-            <span>Need Help Choosing? Take Gift Quiz</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={onOpenSizeGuide}
+              className="inline-flex cursor-pointer items-center gap-1.5 border-b border-[#141414]/35 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#141414]/80 uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+            >
+              <span>Size Guide</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenQuiz}
+              className="inline-flex cursor-pointer items-center gap-1.5 border-b border-[#102017]/50 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+            >
+              <span>Need Help Choosing? Take Gift Quiz</span>
+            </button>
+          </div>
         </div>
       </div>
 

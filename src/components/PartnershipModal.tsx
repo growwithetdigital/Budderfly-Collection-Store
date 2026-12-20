@@ -1,7 +1,17 @@
 import { Building2, CheckCircle2, Store, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FormEvent, useEffect, useState } from 'react';
+import { STORE_CONFIG } from '../config/storeConfig';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import {
+  ESTIMATED_UNIT_TIERS,
+  type EstimatedUnitTier,
+  MAX_CONTACT_NAME_LENGTH,
+  MAX_EMAIL_LENGTH,
+  MAX_NOTES_LENGTH,
+  MAX_ORGANIZATION_LENGTH,
+  submitWholesaleInquiry,
+} from '../lib/leads';
 
 interface PartnershipModalProps {
   isOpen: boolean;
@@ -13,9 +23,11 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
   const [contactName, setContactName] = useState('');
   const [organization, setOrganization] = useState('');
   const [email, setEmail] = useState('');
-  const [estimatedUnits, setEstimatedUnits] = useState('25–100 pieces');
+  const [estimatedUnits, setEstimatedUnits] = useState<EstimatedUnitTier>('25–100 pieces');
   const [notes, setNotes] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useBodyScrollLock(isOpen);
 
@@ -30,11 +42,36 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!contactName.trim() || !organization.trim() || !email.trim()) return;
-    const code = Math.floor(1000 + Math.random() * 9000);
-    setSubmittedRef(`BC-TRADE-${code}`);
+    if (!contactName.trim() || !organization.trim() || !email.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const { referenceCode } = await submitWholesaleInquiry({
+        partnerType,
+        contactName,
+        organization,
+        email,
+        estimatedUnits,
+        notes,
+      });
+      setSubmittedRef(referenceCode);
+    } catch (err) {
+      if (err instanceof Error && err.message === 'VALIDATION_EMAIL') {
+        setSubmitError('Please enter a valid work email address.');
+      } else if (err instanceof Error && err.message.startsWith('VALIDATION_')) {
+        setSubmitError('Please review the required fields and try again.');
+      } else {
+        setSubmitError(
+          `We could not record your inquiry right now. Please try again or email ${STORE_CONFIG.brand.supportEmail}.`
+        );
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetAndClose = () => {
@@ -45,6 +82,7 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
       setEstimatedUnits('25–100 pieces');
       setNotes('');
     }
+    setSubmitError(null);
     setSubmittedRef(null);
     onClose();
   };
@@ -175,6 +213,7 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
                   id="trade-contact-name"
                   type="text"
                   required
+                  maxLength={MAX_CONTACT_NAME_LENGTH}
                   autoComplete="name"
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
@@ -194,6 +233,7 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
                   id="trade-organization"
                   type="text"
                   required
+                  maxLength={MAX_ORGANIZATION_LENGTH}
                   autoComplete="organization"
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
@@ -213,6 +253,7 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
                   id="trade-email"
                   type="email"
                   required
+                  maxLength={MAX_EMAIL_LENGTH}
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -231,15 +272,14 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
                 <select
                   id="trade-volume"
                   value={estimatedUnits}
-                  onChange={(e) => setEstimatedUnits(e.target.value)}
+                  onChange={(e) => setEstimatedUnits(e.target.value as EstimatedUnitTier)}
                   className="mt-1.5 min-h-[42px] w-full border border-black/20 bg-white px-3.5 text-sm text-[#141414] focus:border-[#102017] focus:outline-none"
                 >
-                  <option value="15–25 pieces (Boutique Trial)">15–25 pieces (Boutique Trial)</option>
-                  <option value="25–100 pieces">25–100 pieces</option>
-                  <option value="100–500 pieces">100–500 pieces</option>
-                  <option value="500+ pieces (Enterprise Program)">
-                    500+ pieces (Enterprise Program)
-                  </option>
+                  {ESTIMATED_UNIT_TIERS.map((tier) => (
+                    <option key={tier} value={tier}>
+                      {tier}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -253,6 +293,7 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
                 <textarea
                   id="trade-notes"
                   rows={3}
+                  maxLength={MAX_NOTES_LENGTH}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Tell us your target launch date, garment mix, or custom presentation needs..."
@@ -261,11 +302,21 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
               </div>
             </div>
 
+            {submitError && (
+              <p
+                role="alert"
+                className="border border-[#8B3A2B]/25 bg-[#FDF5F3] px-4 py-2.5 text-xs leading-relaxed text-[#6E2C20]"
+              >
+                {submitError}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="flex min-h-[48px] w-full items-center justify-center bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+              disabled={isSubmitting}
+              className="flex min-h-[48px] w-full items-center justify-center bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Request Line Sheet &amp; Allocation
+              {isSubmitting ? 'Submitting Inquiry…' : 'Request Line Sheet & Allocation'}
             </button>
           </form>
         )}

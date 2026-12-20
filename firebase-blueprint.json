@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Email signup record for The Collector's Dispatch newsletter.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Lowercased subscriber email address."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["footer_dispatch"],
+          "description": "Origin surface on the storefront where the visitor subscribed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded at submission."
+        }
+      },
+      "required": ["email", "source", "createdAt"]
+    },
+    "WholesaleInquiry": {
+      "title": "WholesaleInquiry",
+      "description": "Corporate gifting or boutique stockist inquiry submitted via Wholesale & Corporate modal.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 20,
+          "pattern": "^BC-TRADE-[A-Z0-9]{4,10}$",
+          "description": "Client-displayed inquiry tracking code generated at submission."
+        },
+        "partnerType": {
+          "type": "string",
+          "enum": ["corporate", "boutique"],
+          "description": "Track selected by the inquirer."
+        },
+        "contactName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Primary contact person's full name."
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Company, agency, or boutique name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Lowercased work email address."
+        },
+        "estimatedUnits": {
+          "type": "string",
+          "enum": [
+            "15–25 pieces (Boutique Trial)",
+            "25–100 pieces",
+            "100–500 pieces",
+            "500+ pieces (Enterprise Program)"
+          ],
+          "description": "Estimated allocation volume tier."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000,
+          "description": "Optional silhouettes, timeline, or presentation notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "archived"],
+          "description": "Inquiry triage status; must start as 'new' on creation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded at submission."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded on status update by verified admin."
+        }
+      },
+      "required": [
+        "referenceCode",
+        "partnerType",
+        "contactName",
+        "organization",
+        "email",
+        "estimatedUnits",
+        "notes",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Write-only public intake for The Collector's Dispatch newsletter. Read, list, update, and delete restricted exclusively to verified admin."
+    },
+    "/wholesale_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/WholesaleInquiry" },
+      "description": "Write-only public intake for corporate gifting and boutique stockist inquiries. Read, list, status triage, and delete restricted exclusively to verified admin."
+    }
+  }
+}

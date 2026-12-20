@@ -6,6 +6,7 @@ import { getProductEtsyUrl } from '../data/etsyLinks';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { Product } from '../types/store';
 import { ResilientImage } from './ResilientImage';
+import type { SizeGuideTab } from './SizeGuideModal';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -13,6 +14,7 @@ interface ProductDetailModalProps {
   onClose: () => void;
   onToggleWishlist: (productId: string) => void;
   onSelectProduct: (product: Product) => void;
+  onOpenSizeGuide: (tab: SizeGuideTab) => void;
 }
 
 export function ProductDetailModal({
@@ -21,6 +23,7 @@ export function ProductDetailModal({
   onClose,
   onToggleWishlist,
   onSelectProduct,
+  onOpenSizeGuide,
 }: ProductDetailModalProps) {
   const [selectedSize, setSelectedSize] = useState<string>(() =>
     product ? (product.sizes.includes('M') ? 'M' : product.sizes[0]) : 'M'
@@ -192,11 +195,26 @@ export function ProductDetailModal({
 
               {/* Size Availability Preview */}
               <div className="mt-6">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
                     Available Sizes
                   </span>
-                  <span className="text-[#1B4332]">Small-Batch Craft · Select on Etsy</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const lower = `${product.category} ${product.name}`.toLowerCase();
+                      const tab: SizeGuideTab =
+                        lower.includes('fleece') || lower.includes('hoodie') || lower.includes('crew')
+                          ? 'fleece'
+                          : lower.includes('hat') || lower.includes('cap') || lower.includes('beanie')
+                            ? 'headwear'
+                            : 'tops';
+                      onOpenSizeGuide(tab);
+                    }}
+                    className="cursor-pointer border-b border-[#1B4332]/50 pb-0.5 text-[11px] font-medium tracking-[0.08em] text-[#1B4332] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+                  >
+                    Size Chart &amp; Fit Guide
+                  </button>
                 </div>
                 <div className="mt-3 grid grid-cols-5 gap-2">
                   {product.sizes.map((size) => {

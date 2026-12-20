@@ -1,14 +1,27 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { motion } from 'motion/react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Maximize2,
+  X,
+} from 'lucide-react';
+import { motion, useScroll, useSpring } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { STORE_CONFIG } from '../config/storeConfig';
 import {
   ATELIER_LOOKBOOK,
   BRAND_STORY,
   CRAFT_PILLARS,
   FOUNDER_PROFILE,
+  getProductById,
   PRODUCTS,
   STORE_BANNER_MEDIA,
   TRADE_FAQS,
 } from '../data/catalog';
+import { getProductEtsyUrl } from '../data/etsyLinks';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { BotanicalMark } from './BotanicalMark';
 import { MotionCard3D } from './MotionCard3D';
 import { ResilientImage } from './ResilientImage';
@@ -18,13 +31,77 @@ interface DiscoverViewProps {
   onReturnToShop: () => void;
   onOpenProductById: (productId: string) => void;
   onOpenPartnership: () => void;
+  onOpenSizeGuide: () => void;
 }
+
+const MATERIAL_LEDGER = [
+  {
+    spec: '260–280 GSM',
+    title: 'Combed Organic Jersey',
+    detail:
+      'Long-staple ring-spun organic cotton engineered for clean drape beneath blazers and everyday breathability.',
+  },
+  {
+    spec: '100% Cotton',
+    title: 'Breathable Pique Knit',
+    detail:
+      'Open-weave collar structure paired with high-density chest embroidery for veranda and studio wear.',
+  },
+  {
+    spec: '480 GSM',
+    title: 'Brushed Organic Fleece',
+    detail:
+      'Structured 85% organic combed cotton / 15% recycled poly hoodies built to keep their silhouette over years.',
+  },
+  {
+    spec: 'Water-Based',
+    title: 'Low-Impact Ink Discipline',
+    detail:
+      'Fine charcoal and botanical artwork finished without heavy plastisol stiffness for breathable surface feel.',
+  },
+];
 
 export function DiscoverView({
   onReturnToShop,
   onOpenProductById,
   onOpenPartnership,
+  onOpenSizeGuide,
 }: DiscoverViewProps) {
+  const [activePlateIndex, setActivePlateIndex] = useState<number | null>(null);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  useBodyScrollLock(activePlateIndex !== null);
+
+  useEffect(() => {
+    if (activePlateIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActivePlateIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        setActivePlateIndex((prev) =>
+          prev === null ? 0 : (prev + 1) % ATELIER_LOOKBOOK.length
+        );
+      } else if (e.key === 'ArrowLeft') {
+        setActivePlateIndex((prev) =>
+          prev === null
+            ? 0
+            : (prev - 1 + ATELIER_LOOKBOOK.length) % ATELIER_LOOKBOOK.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activePlateIndex]);
+
+  const activePlate =
+    activePlateIndex !== null ? ATELIER_LOOKBOOK[activePlateIndex] : null;
+  const activePlateProduct = activePlate ? getProductById(activePlate.productId) : undefined;
+
   const scrollToChapter = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -34,6 +111,13 @@ export function DiscoverView({
 
   return (
     <article className="bg-white text-[#141414]">
+      {/* Reading Progress Hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+        className="fixed top-0 right-0 left-0 z-50 h-[2px] bg-[#C5A567]"
+      />
+
       {/* Top Editorial Sub-Navigation Strip */}
       <div className="border-b border-black/10 bg-[#F7F6F2]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-10">
@@ -253,6 +337,46 @@ export function DiscoverView({
               </motion.div>
             ))}
           </div>
+
+          {/* House Textile Ledger & The Conscious Leaf */}
+          <div className="mt-14 border-t border-black/15 pt-10">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#9A7B3E] uppercase">
+                  The Conscious Leaf · Material Ledger
+                </p>
+                <p className="mt-2 max-w-2xl font-serif text-2xl font-light text-[#141414]">
+                  {STORE_CONFIG.philosophy.consciousLeaf}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenSizeGuide}
+                className="w-fit cursor-pointer border-b border-[#102017] pb-1 text-[11px] font-semibold tracking-[0.16em] text-[#102017] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+              >
+                Size Chart &amp; Care Guide
+              </button>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {MATERIAL_LEDGER.map((item) => (
+                <div
+                  key={item.title}
+                  className="border border-black/10 bg-[#FAF8F4] p-5"
+                >
+                  <p className="font-serif text-2xl font-light text-[#102017] tabular-nums">
+                    {item.spec}
+                  </p>
+                  <p className="mt-1 text-[11px] font-semibold tracking-[0.12em] text-[#9A7B3E] uppercase">
+                    {item.title}
+                  </p>
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#141414]/75">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -367,53 +491,106 @@ export function DiscoverView({
             </button>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {ATELIER_LOOKBOOK.map((chapter) => (
-              <MotionCard3D key={chapter.id} intensity={4}>
-                <article className="group relative aspect-[3/4] overflow-hidden bg-[#141414]">
-                  <button
-                    type="button"
-                    onClick={() => onOpenProductById(chapter.productId)}
-                    className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
-                  >
-                    <ResilientImage
-                      src={chapter.image.src}
-                      srcSm={chapter.image.srcSm}
-                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
-                      alt={chapter.image.alt}
-                      focalPosition={chapter.image.focalPosition}
-                      hoverZoom
-                      title={chapter.title}
-                    />
-                  </button>
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+            {ATELIER_LOOKBOOK.map((chapter, index) => {
+              const linkedProduct = getProductById(chapter.productId);
+              const plateNumber = String(index + 1).padStart(2, '0');
+              return (
+                <MotionCard3D key={chapter.id} intensity={3}>
+                  <article className="group flex h-full flex-col overflow-hidden border border-black/10 bg-[#FAF8F4]">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-[#141414]">
+                      <button
+                        type="button"
+                        onClick={() => setActivePlateIndex(index)}
+                        aria-label={`Open full plate view for ${chapter.title}`}
+                        className="block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
+                      >
+                        <ResilientImage
+                          src={chapter.image.src}
+                          srcSm={chapter.image.srcSm}
+                          sizes="(max-width: 768px) 92vw, 46vw"
+                          alt={chapter.image.alt}
+                          focalPosition={chapter.image.focalPosition}
+                          hoverZoom
+                          title={chapter.title}
+                        />
+                      </button>
 
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-                    aria-hidden="true"
-                  />
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15"
+                        aria-hidden="true"
+                      />
 
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6">
-                    <p className="text-[10px] font-medium tracking-[0.2em] text-white/80 uppercase">
-                      Budderfly Collection
-                    </p>
-                    <h3 className="mt-1.5 font-serif text-2xl font-light text-white">
-                      {chapter.title.replace(/^\d+\.\s*/, '')}
-                    </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-white/80">
-                      {chapter.caption}
-                    </p>
+                      <div className="pointer-events-none absolute top-4 left-4 text-[10px] font-semibold tracking-[0.22em] text-white/90 uppercase">
+                        Plate {plateNumber} / {String(ATELIER_LOOKBOOK.length).padStart(2, '0')}
+                      </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onOpenProductById(chapter.productId)}
-                      className="pointer-events-auto mt-4 inline-flex border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
-                    >
-                      Shop Now
-                    </button>
-                  </div>
-                </article>
-              </MotionCard3D>
-            ))}
+                      <button
+                        type="button"
+                        onClick={() => setActivePlateIndex(index)}
+                        aria-label={`Expand ${chapter.title}`}
+                        className="absolute right-4 bottom-4 inline-flex cursor-pointer items-center gap-1.5 border border-white/40 bg-[#102017]/80 px-3 py-1.5 text-[10px] font-medium tracking-[0.16em] text-white uppercase backdrop-blur-xs transition-colors hover:border-[#C5A567] hover:bg-[#102017]"
+                      >
+                        <Maximize2 className="h-3 w-3 text-[#C5A567]" aria-hidden="true" />
+                        <span>View Plate</span>
+                      </button>
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <p className="text-[10px] font-semibold tracking-[0.2em] text-[#9A7B3E] uppercase">
+                          Editorial Study {plateNumber}
+                        </p>
+                        <h3 className="mt-1.5 font-serif text-2xl font-light text-[#141414] sm:text-[28px]">
+                          {chapter.title.replace(/^\d+\.\s*/, '')}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">
+                          {chapter.caption}
+                        </p>
+                      </div>
+
+                      {linkedProduct && (
+                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-5">
+                          <div className="min-w-0">
+                            <p className="truncate font-serif text-base text-[#141414]">
+                              {linkedProduct.name}
+                            </p>
+                            <div className="mt-1.5 flex items-center gap-2">
+                              <span className="text-xs font-medium text-[#141414]/80 tabular-nums">
+                                ${linkedProduct.price.toFixed(2)}
+                              </span>
+                              <span aria-hidden="true" className="text-black/25">
+                                ·
+                              </span>
+                              <div className="flex items-center gap-1.5">
+                                {linkedProduct.colors.map((color) => (
+                                  <span
+                                    key={color.name}
+                                    title={color.name}
+                                    aria-hidden="true"
+                                    className="h-3 w-3 rounded-full border border-black/25"
+                                    style={{ backgroundColor: color.hex }}
+                                  />
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => onOpenProductById(linkedProduct.id)}
+                            className="inline-flex cursor-pointer items-center gap-1.5 border-b border-[#102017] pb-0.5 text-[11px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+                          >
+                            <span>Inspect Piece</span>
+                            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                </MotionCard3D>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -461,6 +638,126 @@ export function DiscoverView({
           </div>
         </div>
       </section>
+
+      {/* Interactive Lookbook Plate Lightbox */}
+      {activePlate && activePlateIndex !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A140F]/92 p-0 backdrop-blur-xs sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Lookbook Plate: ${activePlate.title}`}
+          onClick={() => setActivePlateIndex(null)}
+        >
+          <motion.div
+            key={activePlate.id}
+            initial={{ opacity: 0, y: 12, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative grid max-h-[100dvh] w-full max-w-[1060px] grid-cols-1 overflow-y-auto bg-[#FAF8F4] text-[#141414] shadow-2xl sm:max-h-[90vh] lg:grid-cols-12"
+          >
+            <button
+              type="button"
+              onClick={() => setActivePlateIndex(null)}
+              aria-label="Close lookbook plate"
+              className="fixed top-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center border border-black/15 bg-white/95 text-[#141414] transition-colors hover:bg-[#102017] hover:text-white sm:absolute"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="bg-[#141414] lg:col-span-7">
+              <div className="aspect-[4/5] w-full overflow-hidden lg:h-full lg:aspect-auto">
+                <ResilientImage
+                  src={activePlate.image.src}
+                  srcSm={activePlate.image.srcSm}
+                  sizes="(max-width: 1024px) 100vw, 620px"
+                  alt={activePlate.image.alt}
+                  focalPosition={activePlate.image.focalPosition}
+                  priority
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-5">
+              <div>
+                <p className="text-[10px] font-semibold tracking-[0.22em] text-[#9A7B3E] uppercase">
+                  Plate {String(activePlateIndex + 1).padStart(2, '0')} of{' '}
+                  {String(ATELIER_LOOKBOOK.length).padStart(2, '0')} · House Folio
+                </p>
+                <h3 className="mt-3 font-serif text-3xl font-light text-[#141414]">
+                  {activePlate.title.replace(/^\d+\.\s*/, '')}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#141414]/80">
+                  {activePlate.caption}
+                </p>
+
+                {activePlateProduct && (
+                  <div className="mt-6 space-y-3 border-t border-black/12 pt-5 text-xs leading-relaxed text-[#141414]/75">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="font-serif text-xl text-[#141414]">
+                        {activePlateProduct.name}
+                      </p>
+                      <span className="text-sm font-medium text-[#141414] tabular-nums">
+                        ${activePlateProduct.price.toFixed(2)}
+                      </span>
+                    </div>
+                    <p>{activePlateProduct.fabricSpec}</p>
+                    <p>{activePlateProduct.stylingNote}</p>
+
+                    <div className="flex flex-wrap gap-3 pt-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActivePlateIndex(null);
+                          onOpenProductById(activePlateProduct.id);
+                        }}
+                        className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center bg-[#102017] px-5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+                      >
+                        Preview Sizes &amp; Colors
+                      </button>
+                      <a
+                        href={getProductEtsyUrl(activePlateProduct)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-[#C5A567] bg-white px-4 text-[11px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:bg-[#102017] hover:text-white"
+                      >
+                        <span>Buy on Etsy</span>
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-8 flex items-center justify-between border-t border-black/12 pt-5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActivePlateIndex(
+                      (activePlateIndex - 1 + ATELIER_LOOKBOOK.length) %
+                        ATELIER_LOOKBOOK.length
+                    )
+                  }
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:text-[#9A7B3E]"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>Previous</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActivePlateIndex((activePlateIndex + 1) % ATELIER_LOOKBOOK.length)
+                  }
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:text-[#9A7B3E]"
+                >
+                  <span>Next Plate</span>
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
     </article>
   );
 }

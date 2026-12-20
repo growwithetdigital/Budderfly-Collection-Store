@@ -13,6 +13,7 @@ import { MascotElephantSection } from './components/MascotElephantSection';
 import { SeasonalAndGiftGuideSection } from './components/SeasonalAndGiftGuideSection';
 import { SeasonalCarouselSection } from './components/SeasonalCarouselSection';
 import { WildlifePreservationSection } from './components/WildlifePreservationSection';
+import type { SizeGuideTab } from './components/SizeGuideModal';
 import { PRODUCTS, getProductById } from './data/catalog';
 import { CategoryFilter, Product, SortOption } from './types/store';
 
@@ -36,6 +37,9 @@ const PrivacyModal = lazy(() =>
 );
 const ConciergeWidget = lazy(() =>
   import('./components/ConciergeWidget').then((m) => ({ default: m.ConciergeWidget }))
+);
+const SizeGuideModal = lazy(() =>
+  import('./components/SizeGuideModal').then((m) => ({ default: m.SizeGuideModal }))
 );
 
 const WISHLIST_STORAGE_KEY = 'budderfly_wishlist_v1';
@@ -63,6 +67,13 @@ export default function App() {
   const [isQuizOpen, setIsQuizOpen] = useState(false);
   const [isElephantWorldOpen, setIsElephantWorldOpen] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
+  const [sizeGuideTab, setSizeGuideTab] = useState<SizeGuideTab>('tops');
+
+  const handleOpenSizeGuide = useCallback((tab: SizeGuideTab = 'tops') => {
+    setSizeGuideTab(tab);
+    setIsSizeGuideOpen(true);
+  }, []);
 
   useEffect(() => {
     try {
@@ -131,6 +142,7 @@ export default function App() {
                     onReturnToShop={() => handleOpenSection('all')}
                     onOpenProductById={handleOpenProductById}
                     onOpenPartnership={() => setIsPartnershipOpen(true)}
+                    onOpenSizeGuide={() => handleOpenSizeGuide('tops')}
                   />
                 </Suspense>
               </motion.div>
@@ -154,6 +166,7 @@ export default function App() {
                   onSelectProduct={setSelectedProduct}
                   onToggleWishlist={handleToggleWishlist}
                   onOpenQuiz={() => setIsQuizOpen(true)}
+                  onOpenSizeGuide={() => handleOpenSizeGuide('tops')}
                   onReturnHome={() => handleSelectView('home')}
                 />
               </motion.div>
@@ -196,6 +209,7 @@ export default function App() {
           onOpenPartnership={() => setIsPartnershipOpen(true)}
           onOpenPrivacy={() => setIsPrivacyOpen(true)}
           onOpenQuiz={() => setIsQuizOpen(true)}
+          onOpenSizeGuide={() => handleOpenSizeGuide('tops')}
         />
 
         <Suspense fallback={null}>
@@ -207,6 +221,7 @@ export default function App() {
               onClose={() => setSelectedProduct(null)}
               onToggleWishlist={handleToggleWishlist}
               onSelectProduct={setSelectedProduct}
+              onOpenSizeGuide={handleOpenSizeGuide}
             />
           )}
 
@@ -245,13 +260,22 @@ export default function App() {
             />
           )}
 
+          {isSizeGuideOpen && (
+            <SizeGuideModal
+              isOpen={isSizeGuideOpen}
+              initialTab={sizeGuideTab}
+              onClose={() => setIsSizeGuideOpen(false)}
+            />
+          )}
+
           <ConciergeWidget
             hidden={Boolean(
               selectedProduct ||
                 isPartnershipOpen ||
                 isQuizOpen ||
                 isElephantWorldOpen ||
-                isPrivacyOpen
+                isPrivacyOpen ||
+                isSizeGuideOpen
             )}
             onSelectProduct={setSelectedProduct}
             onOpenSection={handleOpenSection}

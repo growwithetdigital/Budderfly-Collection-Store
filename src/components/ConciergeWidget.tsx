@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, MessageSquare, RotateCcw, Send, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, MessageSquare, RotateCcw, Send, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { STORE_CONFIG } from '../config/storeConfig';
@@ -491,19 +491,33 @@ export function ConciergeWidget({
                 </div>
               ))}
 
-              {/* Starter Chips */}
+              {/* Starter Chips + Direct Gift Quiz Shortcut */}
               {showStarterChips && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {STORE_CONFIG.concierge.starterChips.map((chip) => (
-                    <button
-                      key={chip}
-                      type="button"
-                      onClick={() => void sendMessage(chip, true)}
-                      className="cursor-pointer border border-[#102017]/18 bg-white px-2.5 py-1.5 text-[11.5px] leading-none text-[#1C2A22] transition-colors hover:border-[#C5A567] hover:bg-[#102017] hover:text-[#FAF8F4] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#102017]"
-                    >
-                      {chip}
-                    </button>
-                  ))}
+                <div className="space-y-2.5 pt-1">
+                  <div className="flex flex-wrap gap-1.5">
+                    {STORE_CONFIG.concierge.starterChips.map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => void sendMessage(chip, true)}
+                        className="cursor-pointer border border-[#102017]/18 bg-white px-2.5 py-1.5 text-[11.5px] leading-none text-[#1C2A22] transition-colors hover:border-[#C5A567] hover:bg-[#102017] hover:text-[#FAF8F4] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#102017]"
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      onOpenQuiz();
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1.5 border-b border-[#C5A567]/80 pb-0.5 text-[10.5px] font-medium tracking-[0.12em] text-[#102017] uppercase transition-colors hover:border-[#102017] hover:text-[#1F4A33] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C5A567]"
+                  >
+                    <Sparkles className="h-3 w-3 text-[#B69350]" aria-hidden="true" />
+                    <span>Take the 4-Step Style &amp; Gift Quiz</span>
+                    <ArrowUpRight className="h-3 w-3 text-[#B69350]" aria-hidden="true" />
+                  </button>
                 </div>
               )}
 
@@ -578,9 +592,20 @@ export function ConciergeWidget({
                   <Send className="h-3.5 w-3.5" />
                 </button>
               </div>
-              <p className="mt-1.5 text-center text-[10px] tracking-[0.04em] text-[#7A7A72]">
-                {STORE_CONFIG.etsy.freeShippingSummary} · Checkout on Etsy
-              </p>
+              <div className="mt-1.5 flex items-center justify-center gap-2 text-[10px] tracking-[0.04em] text-[#7A7A72]">
+                <span className="truncate">{STORE_CONFIG.etsy.freeShippingSummary}</span>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    onOpenQuiz();
+                  }}
+                  className="shrink-0 cursor-pointer font-medium text-[#102017]/80 underline underline-offset-2 transition-colors hover:text-[#1F4A33]"
+                >
+                  Gift Quiz
+                </button>
+              </div>
             </form>
           </motion.section>
         ) : (

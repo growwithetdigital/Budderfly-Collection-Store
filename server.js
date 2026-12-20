@@ -1,38 +1,14 @@
 // server.ts
 import "dotenv/config";
-import { GoogleGenAI } from "@google/genai";
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// server/conciergeCore.ts
+import { GoogleGenAI } from "@google/genai";
+
 // src/data/etsyLinks.ts
 var ETSY_SHOP_URL = "https://www.etsy.com/shop/BudderflyCollection";
-var ETSY_PRODUCT_URLS = {
-  "plant-manager-tee": "",
-  "budderfly-crest-polo": "",
-  "botanical-dad-hat": "",
-  "sanctuary-elephant-tee": "",
-  "sanctuary-elephant-hoodie": "",
-  "nocturne-panther-hoodie": "",
-  "sanctuary-chimp-tee": "",
-  "budderfly-cursive-hoodie": "",
-  "organic-script-tee": "",
-  "organic-mineral-hoodie": "",
-  "couture-crest-tee": "",
-  "plant-manager-beanie": "",
-  "espresso-crest-hoodie": "",
-  "elephant-chronicle-crew": "",
-  "atelier-timepiece-set": "",
-  "local-farmers-tee": "",
-  "love-heritage-hoodie": ""
-};
-function getProductEtsyUrl(product) {
-  const direct = product.etsyUrl?.trim();
-  if (direct) return direct;
-  const mapped = ETSY_PRODUCT_URLS[product.id]?.trim();
-  if (mapped) return mapped;
-  return ETSY_SHOP_URL;
-}
 
 // src/config/storeConfig.ts
 var STORE_CONFIG = {
@@ -734,11 +710,7 @@ var PRODUCTS = [
   }
 ];
 
-// server.ts
-var __filename = fileURLToPath(import.meta.url);
-var __dirname = path.dirname(__filename);
-var PORT = Number(process.env.PORT) || 3e3;
-var HOST = "0.0.0.0";
+// server/conciergeCore.ts
 var MAX_MESSAGE_LENGTH = 800;
 var MAX_HISTORY_ITEMS = 12;
 var RATE_LIMIT_WINDOW_MS = 6e4;
@@ -767,15 +739,13 @@ function buildCatalogDigest() {
   return PRODUCTS.map((p) => {
     const colors = p.colors.map((c) => c.name).join(", ");
     const sizes = p.sizes.join(", ");
-    const etsyUrl = getProductEtsyUrl(p);
     return [
       `- ID: ${p.id} | SKU: ${p.sku} | Name: ${p.name} | Price: $${p.price} USD`,
       `  Category: ${p.category} (${p.categoryLabel}) | Season: ${p.seasonLabel}`,
       `  Colors: ${colors} | Sizes: ${sizes}`,
       `  Fabric: ${p.fabricSpec} | Fit: ${p.fitNote}`,
       `  Description: ${p.description}`,
-      `  Styling: ${p.stylingNote}`,
-      `  Etsy Link: ${etsyUrl}`
+      `  Styling: ${p.stylingNote}`
     ].join("\n");
   }).join("\n\n");
 }
@@ -801,12 +771,13 @@ ${organicPillars}
 Storefront Pages & Navigation:
 - Home: campaign lookbook, seasonal carousel, The Elephant Shop, Wildlife Sanctuary series, Gift Guide & Quiz entry.
 - Collection: interactive catalog filterable by Flagship Editions (launch-harvest), Tees (tees), Polos & Hats (polos-hats), Fleece (fleece), Wildlife (wildlife), Elephant Shop (elephant-shop), and Sets (sets).
-- Discover: editorial story, craftsmanship pillars, materials & lookbook folio.
+- Discover: editorial story, craftsmanship pillars, The Conscious Leaf material ledger, and interactive 4-plate House Lookbook Folio lightbox.
+- Size Chart & Fit Guide: accessible from product listings, collection view, Discover, and the footer (Tees & Polos, Heavyweight Fleece, Headwear & Care tabs with in/cm toggle and laundering care notes).
 - Elephant World: lore and chronicles of the unnamed plush mascot gentleman in emerald silk scarf.
-- Wholesale & Corporate: private trade and corporate gifting inquiry modal.
+- Wholesale & Corporate: private trade and corporate gifting inquiry modal (inquiries are saved directly to our studio database with a BC-TRADE reference code).
 - Our Privacy Code: house data discretion & Etsy payment privacy overview.
-- Style & Gift Quiz: quick guided 4-step recommendation quiz.
-- Newsletter: "The Collector's Dispatch" signup in the footer.
+- Style & Gift Quiz: quick guided 4-step recommendation quiz (linked directly inside this chat and in the footer/collection).
+- Newsletter: "The Collector's Dispatch" signup in the footer (saved directly to our subscriber list).
 - Social: ${STORE_CONFIG.brand.socialHandle}.
 
 Policies, Shipping, Returns & Checkout Flow:
@@ -819,7 +790,7 @@ Policies, Shipping, Returns & Checkout Flow:
 - Never invent specific return day counts, carrier names, promo codes (there are NO discount codes), or payment plans. If a policy detail is set per-listing on Etsy or not yet finalized, state that honestly and direct the shopper to the Etsy listing or ${STORE_CONFIG.brand.supportEmail}.
 
 Strict Catalog Grounding (${PRODUCTS.length} Items Total):
-- Recommend ONLY products listed below. NEVER invent SKUs, fabrics, prices, colorways, sizes, stock counts, restock dates, or external brand items.
+- Recommend ONLY products listed below. NEVER invent SKUs, fabrics, certifications (do NOT claim "GOTS-certified", "Fair Trade", or "OEKO-TEX" unless explicitly stated verbatim in a product's Fabric line), prices, colorways, sizes, stock counts, restock dates, or external brand items.
 - Do NOT say an item is "in stock" or "selling fast"\u2014say it can be previewed here and purchased via Buy on Etsy.
 - If a shopper asks for something NOT in the catalog (e.g., leather jackets, denim, shoes, dresses, fragrances), say plainly and politely that we do not carry it, then recommend 1\u20132 closest matching items from the catalog below (or offer to point them to a relevant collection/page).
 - Put exact product IDs you recommend in "recommendedProductIds" (max 3 IDs, empty array if none apply). Do not repeat raw URLs or SKUs inside "reply"\u2014the interface renders clean Buy on Etsy cards for every recommended ID.
@@ -927,7 +898,10 @@ function getGeminiClient() {
   if (!apiKey) return null;
   return new GoogleGenAI({
     apiKey,
-    httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+    httpOptions: {
+      headers: { "User-Agent": "aistudio-build" },
+      timeout: 15e3
+    }
   });
 }
 function formatConversationPrompt(history, message) {
@@ -940,6 +914,137 @@ ${transcript}
 
 Latest shopper question: ${message}`;
 }
+async function handleConciergeRequest(body, clientIp) {
+  if (isRateLimited(clientIp)) {
+    return {
+      status: 429,
+      body: {
+        error: "You have sent several notes in a row. Please pause a moment and try again."
+      }
+    };
+  }
+  const record = body && typeof body === "object" ? body : null;
+  const rawMessage = record?.message;
+  if (typeof rawMessage !== "string") {
+    return { status: 400, body: { error: "Please include a message string." } };
+  }
+  const message = rawMessage.trim();
+  if (message.length === 0) {
+    return { status: 400, body: { error: "Please enter a question before sending." } };
+  }
+  if (message.length > MAX_MESSAGE_LENGTH) {
+    return {
+      status: 400,
+      body: { error: `Please keep your note under ${MAX_MESSAGE_LENGTH} characters.` }
+    };
+  }
+  const ai = getGeminiClient();
+  if (!ai) {
+    return {
+      status: 503,
+      body: {
+        error: `The Atelier Concierge is temporarily unavailable. You can reach us at ${STORE_CONFIG.brand.supportEmail}.`
+      }
+    };
+  }
+  const history = sanitizeHistory(record?.history);
+  const promptInput = formatConversationPrompt(history, message);
+  try {
+    const interaction = await ai.interactions.create({
+      model: "gemini-3.5-flash-lite",
+      system_instruction: SYSTEM_INSTRUCTION,
+      input: promptInput,
+      store: false,
+      generation_config: {
+        thinking_level: "minimal"
+      },
+      response_format: {
+        type: "text",
+        mime_type: "application/json",
+        schema: RESPONSE_SCHEMA
+      }
+    });
+    const rawOutput = interaction.output_text;
+    if (!rawOutput || typeof rawOutput !== "string") {
+      return {
+        status: 502,
+        body: {
+          error: "The concierge could not compose a response right now. Please try again."
+        }
+      };
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(rawOutput);
+    } catch {
+      return {
+        status: 502,
+        body: {
+          error: "Received an unexpected reply format. Please try sending your question again."
+        }
+      };
+    }
+    const reply = typeof parsed.reply === "string" ? parsed.reply.trim() : "";
+    if (!reply) {
+      return {
+        status: 502,
+        body: {
+          error: "The concierge returned an empty reply. Please try again."
+        }
+      };
+    }
+    const uniqueValidIds = [];
+    if (Array.isArray(parsed.recommendedProductIds)) {
+      for (const id of parsed.recommendedProductIds) {
+        if (typeof id === "string" && VALID_PRODUCT_IDS.has(id) && !uniqueValidIds.includes(id)) {
+          uniqueValidIds.push(id);
+          if (uniqueValidIds.length >= 3) break;
+        }
+      }
+    }
+    return {
+      status: 200,
+      body: {
+        reply,
+        recommendedProductIds: uniqueValidIds,
+        suggestedAction: sanitizeSuggestedAction(parsed.suggestedAction)
+      }
+    };
+  } catch (error) {
+    const status = error && typeof error === "object" && "status" in error && typeof error.status === "number" ? error.status : 502;
+    const errName = error instanceof Error ? error.name : "";
+    const errMessage = error instanceof Error ? error.message : "Unknown error";
+    console.error("Concierge API error:", status, errName, errMessage);
+    if (status === 429) {
+      return {
+        status: 429,
+        body: {
+          error: "The concierge is momentarily busy. Please try again in a few seconds."
+        }
+      };
+    }
+    if (status === 408 || status === 504 || errName === "AbortError" || errName === "TimeoutError" || errName === "APIConnectionTimeoutError" || /timeout/i.test(errMessage)) {
+      return {
+        status: 504,
+        body: {
+          error: "The concierge took too long to respond. Please try sending your question again."
+        }
+      };
+    }
+    return {
+      status: 502,
+      body: {
+        error: "Unable to reach the concierge right now. Please try again shortly."
+      }
+    };
+  }
+}
+
+// server.ts
+var __filename = fileURLToPath(import.meta.url);
+var __dirname = path.dirname(__filename);
+var PORT = Number(process.env.PORT) || 3e3;
+var HOST = "0.0.0.0";
 async function startServer() {
   const app = express();
   app.disable("x-powered-by");
@@ -966,103 +1071,8 @@ async function startServer() {
   });
   app.post("/api/concierge", async (req, res) => {
     const clientIp = req.ip || req.socket.remoteAddress || "unknown";
-    if (isRateLimited(clientIp)) {
-      res.status(429).json({
-        error: "You have sent several notes in a row. Please pause a moment and try again."
-      });
-      return;
-    }
-    const rawMessage = req.body?.message;
-    if (typeof rawMessage !== "string") {
-      res.status(400).json({ error: "Please include a message string." });
-      return;
-    }
-    const message = rawMessage.trim();
-    if (message.length === 0) {
-      res.status(400).json({ error: "Please enter a question before sending." });
-      return;
-    }
-    if (message.length > MAX_MESSAGE_LENGTH) {
-      res.status(400).json({
-        error: `Please keep your note under ${MAX_MESSAGE_LENGTH} characters.`
-      });
-      return;
-    }
-    const ai = getGeminiClient();
-    if (!ai) {
-      res.status(503).json({
-        error: `The Atelier Concierge is temporarily unavailable. You can reach us at ${STORE_CONFIG.brand.supportEmail}.`
-      });
-      return;
-    }
-    const history = sanitizeHistory(req.body?.history);
-    const promptInput = formatConversationPrompt(history, message);
-    try {
-      const interaction = await ai.interactions.create({
-        model: "gemini-helium",
-        system_instruction: SYSTEM_INSTRUCTION,
-        input: promptInput,
-        store: false,
-        generation_config: {
-          thinking_level: "low"
-        },
-        response_format: {
-          type: "text",
-          mime_type: "application/json",
-          schema: RESPONSE_SCHEMA
-        }
-      });
-      const rawOutput = interaction.output_text;
-      if (!rawOutput || typeof rawOutput !== "string") {
-        res.status(502).json({
-          error: "The concierge could not compose a response right now. Please try again."
-        });
-        return;
-      }
-      let parsed;
-      try {
-        parsed = JSON.parse(rawOutput);
-      } catch {
-        res.status(502).json({
-          error: "Received an unexpected reply format. Please try sending your question again."
-        });
-        return;
-      }
-      const reply = typeof parsed.reply === "string" ? parsed.reply.trim() : "";
-      if (!reply) {
-        res.status(502).json({
-          error: "The concierge returned an empty reply. Please try again."
-        });
-        return;
-      }
-      const uniqueValidIds = [];
-      if (Array.isArray(parsed.recommendedProductIds)) {
-        for (const id of parsed.recommendedProductIds) {
-          if (typeof id === "string" && VALID_PRODUCT_IDS.has(id) && !uniqueValidIds.includes(id)) {
-            uniqueValidIds.push(id);
-            if (uniqueValidIds.length >= 3) break;
-          }
-        }
-      }
-      const payload = {
-        reply,
-        recommendedProductIds: uniqueValidIds,
-        suggestedAction: sanitizeSuggestedAction(parsed.suggestedAction)
-      };
-      res.json(payload);
-    } catch (error) {
-      const status = error && typeof error === "object" && "status" in error && typeof error.status === "number" ? error.status : 502;
-      console.error("Concierge API error:", error instanceof Error ? error.message : "Unknown error");
-      if (status === 429) {
-        res.status(429).json({
-          error: "The concierge is momentarily busy. Please try again in a few seconds."
-        });
-        return;
-      }
-      res.status(502).json({
-        error: "Unable to reach the concierge right now. Please try again shortly."
-      });
-    }
+    const result = await handleConciergeRequest(req.body, clientIp);
+    res.status(result.status).json(result.body);
   });
   if (process.env.NODE_ENV === "production") {
     const distDir = path.resolve(__dirname, "dist");

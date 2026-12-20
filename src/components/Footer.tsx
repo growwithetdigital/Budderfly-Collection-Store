@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FormEvent, useState } from 'react';
 import { STORE_CONFIG } from '../config/storeConfig';
+import { subscribeToDispatch } from '../lib/leads';
 import { CategoryFilter } from '../types/store';
 import { BotanicalMark } from './BotanicalMark';
 import { SocialLinks } from './SocialLinks';
@@ -13,6 +14,7 @@ interface FooterProps {
   onOpenPartnership: () => void;
   onOpenPrivacy: () => void;
   onOpenQuiz: () => void;
+  onOpenSizeGuide: () => void;
 }
 
 export function Footer({
@@ -22,15 +24,36 @@ export function Footer({
   onOpenPartnership,
   onOpenPrivacy,
   onOpenQuiz,
+  onOpenSizeGuide,
 }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [subscribeError, setSubscribeError] = useState<string | null>(null);
 
-  const handleSubscribe = (e: FormEvent) => {
+  const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
+    const trimmed = email.trim();
+    if (!trimmed || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubscribeError(null);
+
+    try {
+      await subscribeToDispatch(trimmed);
+      setSubscribed(true);
+      setEmail('');
+    } catch (err) {
+      if (err instanceof Error && err.message === 'VALIDATION_EMAIL') {
+        setSubscribeError('Please enter a valid email address.');
+      } else {
+        setSubscribeError(
+          `We could not save your signup right now. Please try again or email ${STORE_CONFIG.brand.supportEmail}.`
+        );
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -89,7 +112,24 @@ export function Footer({
                 </button>
               </li>
               <li>{STORE_CONFIG.etsy.freeShippingSummary}</li>
-              <li>Organic Textile Care &amp; Washing</li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenSizeGuide}
+                  className="text-left hover:text-white"
+                >
+                  Size Chart &amp; Fit Guide
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenSizeGuide}
+                  className="text-left hover:text-white"
+                >
+                  Organic Textile Care &amp; Washing
+                </button>
+              </li>
               <li>Protected Checkout via Etsy</li>
             </ul>
           </div>
@@ -239,26 +279,42 @@ export function Footer({
                 </span>
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="mt-5 flex">
-                <label className="sr-only" htmlFor="newsletter-email">
-                  Enter email address
-                </label>
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ENTER EMAIL ADDRESS"
-                  className="min-h-[44px] flex-1 border border-[#FAF8F4]/30 border-r-0 bg-white px-4 text-xs tracking-[0.06em] text-[#141414] placeholder:text-[#141414]/45 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="min-h-[44px] shrink-0 border border-[#FAF8F4]/30 bg-[#0A140F] px-6 text-[11px] font-semibold tracking-[0.14em] text-[#FAF8F4] uppercase transition-colors hover:bg-[#1A3325]"
-                >
-                  Submit
-                </button>
+              <form onSubmit={handleSubscribe} className="mt-5">
+                <div className="flex">
+                  <label className="sr-only" htmlFor="newsletter-email">
+                    Enter email address
+                  </label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    required
+                    maxLength={254}
+                    autoComplete="email"
+                    disabled={isSubmitting}
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (subscribeError) setSubscribeError(null);
+                    }}
+                    placeholder="ENTER EMAIL ADDRESS"
+                    className="min-h-[44px] flex-1 border border-[#FAF8F4]/30 border-r-0 bg-white px-4 text-xs tracking-[0.06em] text-[#141414] placeholder:text-[#141414]/45 focus:outline-none disabled:opacity-65"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="min-h-[44px] shrink-0 border border-[#FAF8F4]/30 bg-[#0A140F] px-6 text-[11px] font-semibold tracking-[0.14em] text-[#FAF8F4] uppercase transition-colors hover:bg-[#1A3325] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {isSubmitting ? 'Saving…' : 'Submit'}
+                  </button>
+                </div>
+                {subscribeError && (
+                  <p
+                    role="alert"
+                    className="mt-2.5 text-xs leading-relaxed text-[#F2C6B8]"
+                  >
+                    {subscribeError}
+                  </p>
+                )}
               </form>
             )}
 
