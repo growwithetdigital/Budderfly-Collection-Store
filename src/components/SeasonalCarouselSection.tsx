@@ -1,5 +1,4 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion } from 'motion/react';
 import { useRef } from 'react';
 import { SEASONAL_CAROUSEL } from '../data/catalog';
 import { CategoryFilter } from '../types/store';
@@ -64,13 +63,9 @@ export function SeasonalCarouselSection({
         ref={railRef}
         className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-10 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible"
       >
-        {SEASONAL_CAROUSEL.map((tile, idx) => (
-          <motion.article
+        {SEASONAL_CAROUSEL.map((tile) => (
+          <article
             key={tile.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="group relative aspect-[3/4] w-[80vw] shrink-0 snap-start overflow-hidden bg-[#141414] sm:w-[44vw] lg:w-auto"
           >
             <button
@@ -80,6 +75,7 @@ export function SeasonalCarouselSection({
               className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
             >
               <ResilientImage
+                className="absolute inset-0"
                 src={tile.image.src}
                 srcSm={tile.image.srcSm}
                 sizes="(max-width: 640px) 80vw, (max-width: 1024px) 44vw, 20vw"
@@ -112,7 +108,7 @@ export function SeasonalCarouselSection({
                 {tile.cta}
               </button>
             </div>
-          </motion.article>
+          </article>
         ))}
       </div>
     </section>
