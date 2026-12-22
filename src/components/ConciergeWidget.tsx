@@ -9,7 +9,8 @@ import type {
   ConciergeResponsePayload,
   ConciergeSuggestedAction,
 } from '../types/concierge';
-import type { CategoryFilter, Product } from '../types/store';
+import { formatProductPrice, type CategoryFilter, type Product } from '../types/store';
+import { trackEtsyClick } from '../utils/analytics';
 import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
 
@@ -43,13 +44,13 @@ function defaultActionLabel(action: ConciergeSuggestedAction): string {
     case 'section': {
       const names: Record<CategoryFilter, string> = {
         all: 'Browse Collection',
-        'launch-harvest': 'Flagship Editions',
         tees: 'Shop Tees',
-        'polos-hats': 'Polos & Hats',
-        fleece: 'Shop Fleece',
-        wildlife: 'Wildlife Series',
-        'elephant-shop': 'The Elephant Shop',
-        sets: 'Curated Sets',
+        'hoodies-fleece': 'Hoodies & Fleece',
+        'polo-knitwear': 'Polo & Knitwear',
+        headwear: 'Shop Headwear',
+        jackets: 'Shop Jackets',
+        home: 'Budderfly at Home',
+        accessories: 'Shop Accessories',
       };
       return action.category ? names[action.category] : 'Browse Collection';
     }
@@ -373,7 +374,7 @@ export function ConciergeWidget({
                 <button
                   type="button"
                   onClick={handleClose}
-                  aria-label="Close Atelier Concierge"
+                  aria-label="Close Budderfly Concierge"
                   className="cursor-pointer rounded-full p-1.5 text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C5A567]"
                 >
                   <X className="h-4 w-4" />
@@ -446,7 +447,7 @@ export function ConciergeWidget({
                                   {product.name}
                                 </p>
                                 <p className="text-[11px] text-[#5B5B56]">
-                                  ${product.price} · {product.categoryLabel}
+                                  {formatProductPrice(product)} · {product.categoryLabel}
                                 </p>
                               </button>
                               <div className="mt-1.5 flex items-center gap-2">
@@ -454,6 +455,7 @@ export function ConciergeWidget({
                                   href={getProductEtsyUrl(product)}
                                   target="_blank"
                                   rel="noopener noreferrer"
+                                  onClick={() => trackEtsyClick(product.slug, product.price)}
                                   className="inline-flex items-center gap-1 border border-[#C5A567]/70 bg-[#102017] px-2.5 py-1 text-[10px] font-medium tracking-[0.12em] text-[#F5EFE2] uppercase transition-colors hover:bg-[#193324] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C5A567]"
                                 >
                                   Buy on Etsy
@@ -569,7 +571,7 @@ export function ConciergeWidget({
             >
               <div className="flex items-center gap-2 border border-[#102017]/20 bg-[#FAF8F4] px-3 py-1.5 focus-within:border-[#102017]">
                 <label htmlFor="concierge-input" className="sr-only">
-                  Ask the Atelier Concierge
+                  Ask the Budderfly Concierge
                 </label>
                 <input
                   ref={inputRef}

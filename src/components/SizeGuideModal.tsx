@@ -1,7 +1,7 @@
 import { Droplets, Ruler, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { STORE_CONFIG } from '../config/storeConfig';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { BotanicalMark } from './BotanicalMark';
 
@@ -129,8 +129,8 @@ export function SizeGuideModal({
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Garment category">
               {(
                 [
-                  { id: 'tops', label: 'Tees & Polos' },
-                  { id: 'fleece', label: 'Heavyweight Fleece' },
+                  { id: 'tops', label: 'Tees, Polos & Knits' },
+                  { id: 'fleece', label: 'Hoodies & Jackets' },
                   { id: 'headwear', label: 'Headwear & Care' },
                 ] as const
               ).map((tab) => {
@@ -185,7 +185,7 @@ export function SizeGuideModal({
                   <p className="mt-2 font-serif text-xl text-[#141414]">Adjustable One Size</p>
                   <p className="mt-2 text-xs leading-relaxed text-[#141414]/75">
                     Low-to-mid profile brushed twill crown with rear strap adjuster fitting most
-                    head circumferences from 21.5&quot; to 24&quot; (54.5–61 cm).
+                    head sizes from 21.5&quot; to 24&quot; (54.5–61 cm).
                   </p>
                 </div>
 
@@ -195,8 +195,8 @@ export function SizeGuideModal({
                   </p>
                   <p className="mt-2 font-serif text-xl text-[#141414]">Flexible Rib Knit</p>
                   <p className="mt-2 text-xs leading-relaxed text-[#141414]/75">
-                    Structured turn-up cuff designed to recover cleanly after wear; fits 21&quot;
-                    to 24.5&quot; (53–62 cm) comfortably without losing crown tension.
+                    Turn-up cuff that holds its shape after wear. Note: the Organic Leaf Beanie
+                    runs snug/small — keep that in mind if you prefer a looser fit.
                   </p>
                 </div>
               </div>
@@ -246,12 +246,12 @@ export function SizeGuideModal({
 
                 <div className="border border-[#102017]/10 bg-white p-4">
                   <p className="font-semibold text-[#141414]">
-                    {activeTab === 'fleece' ? 'Heavyweight Fleece Fit' : 'Organic Tee & Polo Fit'}
+                    {activeTab === 'fleece' ? 'Hoodies, Fleece & Jackets Fit' : 'Tees, Polos & Knitwear Fit'}
                   </p>
                   <p className="mt-1">
                     {activeTab === 'fleece'
-                      ? 'Cut with relaxed dropped shoulders so 480 GSM brushed fleece layers smoothly over tees and under tailored wool coats. Size down for a closer torso.'
-                      : 'Tailored through the chest and sleeve with structured collar tension to sit cleanly under blazers or worn solo. Size up for an easier studio drape.'}
+                      ? `Unisex classic male-driven cut that layers easily over a tee. ${SITE_CONFIG.betweenSizesNote}`
+                      : `Classic fit across tees, polos, quarter-zips, and knitwear (knits are a soft 55/45 cotton-poly blend, not wool). ${SITE_CONFIG.betweenSizesNote}`}
                   </p>
                 </div>
               </div>
@@ -264,25 +264,23 @@ export function SizeGuideModal({
               <Droplets className="mt-0.5 h-4 w-4 shrink-0 text-[#1B4332]" aria-hidden="true" />
               <div className="space-y-2">
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-[#102017] uppercase">
-                  Organic Textile Care &amp; Longevity
+                  Garment Care
                 </p>
                 <p className="text-xs leading-relaxed text-[#141414]/75">
-                  {STORE_CONFIG.philosophy.ecoFashion}
+                  Every piece is made to order. We tell you exactly what each piece is made of right on its listing page. Take care of it and it will hold up for years.
                 </p>
                 <ul className="grid grid-cols-1 gap-1.5 pt-1 text-xs text-[#141414]/80 sm:grid-cols-2">
                   <li>· Wash cold inside-out with mild detergent</li>
-                  <li>· Line dry flat to protect drape and embroidery</li>
-                  <li>· Avoid chlorine bleach and high-heat tumbling</li>
-                  <li>· Steam lightly on reverse away from graphic prints</li>
+                  <li>· Hang or lay flat to dry to protect shape and embroidery</li>
+                  <li>· Skip bleach and high heat</li>
+                  <li>· Steam lightly on the reverse side away from prints</li>
                 </ul>
               </div>
             </div>
           </div>
 
           <p className="border-t border-[#102017]/10 pt-4 text-[11px] leading-relaxed text-[#141414]/60">
-            Measurements are general studio guidance across Budderfly Collection silhouettes. Confirm
-            exact garment dimensions, available sizes, and colorways directly on each individual
-            Etsy listing before ordering.
+            Measurements are general guidance across Budderfly Collection pieces. Check exact dimensions, sizes, and colors directly on each Etsy listing before ordering.
           </p>
         </div>
       </motion.div>

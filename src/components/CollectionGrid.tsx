@@ -1,8 +1,15 @@
 import { ArrowLeft, ExternalLink, Heart, Search, SlidersHorizontal } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
+import { CATEGORY_DEFINITIONS } from '../data/catalog';
 import { getProductEtsyUrl } from '../data/etsyLinks';
-import { CategoryFilter, Product, SortOption } from '../types/store';
+import {
+  formatProductPrice,
+  type CategoryFilter,
+  type Product,
+  type SortOption,
+} from '../types/store';
+import { trackEtsyClick } from '../utils/analytics';
 import { MotionCard3D } from './MotionCard3D';
 import { ResilientImage } from './ResilientImage';
 
@@ -22,52 +29,6 @@ interface CollectionGridProps {
   onReturnHome: () => void;
 }
 
-const CATEGORIES: Array<{ id: CategoryFilter; label: string }> = [
-  { id: 'all', label: 'All Pieces' },
-  { id: 'launch-harvest', label: 'Signature Collection' },
-  { id: 'tees', label: 'T-Shirts' },
-  { id: 'polos-hats', label: 'Polos & Hats' },
-  { id: 'elephant-shop', label: 'The Elephant Shop' },
-  { id: 'wildlife', label: 'Wildlife Preservation' },
-  { id: 'fleece', label: 'Hoodies & Sweatshirts' },
-  { id: 'sets', label: 'Atelier Sets' },
-];
-
-const SECTION_HEADLINES: Record<CategoryFilter, { eyebrow: string; title: string }> = {
-  all: {
-    eyebrow: 'Budderfly Collection · Complete Lineup',
-    title: 'All Signature Silhouettes',
-  },
-  'launch-harvest': {
-    eyebrow: 'Budderfly Collection · Flagship Editions',
-    title: 'Signature Collection Editions',
-  },
-  tees: {
-    eyebrow: 'Budderfly Collection · Signature Jersey',
-    title: 'Tailored Organic Cotton Tees',
-  },
-  'polos-hats': {
-    eyebrow: 'Budderfly Collection · Veranda & Club',
-    title: 'Embroidered Polos & Botanical Headwear',
-  },
-  'elephant-shop': {
-    eyebrow: 'Budderfly Collection · Mascot Capsule',
-    title: 'The Elephant Shop',
-  },
-  wildlife: {
-    eyebrow: '100% Organic Cotton · Habitat Stewardship',
-    title: 'Wildlife Preservation Series',
-  },
-  fleece: {
-    eyebrow: 'Budderfly Collection · Heavyweight Fleece',
-    title: 'Brushed Organic Hoodies',
-  },
-  sets: {
-    eyebrow: 'Budderfly Collection · Studio Editions',
-    title: 'Atelier Matched Lounge Sets',
-  },
-};
-
 export function CollectionGrid({
   products,
   activeCategory,
@@ -85,19 +46,14 @@ export function CollectionGrid({
 }: CollectionGridProps) {
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    const list = products.filter((p) => {
-      const matchesCat =
-        activeCategory === 'all' ||
-        (activeCategory === 'launch-harvest' && Boolean(p.isLaunchHarvest)) ||
-        p.category === activeCategory ||
-        (activeCategory === 'elephant-shop' &&
-          (p.category === 'elephant-shop' || p.id === 'plant-manager-tee' || p.id === 'budderfly-crest-polo'));
+    const list = products.filter((item) => {
+      const matchesCat = activeCategory === 'all' || item.category === activeCategory;
       const matchesQuery =
         !query ||
-        p.name.toLowerCase().includes(query) ||
-        p.subtitle.toLowerCase().includes(query) ||
-        p.categoryLabel.toLowerCase().includes(query) ||
-        p.description.toLowerCase().includes(query);
+        item.name.toLowerCase().includes(query) ||
+        item.subtitle.toLowerCase().includes(query) ||
+        item.categoryLabel.toLowerCase().includes(query) ||
+        item.description.toLowerCase().includes(query);
       return matchesCat && matchesQuery;
     });
 
@@ -107,73 +63,65 @@ export function CollectionGrid({
     if (sortBy === 'price-desc') {
       return [...list].sort((a, b) => b.price - a.price);
     }
-    return list;
+    // Featured order: inaugural core first, then catalog order
+    return [...list].sort((a, b) => Number(Boolean(b.isInauguralCore)) - Number(Boolean(a.isInauguralCore)));
   }, [products, activeCategory, searchQuery, sortBy]);
 
-  const headingMeta = SECTION_HEADLINES[activeCategory] || SECTION_HEADLINES.all;
+  const headingMeta =
+    CATEGORY_DEFINITIONS.find((cat) => cat.id === activeCategory) || CATEGORY_DEFINITIONS[0];
 
   return (
-    <section
-      id="collection"
-      className="bg-white pb-16 sm:pb-24"
-    >
-      {/* Top Breadcrumb Return Bar */}
+    <section id="collection" className="bg-white pb-16 sm:pb-24">
       <div className="border-b border-black/10 bg-[#F7F6F2]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-10">
           <button
             type="button"
             onClick={onReturnHome}
-            className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.15em] text-[#141414] uppercase transition-colors hover:text-[#9A7B3E]"
+            className="inline-flex min-h-[44px] items-center gap-2 text-[11px] font-medium tracking-[0.15em] text-[#141414] uppercase transition-colors hover:text-[#9A7B3E] cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Return to Campaign Home</span>
+            <span>Back to Home</span>
           </button>
 
           <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
               onClick={onOpenSizeGuide}
-              className="inline-flex cursor-pointer items-center gap-1.5 border-b border-[#141414]/35 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#141414]/80 uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border-b border-[#141414]/35 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#141414]/80 uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
             >
               <span>Size Guide</span>
             </button>
             <button
               type="button"
               onClick={onOpenQuiz}
-              className="inline-flex cursor-pointer items-center gap-1.5 border-b border-[#102017]/50 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border-b border-[#102017]/50 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
             >
-              <span>Need Help Choosing? Take Gift Quiz</span>
+              <span>Take the Gift Quiz</span>
             </button>
           </div>
         </div>
       </div>
 
       <div className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-10 sm:pt-14">
-        {/* Editorial Heading & Minimalist Filter Bar */}
         <div className="border-b border-black/10 pb-6">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <p className="text-[10px] font-medium tracking-[0.22em] text-[#9A7B3E] uppercase">
-                {headingMeta.eyebrow} · {filteredProducts.length} Pieces
+                Budderfly Collection · {filteredProducts.length}{' '}
+                {filteredProducts.length === 1 ? 'Piece' : 'Pieces'}
               </p>
               <h1
                 className="mt-2 font-serif text-3xl font-light tracking-[-0.01em] text-[#141414] sm:text-5xl"
                 style={{ textWrap: 'balance' }}
               >
-                {headingMeta.title}
+                {headingMeta.headline}
               </h1>
-              {activeCategory === 'wildlife' && (
-                <p className="mt-2 max-w-2xl text-sm text-[#1B4332]">
-                  Every Wildlife Preservation garment is sewn from 100% organic cotton, with
-                  proceeds supporting wildlife conservation.
-                </p>
-              )}
+              <p className="mt-2 max-w-2xl text-sm text-[#4a4a4a]">{headingMeta.description}</p>
             </div>
 
-            {/* Minimalist Search & Sort */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
               <label className="relative flex-1 sm:w-52">
-                <span className="sr-only">Search garments</span>
+                <span className="sr-only">Search pieces</span>
                 <Search
                   className="pointer-events-none absolute top-1/2 left-0 h-3.5 w-3.5 -translate-y-1/2 text-[#141414]/45"
                   aria-hidden="true"
@@ -182,13 +130,13 @@ export function CollectionGrid({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Search section..."
-                  className="min-h-[40px] w-full border-b border-black/20 bg-transparent pr-2 pl-6 text-xs text-[#141414] placeholder:text-[#141414]/45 focus:border-[#141414] focus:outline-none"
+                  placeholder="Search pieces..."
+                  className="min-h-[44px] w-full border-b border-black/20 bg-transparent pr-2 pl-6 text-xs text-[#141414] placeholder:text-[#141414]/45 focus:border-[#141414] focus:outline-none"
                 />
               </label>
 
               <label className="relative flex items-center">
-                <span className="sr-only">Sort garments</span>
+                <span className="sr-only">Sort pieces</span>
                 <SlidersHorizontal
                   className="pointer-events-none absolute left-0 h-3.5 w-3.5 text-[#141414]/55"
                   aria-hidden="true"
@@ -196,9 +144,9 @@ export function CollectionGrid({
                 <select
                   value={sortBy}
                   onChange={(e) => onSortChange(e.target.value as SortOption)}
-                  className="min-h-[40px] w-full appearance-none border-b border-black/20 bg-transparent pr-4 pl-6 text-xs font-medium text-[#141414] focus:border-[#141414] focus:outline-none sm:w-auto"
+                  className="min-h-[44px] w-full appearance-none border-b border-black/20 bg-transparent pr-4 pl-6 text-xs font-medium text-[#141414] focus:border-[#141414] focus:outline-none sm:w-auto"
                 >
-                  <option value="curated">Recommended Order</option>
+                  <option value="featured">Featured Order</option>
                   <option value="price-asc">Price: Low to High</option>
                   <option value="price-desc">Price: High to Low</option>
                 </select>
@@ -206,14 +154,13 @@ export function CollectionGrid({
             </div>
           </div>
 
-          {/* Category Tabs */}
           <div className="mt-6 flex items-center justify-between gap-4 border-t border-black/8 pt-4">
             <div
               role="tablist"
               aria-label="Filter collection by category"
               className="no-scrollbar flex w-full flex-nowrap items-center gap-x-5 gap-y-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
             >
-              {CATEGORIES.map((cat) => {
+              {CATEGORY_DEFINITIONS.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (
                   <button
@@ -222,7 +169,7 @@ export function CollectionGrid({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onCategoryChange(cat.id)}
-                    className={`min-h-[36px] shrink-0 whitespace-nowrap border-b pb-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102017] ${
+                    className={`min-h-[44px] shrink-0 whitespace-nowrap border-b pb-1 text-[11px] font-medium tracking-[0.13em] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102017] cursor-pointer ${
                       isActive
                         ? 'border-[#141414] text-[#141414]'
                         : 'border-transparent text-[#141414]/55 hover:border-[#141414]/40 hover:text-[#141414]'
@@ -236,11 +183,10 @@ export function CollectionGrid({
           </div>
         </div>
 
-        {/* Empty State */}
         {filteredProducts.length === 0 ? (
           <div className="my-16 border border-black/10 bg-[#F8F7F4] px-6 py-16 text-center">
             <p className="font-serif text-2xl font-light text-[#141414]">
-              No garments match your current filter.
+              No pieces match that search yet.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <button
@@ -249,7 +195,7 @@ export function CollectionGrid({
                   onCategoryChange('all');
                   onSearchChange('');
                 }}
-                className="inline-flex min-h-[42px] items-center bg-[#102017] px-6 py-2.5 text-[11px] font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1A3325]"
+                className="inline-flex min-h-[44px] items-center bg-[#102017] px-6 py-2.5 text-[11px] font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1A3325] cursor-pointer"
               >
                 View All Pieces
               </button>
@@ -261,16 +207,17 @@ export function CollectionGrid({
               const primaryImage = product.images[0];
               const isWishlisted = wishlist.includes(product.id);
               const etsyUrl = getProductEtsyUrl(product);
+              const priceLabel = formatProductPrice(product);
 
               return (
                 <motion.article
                   key={product.id}
-                  initial={index < 3 ? false : { opacity: 0, y: 24 }}
+                  initial={index < 3 ? false : { opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{
-                    duration: 0.5,
-                    delay: Math.min((index % 3) * 0.06, 0.16),
+                    duration: 0.45,
+                    delay: Math.min((index % 3) * 0.05, 0.14),
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   className="group flex flex-col justify-between"
@@ -281,7 +228,7 @@ export function CollectionGrid({
                         <button
                           type="button"
                           onClick={() => onSelectProduct(product)}
-                          className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
+                          className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017] cursor-pointer"
                           aria-label={`View details for ${product.name}`}
                         >
                           <ResilientImage
@@ -302,9 +249,9 @@ export function CollectionGrid({
                           aria-label={
                             isWishlisted
                               ? `Remove ${product.name} from saved pieces`
-                              : `Save ${product.name} to wishlist`
+                              : `Save ${product.name}`
                           }
-                          className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center bg-white/85 text-[#141414] backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
+                          className="absolute top-3.5 right-3.5 flex h-11 w-11 items-center justify-center bg-white/85 text-[#141414] backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017] cursor-pointer"
                         >
                           <Heart
                             className={`h-4 w-4 stroke-[1.5] ${
@@ -313,19 +260,20 @@ export function CollectionGrid({
                           />
                         </button>
 
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 grid-cols-2 divide-x divide-black/10 border-t border-black/10 bg-white/92 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 lg:grid">
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 grid-cols-2 divide-x divide-black/10 border-t border-black/10 bg-white/95 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 lg:grid">
                           <button
                             type="button"
                             onClick={() => onSelectProduct(product)}
-                            className="min-h-[42px] px-3 py-2 text-[10px] font-medium tracking-[0.16em] text-[#141414] uppercase transition-colors hover:bg-[#F5F4F0]"
+                            className="min-h-[44px] px-3 py-2 text-[10px] font-medium tracking-[0.14em] text-[#141414] uppercase transition-colors hover:bg-[#F5F4F0] cursor-pointer"
                           >
-                            Quick View
+                            Details
                           </button>
                           <a
                             href={etsyUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 bg-[#102017] px-3 py-2 text-[10px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+                            onClick={() => trackEtsyClick(product.slug, product.price)}
+                            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 bg-[#102017] px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527]"
                           >
                             <span>Buy on Etsy</span>
                             <ExternalLink className="h-3 w-3 text-[#E9D19C]" aria-hidden="true" />
@@ -349,22 +297,22 @@ export function CollectionGrid({
                         <button
                           type="button"
                           onClick={() => onSelectProduct(product)}
-                          className="text-left font-serif text-[21px] leading-snug font-normal text-[#141414] transition-colors hover:text-[#102017]"
+                          className="text-left font-serif text-[21px] leading-snug font-normal text-[#141414] transition-colors hover:text-[#102017] cursor-pointer"
                         >
                           {product.name}
                         </button>
-                        <span className="shrink-0 text-[14px] font-normal text-[#141414] tabular-nums">
-                          ${product.price.toFixed(2)}
+                        <span className="shrink-0 text-[13px] font-medium text-[#141414] tabular-nums">
+                          {priceLabel}
                         </span>
                       </div>
 
-                      <p className="mt-1 text-xs text-[#141414]/60">{product.subtitle}</p>
+                      <p className="mt-1 text-xs text-[#141414]/65">{product.subtitle}</p>
                     </div>
                   </div>
 
                   <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-black/8 pt-3">
                     <div className="flex items-center gap-1.5">
-                      {product.colors.map((color) => (
+                      {product.colors.slice(0, 5).map((color) => (
                         <span
                           key={color.name}
                           title={color.name}
@@ -372,9 +320,9 @@ export function CollectionGrid({
                           style={{ backgroundColor: color.hex }}
                         />
                       ))}
-                      <span className="ml-1 truncate text-[11px] text-[#141414]/55">
+                      <span className="ml-1 truncate text-[11px] text-[#141414]/60">
                         {product.colors.length > 1
-                          ? `${product.colors[0].name} +${product.colors.length - 1}`
+                          ? `${product.colors.length} colors`
                           : product.colors[0].name}
                       </span>
                     </div>
@@ -383,7 +331,7 @@ export function CollectionGrid({
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="border-b border-[#141414]/35 pb-0.5 text-[10px] font-medium tracking-[0.15em] text-[#141414] uppercase transition-transform duration-150 hover:translate-x-0.5 hover:border-[#141414]"
+                        className="min-h-[36px] border-b border-[#141414]/35 pb-0.5 text-[10px] font-medium tracking-[0.14em] text-[#141414] uppercase transition-colors hover:border-[#141414] cursor-pointer"
                       >
                         Details
                       </button>
@@ -391,7 +339,8 @@ export function CollectionGrid({
                         href={etsyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 border-b border-[#C5A567] pb-0.5 text-[10px] font-semibold tracking-[0.15em] text-[#102017] uppercase transition-all duration-150 hover:translate-x-0.5 hover:text-[#9A7B3E]"
+                        onClick={() => trackEtsyClick(product.slug, product.price)}
+                        className="inline-flex min-h-[36px] items-center gap-1 border-b border-[#C5A567] pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:text-[#9A7B3E]"
                       >
                         <span>Buy on Etsy</span>
                         <ExternalLink className="h-2.5 w-2.5 text-[#9A7B3E]" aria-hidden="true" />

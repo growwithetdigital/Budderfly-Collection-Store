@@ -1,19 +1,18 @@
 import { motion } from 'motion/react';
-import { CategoryFilter } from '../types/store';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { ResilientImage } from './ResilientImage';
 
 interface SeasonalAndGiftGuideSectionProps {
-  onSelectCollection: (category: CategoryFilter) => void;
+  onOpenGiftGuide: () => void;
   onOpenQuiz: () => void;
 }
 
 export function SeasonalAndGiftGuideSection({
-  onSelectCollection,
+  onOpenGiftGuide,
   onOpenQuiz,
 }: SeasonalAndGiftGuideSectionProps) {
   return (
     <section className="section-lazy bg-white pb-3">
-      {/* Full-Bleed The Gift Guide Banner: Uncropped 16:9 Frame on Mobile, Full-Bleed Overlay on Desktop */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -24,19 +23,19 @@ export function SeasonalAndGiftGuideSection({
         <div className="relative aspect-[16/9] w-full overflow-hidden sm:h-full">
           <button
             type="button"
-            onClick={() => onSelectCollection('all')}
-            aria-label="Explore The Gift Guide"
-            className="block h-full w-full text-left"
+            onClick={onOpenGiftGuide}
+            aria-label="Open the Budderfly Collection Gift Guide"
+            className="block h-full w-full text-left cursor-pointer"
           >
             <ResilientImage
               src="/assets/optimized/gift-guide-hat-lg.webp"
               srcSm="/assets/optimized/gift-guide-hat-sm.webp"
               srcSetWidths={[800, 1376]}
               sizes="100vw"
-              alt="Young male model outdoors wearing the off-white and olive Budderfly Collection embroidered cap with delicate green crest, white Support Your Local Farmers tee, and olive herringbone overshirt"
+              alt="Male model outdoors wearing cream and olive Embroidered Leaf Dad Hat with white Support Your Local Farmers Tee"
               focalPosition="62% 20%"
               hoverZoom
-              title="The Gift Guide"
+              title="Gift Guide"
             />
           </button>
 
@@ -52,26 +51,27 @@ export function SeasonalAndGiftGuideSection({
               Budderfly Collection
             </p>
             <h2 className="mt-1.5 font-serif text-3xl font-light text-white sm:mt-2 sm:text-5xl lg:text-6xl">
-              The Gift Guide
+              Gift Guide
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-white/85 sm:text-sm">
-              A curated selection of timeless organic cotton gifts and wildlife preservation pieces
+            <p className="mt-2 text-xs leading-relaxed text-white/90 sm:text-sm">
+              Under $50, under $100, and ready-made sets for hosts, plant people, and good homes.{' '}
+              {SITE_CONFIG.giftGuideShippingLine}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-7 sm:pointer-events-auto">
               <button
                 type="button"
-                onClick={() => onSelectCollection('all')}
-                className="min-h-[34px] border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
+                onClick={onOpenGiftGuide}
+                className="min-h-[40px] border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75 cursor-pointer"
               >
-                Explore Now
+                Open Gift Guide
               </button>
               <button
                 type="button"
                 onClick={onOpenQuiz}
-                className="min-h-[34px] border-b border-white/85 pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
+                className="min-h-[40px] border-b border-white/85 pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75 cursor-pointer"
               >
-                Gift Quiz
+                Take Gift Quiz
               </button>
             </div>
           </div>

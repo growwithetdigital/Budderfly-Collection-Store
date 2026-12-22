@@ -134,14 +134,11 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
               Thank you, {contactName}.
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-[#141414]/75">
-              Our founder-led studio team has recorded your{' '}
-              {partnerType === 'corporate'
-                ? 'corporate executive gifting'
-                : 'independent boutique stockist'}{' '}
-              request for <strong className="font-medium text-[#141414]">{organization}</strong> (
-              {estimatedUnits}). A tailored line sheet and studio schedule will be sent to{' '}
-              <strong className="font-medium text-[#141414]">{email}</strong> within one business
-              day.
+              We logged your{' '}
+              {partnerType === 'corporate' ? 'group & team gifting' : 'shop wholesale'} request for{' '}
+              <strong className="font-medium text-[#141414]">{organization}</strong> (
+              {estimatedUnits}). We will follow up with a line sheet and timeline at{' '}
+              <strong className="font-medium text-[#141414]">{email}</strong>.
             </p>
             <button
               type="button"
@@ -154,8 +151,7 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-6">
             <p className="text-sm leading-relaxed text-[#141414]/75">
-              Whether outfitting a Fortune 500 leadership retreat or curating a neighborhood retail
-              rack, every allocation is tailored in small batches from organic cotton fibers.
+              Need group gifts for a team, event, or client list — or want to stock Budderfly Collection in your shop? Send a quick note below and we will get right back to you.
             </p>
 
             {/* Track Selector */}
@@ -172,10 +168,10 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
                 <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#102017]" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold tracking-[0.08em] text-[#141414] uppercase">
-                    Corporate &amp; Executive Gifting
+                    Group &amp; Team Gifting
                   </p>
                   <p className="mt-1 text-xs text-[#141414]/65">
-                    Custom gift kits, brand events &amp; Fortune 500 team allocations.
+                    Custom gift sets for teams, events, and client appreciation.
                   </p>
                 </div>
               </button>
@@ -192,10 +188,10 @@ export function PartnershipModal({ isOpen, onClose }: PartnershipModalProps) {
                 <Store className="mt-0.5 h-4 w-4 shrink-0 text-[#102017]" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold tracking-[0.08em] text-[#141414] uppercase">
-                    Independent Shop &amp; Boutique
+                    Independent Shop
                   </p>
                   <p className="mt-1 text-xs text-[#141414]/65">
-                    Low-minimum capsule assortments tailored for neighborhood storefronts.
+                    Small-batch runs for independent retail shops.
                   </p>
                 </div>
               </button>

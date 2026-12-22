@@ -1,24 +1,35 @@
 # Budderfly Collection — Homegrown Couture
 
-> Founded in 2020 by Eric Thomas, Budderfly Collection creates small-batch tailored organic cotton apparel, heavyweight fleece, embroidered headwear, and Wildlife Sanctuary editions built with restraint over loud logos.
+> Budderfly Collection is a Black-owned fashion and home brand founded in 2020 by Eric Thomas. Based in Playa del Rey, California (service area only). Everything is made to order, and checkout happens securely on Etsy.
 
-## Brand Overview
-- **Brand Name:** Budderfly Collection
-- **Tagline:** Homegrown Couture for the Modern Cultivator & Connoisseur
-- **Founder / Owner:** Eric Thomas
-- **Sensibility:** The Conscious Leaf — calm confidence, natural organic fibers, lower-impact craft, and office-to-weekend versatility
-- **Fulfillment:** Preview colorways, sizing, and textile specs on this site, then select **Buy on Etsy** on any listing to complete checkout safely on Etsy
-- **Shipping:** Free Shipping on Orders Over $200
+"Rooted in nature. Inspired by sustainability. Committed to a better relationship with our planet."
 
-## Current Catalog (17 Pieces)
-- **Signature Tailored Tees ($30):** Plant Manager Tailored Tee (BC-TE-001), Plant Based Organic Tee (BC-TE-009), Homegrown Couture Crest Tee (BC-TE-010), Support Your Local Farmers Tee (BC-TE-015)
-- **Embroidered Polo ($65):** Budderfly Crest Embroidered Polo (BC-PL-002)
-- **Headwear ($35):** Botanical Crest Cap & Snapback (BC-HT-003), Plant Manager Embroidered Knit Beanie (BC-HT-011)
-- **Heavyweight Hoodies ($75):** Budderfly Cursive Heritage Hoodie (BC-FL-008), Organic Botanical Script Hoodie (BC-FL-017), Espresso Crest Heavyweight Hoodie (BC-FL-012), The Love Botanical Hoodie (BC-FL-016)
-- **The Elephant Shop ($30):** Elephant Ambassador Blazer Tee (BC-ES-013)
-- **Wildlife Sanctuary Series (100% Organic Cotton):** Sanctuary Elephant Organic Tee ($30, BC-WL-004), Sanctuary Elephant Organic Hoodie ($75, BC-WL-005), Nocturne Panther Sanctuary Hoodie ($75, BC-WL-006), Chimpanzee Sanctuary Organic Tee ($30, BC-WL-007)
-- **Atelier Set ($85):** The 4:20 Atelier Timepiece Set (BC-ST-014)
-
-## Wholesale & Social
+## Brand Facts
+- **Name:** Budderfly Collection
+- **Tagline:** Homegrown Couture
+- **Founder:** Eric Thomas
+- **Location:** Playa del Rey, California (service area only — no public street address)
+- **Shipping:** Free U.S. shipping on orders $200+. Under $200, and for international orders, shipping is calculated at checkout on Etsy.
+- **Checkout:** Browse colors, sizes, and exact materials here, then click **Buy on Etsy** to complete checkout securely on Etsy.
+- **Sizing:** Unisex, classic male-driven cut. Between sizes? Size up for a relaxed fit. The Organic Leaf Beanie runs snug/small. Knitwear is a 55/45 cotton-poly blend, not wool.
+- **Newsletter:** The Collector’s Dispatch — sent every two weeks with early access to new drops. No spam, no discount codes.
 - **Social:** @budderflycollection_ (Instagram, TikTok, YouTube, X, Pinterest, Facebook)
-- **B2B & Retail:** Corporate & executive gifting and independent boutique allocations available via the Wholesale & Corporate desk
+
+## Categories (68 Pieces Total)
+- **Tees** (`/tees`) — 16 everyday cotton, embroidered, and organic leaf tees ($39.13–$51.99)
+- **Hoodies & Fleece** (`/hoodies-fleece`) — 16 hoodies, crewnecks, zip-ups, and organic joggers ($53.66–$99.99)
+- **Polo & Knitwear** (`/polo-knitwear`) — 5 polos, quarter-zips, sweaters, cardigans, and vests ($69.99–$119.99)
+- **Headwear** (`/headwear`) — 7 dad hats, organic caps, beanies, bucket hats, snapbacks, and truckers ($39.99–$49.99)
+- **Jackets** (`/jackets`) — 3 work jackets, sherpa jackets, and sherpa vests ($129.99–$149.99)
+- **Budderfly at Home** (`/home`) — 12 pillows, throws, tapestries, framed art, candles, aprons, tea towels, mugs, and coasters ($22.99–$74.99)
+- **Accessories** (`/accessories`) — 9 totes, journals, socks, scarves, swim trunks, and a knitted pet sweater ($24.99–$79.99)
+
+## Key Pages
+- `/` — Home, Hero Campaign, and the 8 Inaugural Core pieces
+- `/gift-guide` — Gift Guide (Under $50, Under $100, Over $100, Shop by Person, Ready-Made Sets)
+- `/about` — About Eric Thomas, brand story, and House Journal
+- `/faq` — Shipping, Etsy checkout, made-to-order timing, sizing, and material honesty
+
+## Wholesale & Group Gifts
+- Group gifting and independent shop inquiries can be sent through the Wholesale & Group Gifting form in the footer.
+- Support: concierge@budderflycollection.com

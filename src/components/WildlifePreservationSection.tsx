@@ -23,8 +23,8 @@ export function WildlifePreservationSection({
         <div className="relative aspect-[16/9] w-full overflow-hidden sm:h-full">
           <button
             type="button"
-            onClick={() => onOpenSection('wildlife')}
-            aria-label="Enter The Wildlife Sanctuary Series to explore African Elephant, Black Panther, and Chimpanzee designs"
+            onClick={() => onOpenSection('hoodies-fleece')}
+            aria-label="Shop Sanctuary Hoodies in Hoodies & Fleece"
             className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ResilientImage
@@ -66,10 +66,10 @@ export function WildlifePreservationSection({
             <div className="mt-5 flex flex-wrap items-center gap-6 sm:pointer-events-auto">
               <button
                 type="button"
-                onClick={() => onOpenSection('wildlife')}
-                className="min-h-[34px] border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
+                onClick={() => onOpenSection('hoodies-fleece')}
+                className="min-h-[40px] border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75 cursor-pointer"
               >
-                Explore Sanctuary Animal Designs
+                Shop Sanctuary Hoodies
               </button>
             </div>
           </div>

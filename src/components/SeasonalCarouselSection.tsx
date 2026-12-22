@@ -32,12 +32,12 @@ export function SeasonalCarouselSection({
           className="font-serif text-xl font-normal tracking-[-0.01em] text-[#141414] sm:text-2xl"
           style={{ textWrap: 'balance' }}
         >
-          Explore signature collections, iconic accessories, and more
+          Jackets, knitwear, home goods, and everyday accessories
         </h2>
 
         <div
           className="inline-flex shrink-0 items-center border border-black/15 bg-[#EFECE6]"
-          aria-label="Scroll curated collections"
+          aria-label="Scroll featured categories"
         >
           <button
             type="button"

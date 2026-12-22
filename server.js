@@ -1043,7 +1043,7 @@ async function handleConciergeRequest(body, clientIp) {
 // server.ts
 var __filename = fileURLToPath(import.meta.url);
 var __dirname = path.dirname(__filename);
-var PORT = Number(process.env.PORT) || 3e3;
+var PORT = process.env.NODE_ENV === "production" ? Number(process.env.PORT) || 3e3 : 3e3;
 var HOST = "0.0.0.0";
 async function startServer() {
   const app = express();

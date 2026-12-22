@@ -1,10 +1,12 @@
 import { ArrowRight, ExternalLink, RotateCcw, Send, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { PRODUCTS } from '../data/catalog';
 import { getProductEtsyUrl } from '../data/etsyLinks';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
-import { Product, ToneFamily } from '../types/store';
+import { formatProductPrice, Product, ToneFamily } from '../types/store';
+import { trackEtsyClick } from '../utils/analytics';
 import { BotanicalMark } from './BotanicalMark';
 import { ResilientImage } from './ResilientImage';
 
@@ -14,15 +16,15 @@ interface StyleQuizChatbotProps {
   onSelectProduct: (product: Product) => void;
 }
 
-type RecipientChoice = 'self' | 'gift' | 'corporate';
-type SeasonChoice = 'spring-summer' | 'fall-winter' | 'year-round';
-type TierChoice = 'tee-hat' | 'polo' | 'hoodie' | 'set';
+type RecipientChoice = 'self' | 'gift' | 'group';
+type FeelChoice = 'light' | 'warm' | 'home';
+type BudgetChoice = 'under-50' | '50-100' | 'over-100';
 
 interface QuizAnswers {
   recipient?: RecipientChoice;
-  season?: SeasonChoice;
+  feel?: FeelChoice;
   tone?: ToneFamily;
-  tier?: TierChoice;
+  budget?: BudgetChoice;
 }
 
 interface ChatMessage {
@@ -35,30 +37,34 @@ interface ChatMessage {
 function scoreProduct(product: Product, answers: QuizAnswers): number {
   let score = 0;
 
-  if (answers.season) {
-    if (product.season === answers.season) score += 4;
-    else if (product.season === 'year-round') score += 2;
+  if (answers.feel === 'home') {
+    if (product.category === 'home') score += 6;
+    else if (product.category === 'accessories') score += 2;
+  } else if (answers.feel === 'light') {
+    if (product.category === 'tees' || product.category === 'headwear' || product.category === 'polo-knitwear') {
+      score += 4;
+    }
+    if (product.season === 'spring-summer' || product.season === 'year-round') score += 2;
+  } else if (answers.feel === 'warm') {
+    if (product.category === 'hoodies-fleece' || product.category === 'jackets' || product.category === 'polo-knitwear') {
+      score += 5;
+    }
+    if (product.season === 'fall-winter') score += 2;
   }
 
   if (answers.tone && product.toneFamily === answers.tone) {
     score += 3;
   }
 
-  if (answers.tier === 'tee-hat' && (product.price === 30 || product.price === 35)) {
-    score += 5;
-  } else if (answers.tier === 'polo' && product.price === 65) {
-    score += 6;
-  } else if (answers.tier === 'hoodie' && product.price === 75) {
-    score += 5;
-  } else if (answers.tier === 'set' && product.price === 85) {
-    score += 6;
-  }
+  if (answers.budget === 'under-50' && product.price < 50) score += 6;
+  else if (answers.budget === '50-100' && product.price >= 50 && product.price <= 100) score += 6;
+  else if (answers.budget === 'over-100' && product.price > 100) score += 6;
 
-  if (answers.recipient === 'gift' && product.id === 'botanical-dad-hat') {
+  if (answers.recipient === 'gift' && product.giftGroups && product.giftGroups.length > 0) {
     score += 2;
   }
-  if (answers.recipient === 'corporate' && (product.id === 'budderfly-crest-polo' || product.id === 'plant-manager-tee')) {
-    score += 3;
+  if (answers.recipient === 'group' && (product.isInauguralCore || product.category === 'home')) {
+    score += 2;
   }
 
   return score;
@@ -69,66 +75,76 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
 
   if (q.includes('ship') || q.includes('delivery') || q.includes('free') || q.includes('etsy')) {
     return {
-      text: 'All purchases are fulfilled seamlessly through our official Budderfly Collection Etsy store—with Free Shipping on Orders Over $200 automatically applied on qualifying orders.',
+      text: `${SITE_CONFIG.shippingSummary} ${SITE_CONFIG.trustBlock}`,
     };
   }
 
-  if (q.includes('gift') || q.includes('present') || q.includes('corporate') || q.includes('bulk')) {
+  if (q.includes('gift') || q.includes('present') || q.includes('group') || q.includes('host')) {
     const giftPicks = PRODUCTS.filter((p) =>
-      ['botanical-dad-hat', 'budderfly-crest-polo', 'plant-manager-tee'].includes(p.id)
+      ['embroidered-leaf-dad-hat', 'ceramic-mug', 'oakmoss-amber-candle'].includes(p.id)
     );
     return {
-      text: 'For effortless gifting, the Botanical Crest Embroidered Cap ($35, One Size) needs no size guesswork, while the Budderfly Crest Embroidered Polo ($65) and Plant Manager Tee ($30) elevate corporate or milestone presents. You can add a personal gift note directly when ordering on Etsy.',
+      text: 'Easy gifts under $50 with no size stress: the Embroidered Leaf Dad Hat ($39.99), Oakmoss & Amber Candle ($44.99), or Ceramic Mug ($22.99). Orders $200 and up ship free in the U.S.',
       recommendations: giftPicks,
     };
   }
 
-  if (q.includes('polo') || q.includes('hat') || q.includes('cap')) {
-    const warmPicks = PRODUCTS.filter((p) =>
-      ['budderfly-crest-polo', 'botanical-dad-hat', 'plant-manager-tee'].includes(p.id)
+  if (q.includes('polo') || q.includes('knit') || q.includes('sweater') || q.includes('quarter')) {
+    const poloPicks = PRODUCTS.filter((p) =>
+      ['embroidered-leaf-polo', 'embroidered-leaf-quarter-zip', 'knitted-leaf-sweater'].includes(p.id)
     );
     return {
-      text: 'Explore our Signature Collection Forest Pine Embroidered Polo ($65), Ivory & Olive Embroidered Cap ($35), and 280gsm Plant Manager Tee ($30) for tailored breathable poise.',
-      recommendations: warmPicks,
+      text: 'Our polos and quarter-zips have a classic fit. The knitwear pieces are a soft 55/45 cotton-poly blend (not wool), with one small leaf mark.',
+      recommendations: poloPicks,
+    };
+  }
+
+  if (q.includes('jacket') || q.includes('sherpa') || q.includes('duck')) {
+    const jacketPicks = PRODUCTS.filter((p) =>
+      ['duck-cloth-work-jacket', 'sherpa-jacket', 'sherpa-vest'].includes(p.id)
+    );
+    return {
+      text: 'Three outerwear layers in our Jackets lineup — the Duck Cloth Work Jacket, Sherpa Jacket, and Sherpa Vest. Classic fit, made to order.',
+      recommendations: jacketPicks,
+    };
+  }
+
+  if (q.includes('home') || q.includes('pillow') || q.includes('candle') || q.includes('mug') || q.includes('apron')) {
+    const homePicks = PRODUCTS.filter((p) =>
+      ['lumbar-pillow-wheat', 'sherpa-throw-blanket', 'organic-apron'].includes(p.id)
+    );
+    return {
+      text: 'Budderfly at Home covers pillows, a sherpa throw, candles, kitchen towels, aprons, mugs, coasters, and wall art.',
+      recommendations: homePicks,
     };
   }
 
   if (q.includes('hoodie') || q.includes('fleece') || q.includes('beanie')) {
     const coldPicks = PRODUCTS.filter((p) =>
-      ['budderfly-cursive-hoodie', 'organic-mineral-hoodie', 'espresso-crest-hoodie', 'nocturne-panther-hoodie', 'plant-manager-beanie'].includes(p.id)
+      ['organic-hoodie-leaf-cuff', 'organic-cotton-mineral-dye-hoodie', 'espresso-crest-hoodie'].includes(p.id)
     );
     return {
-      text: 'Explore our 460–500gsm heavyweight organic fleece hoodies ($75) and cuffed knit beanies ($35), tailored to layer cleanly beneath wool overcoats without excess bulk.',
-      recommendations: coldPicks.slice(0, 3),
+      text: 'We carry classic cotton-poly fleece hoodies alongside our Organic Leaf Cuff and Mineral Dye organic options. Between sizes? Size up for a relaxed fit.',
+      recommendations: coldPicks,
     };
   }
 
-  if (
-    q.includes('wildlife') ||
-    q.includes('conservation') ||
-    q.includes('preservation') ||
-    q.includes('sanctuary') ||
-    q.includes('elephant') ||
-    q.includes('panther') ||
-    q.includes('chimp')
-  ) {
-    const wildlifePicks = PRODUCTS.filter((p) =>
-      ['sanctuary-elephant-tee', 'nocturne-panther-hoodie', 'sanctuary-chimp-tee', 'sanctuary-elephant-hoodie'].includes(p.id)
-    );
+  if (q.includes('organic')) {
+    const organicPicks = PRODUCTS.filter((p) => p.isOrganic).slice(0, 3);
     return {
-      text: 'Our Wildlife Sanctuary garments come in Black and Chalk White organic cotton tees ($30) and 500gsm fleece hoodies ($75), crafted with water-based inks to protect endangered habitats.',
-      recommendations: wildlifePicks.slice(0, 3),
+      text: 'We clearly mark which pieces are organic right on every listing — including the Organic Leaf Tee, Organic Hoodie, Organic Dad Hat, Organic Bucket Hat, and Organic Apron.',
+      recommendations: organicPicks,
     };
   }
 
   if (q.includes('size') || q.includes('fit')) {
     return {
-      text: 'Our tees ($30) and embroidered polos ($65) feature a clean tailored shoulder from XS to XL, our heavyweight hoodies ($75) offer a structured relaxed drape, and our embroidered caps ($35) are adjustable One Size Fits Most.',
+      text: 'Unisex, classic male-driven cut across tees, hoodies, and outerwear. Between sizes? Size up for a relaxed fit. Note: the Organic Leaf Beanie runs small.',
     };
   }
 
   return {
-    text: 'I can recommend pieces by silhouette, earth tone, wildlife sanctuary edition, or gift budget—or answer questions about sizing, organic textiles, and Etsy Free Shipping on Orders Over $200.',
+    text: 'Ask me about gifts by budget, sizing, organic pieces, home goods, or Etsy shipping — or tap through the 4 quick questions above.',
   };
 }
 
@@ -143,7 +159,7 @@ export function StyleQuizChatbot({
     {
       id: 'welcome',
       sender: 'advisor',
-      text: 'Welcome to the Budderfly Collection Style & Gift Advisor. Answer four brief prompts below—or ask a question directly—for curated earth-tone wardrobe and gifting pairings.',
+      text: 'Answer four quick questions and I will pull three Budderfly Collection pieces that fit. Or just type a question below.',
     },
   ]);
   const [inputText, setInputText] = useState('');
@@ -166,7 +182,7 @@ export function StyleQuizChatbot({
     }
   }, [messages, step, isOpen]);
 
-  const curatedPicks = useMemo(() => {
+  const topPicks = useMemo(() => {
     if (step < 4) return [];
     return [...PRODUCTS]
       .sort((a, b) => scoreProduct(b, answers) - scoreProduct(a, answers))
@@ -193,17 +209,10 @@ export function StyleQuizChatbot({
         .sort((a, b) => scoreProduct(b, updated) - scoreProduct(a, updated))
         .slice(0, 3);
 
-      const contextTag =
-        updated.recipient === 'gift'
-          ? 'thoughtful gifting'
-          : updated.recipient === 'corporate'
-            ? 'executive & client gifting'
-            : 'your personal rotation';
-
       newMsgs.push({
         id: `advisor-${Date.now() + 1}`,
         sender: 'advisor',
-        text: `Here are three tailored Budderfly Collection recommendations selected for ${contextTag}. Preview any piece or open its Etsy listing to order (Free Shipping on Orders Over $200).`,
+        text: `Here are three picks from the catalog. Click any piece for full fabric and fit details, or head straight to Etsy (${SITE_CONFIG.shippingSummary}).`,
         recommendations: topMatches,
       });
     }
@@ -219,7 +228,7 @@ export function StyleQuizChatbot({
       {
         id: `reset-${Date.now()}`,
         sender: 'advisor',
-        text: 'Let us begin a fresh selection. Choose your occasion below to uncover the right pieces.',
+        text: 'Let us try again. Who are you shopping for?',
       },
     ]);
   };
@@ -248,7 +257,7 @@ export function StyleQuizChatbot({
       className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label="Budderfly Collection Style & Gift Quiz Concierge"
+      aria-label="Budderfly Collection Style & Gift Quiz"
       onClick={onClose}
     >
       <motion.div
@@ -258,16 +267,15 @@ export function StyleQuizChatbot({
         className="flex h-full w-full max-w-[460px] flex-col bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Bar */}
         <div className="flex items-center justify-between border-b border-black/10 bg-[#102017] px-6 py-4 text-white">
           <div className="flex items-center gap-2.5">
             <BotanicalMark className="h-4 w-4 text-[#C5A567]" />
             <div>
               <h2 className="font-serif text-xl font-light tracking-[0.02em] text-white">
-                Style &amp; Gift Advisor
+                Style &amp; Gift Quiz
               </h2>
               <p className="text-[10px] tracking-[0.16em] text-[#C5A567] uppercase">
-                Budderfly Collection Concierge
+                Budderfly Collection
               </p>
             </div>
           </div>
@@ -278,22 +286,21 @@ export function StyleQuizChatbot({
               onClick={handleResetQuiz}
               aria-label="Restart Style & Gift Quiz"
               title="Restart quiz"
-              className="flex h-9 w-9 items-center justify-center text-white/70 transition-colors hover:text-white"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center text-white/70 transition-colors hover:text-white"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close Style & Gift Advisor"
-              className="flex h-9 w-9 items-center justify-center text-white/70 transition-colors hover:text-white"
+              aria-label="Close Style & Gift Quiz"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center text-white/70 transition-colors hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Scrollable Conversation & Recommendations */}
         <div className="flex-1 space-y-5 overflow-y-auto bg-[#FAF9F6] px-5 py-6">
           {messages.map((msg) => (
             <div
@@ -313,7 +320,6 @@ export function StyleQuizChatbot({
               {msg.recommendations && msg.recommendations.length > 0 && (
                 <div className="mt-3 w-full space-y-2.5">
                   {msg.recommendations.map((rec) => {
-                    const defaultSize = rec.sizes.includes('M') ? 'M' : rec.sizes[0];
                     const etsyUrl = getProductEtsyUrl(rec);
                     return (
                       <div
@@ -323,7 +329,7 @@ export function StyleQuizChatbot({
                         <button
                           type="button"
                           onClick={() => onSelectProduct(rec)}
-                          className="h-20 w-15 shrink-0 overflow-hidden bg-[#EFECE5]"
+                          className="h-20 w-15 shrink-0 cursor-pointer overflow-hidden bg-[#EFECE5]"
                         >
                           <ResilientImage
                             src={rec.images[0].srcSm}
@@ -334,23 +340,24 @@ export function StyleQuizChatbot({
                         </button>
                         <div className="min-w-0 flex-1">
                           <p className="text-[10px] tracking-[0.14em] text-[#9A7B3E] uppercase">
-                            {rec.seasonLabel}
+                            {rec.categoryLabel}
                           </p>
                           <button
                             type="button"
                             onClick={() => onSelectProduct(rec)}
-                            className="mt-0.5 block truncate text-left font-serif text-base font-medium text-[#141414] hover:text-[#102017]"
+                            className="mt-0.5 block cursor-pointer truncate text-left font-serif text-base font-medium text-[#141414] hover:text-[#102017]"
                           >
                             {rec.name}
                           </button>
                           <p className="text-[11px] text-[#141414]/65 tabular-nums">
-                            ${rec.price.toFixed(2)} · {rec.colors[0].name} · Size {defaultSize}
+                            {formatProductPrice(rec)} · {rec.colors[0].name}
                           </p>
                         </div>
                         <a
                           href={etsyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackEtsyClick(rec.slug, rec.price)}
                           className="inline-flex shrink-0 items-center gap-1 border border-[#C5A567]/75 bg-[#102017] px-3 py-2 text-[10px] font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-[#1B3527]"
                         >
                           <span>Buy on Etsy</span>
@@ -364,48 +371,37 @@ export function StyleQuizChatbot({
             </div>
           ))}
 
-          {/* Interactive 4-Step Quiz Prompts */}
           {step === 0 && (
             <div className="border border-black/10 bg-white p-4">
               <p className="text-[10px] font-semibold tracking-[0.18em] text-[#9A7B3E] uppercase">
-                Question 01 / 04 · Occasion
+                Question 01 / 04
               </p>
               <p className="mt-1 font-serif text-lg text-[#141414]">
-                Who are we dressing today?
+                Who are you shopping for?
               </p>
               <div className="mt-3 grid grid-cols-1 gap-2">
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectOption({ recipient: 'self' }, 'Curating my personal wardrobe', 1)
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  onClick={() => handleSelectOption({ recipient: 'self' }, 'Myself', 1)}
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>My Personal Wardrobe</span>
+                  <span>Myself</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectOption({ recipient: 'gift' }, 'A thoughtful personal gift', 1)
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  onClick={() => handleSelectOption({ recipient: 'gift' }, 'A gift for someone', 1)}
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>A Thoughtful Personal Gift</span>
+                  <span>A Gift for Someone</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectOption(
-                      { recipient: 'corporate' },
-                      'Client or executive gifting',
-                      1
-                    )
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  onClick={() => handleSelectOption({ recipient: 'group' }, 'A team or group gift', 1)}
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Client or Corporate Gifting</span>
+                  <span>A Team or Group Gift</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
               </div>
@@ -415,52 +411,40 @@ export function StyleQuizChatbot({
           {step === 1 && (
             <div className="border border-black/10 bg-white p-4">
               <p className="text-[10px] font-semibold tracking-[0.18em] text-[#9A7B3E] uppercase">
-                Question 02 / 04 · Fabric Weight &amp; Styling
+                Question 02 / 04
               </p>
               <p className="mt-1 font-serif text-lg text-[#141414]">
-                Which textile weight do you prefer?
+                What kind of piece sounds right?
               </p>
               <div className="mt-3 grid grid-cols-1 gap-2">
                 <button
                   type="button"
                   onClick={() =>
-                    handleSelectOption(
-                      { season: 'spring-summer' },
-                      'Breathable organic cotton polos, tees & embroidered caps',
-                      2
-                    )
+                    handleSelectOption({ feel: 'light' }, 'Tees, polos, or hats', 2)
                   }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Breathable Jersey &amp; Pique (Polos, Tees &amp; Caps)</span>
+                  <span>Everyday Tees, Polos &amp; Hats</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
                   type="button"
                   onClick={() =>
-                    handleSelectOption(
-                      { season: 'fall-winter' },
-                      'Heavyweight brushed organic fleece hoodies & knits',
-                      2
-                    )
+                    handleSelectOption({ feel: 'warm' }, 'Hoodies, knits, or jackets', 2)
                   }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Heavyweight Fleece (460–500gsm Brushed Hoodies)</span>
+                  <span>Warm Hoodies, Knits &amp; Jackets</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
                   type="button"
                   onClick={() =>
-                    handleSelectOption(
-                      { season: 'year-round' },
-                      'Office hours & everyday blazer layering',
-                      2
-                    )
+                    handleSelectOption({ feel: 'home' }, 'Something for the home', 2)
                   }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Everyday Office &amp; Gallery Layering</span>
+                  <span>Something for the Home</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
               </div>
@@ -470,52 +454,42 @@ export function StyleQuizChatbot({
           {step === 2 && (
             <div className="border border-black/10 bg-white p-4">
               <p className="text-[10px] font-semibold tracking-[0.18em] text-[#9A7B3E] uppercase">
-                Question 03 / 04 · Color Palette
+                Question 03 / 04
               </p>
               <p className="mt-1 font-serif text-lg text-[#141414]">
-                Select an earth-tone family:
+                Which color family do you lean toward?
               </p>
               <div className="mt-3 grid grid-cols-1 gap-2">
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectOption({ tone: 'forest-sage' }, 'Forest Pine & Washed Sage', 3)
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  onClick={() => handleSelectOption({ tone: 'forest-sage' }, 'Forest & Sage', 3)}
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
                   <span className="flex items-center gap-2.5">
                     <span className="h-3.5 w-3.5 border border-black/20 bg-[#183626]" />
-                    <span>Forest Pine &amp; Washed Sage</span>
+                    <span>Forest Green &amp; Sage</span>
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectOption({ tone: 'sand-camel' }, 'Warm Sand & Chalk Ivory', 3)
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  onClick={() => handleSelectOption({ tone: 'sand-camel' }, 'Sand & Cream', 3)}
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
                   <span className="flex items-center gap-2.5">
                     <span className="h-3.5 w-3.5 border border-black/20 bg-[#CBB89D]" />
-                    <span>Warm Sand &amp; Chalk Ivory</span>
+                    <span>Warm Sand &amp; Cream</span>
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectOption(
-                      { tone: 'espresso-onyx' },
-                      'Espresso Bark & Onyx Charcoal',
-                      3
-                    )
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  onClick={() => handleSelectOption({ tone: 'espresso-onyx' }, 'Espresso & Black', 3)}
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
                   <span className="flex items-center gap-2.5">
                     <span className="h-3.5 w-3.5 border border-black/20 bg-[#3B2B22]" />
-                    <span>Espresso Bark &amp; Onyx Charcoal</span>
+                    <span>Espresso, Charcoal &amp; Black</span>
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
@@ -526,77 +500,49 @@ export function StyleQuizChatbot({
           {step === 3 && (
             <div className="border border-black/10 bg-white p-4">
               <p className="text-[10px] font-semibold tracking-[0.18em] text-[#9A7B3E] uppercase">
-                Question 04 / 04 · Silhouette &amp; Price Tier
+                Question 04 / 04
               </p>
               <p className="mt-1 font-serif text-lg text-[#141414]">
-                Which price tier fits your selection?
+                What budget feels right?
               </p>
               <div className="mt-3 grid grid-cols-1 gap-2">
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectOption(
-                      { tier: 'tee-hat' },
-                      'Tailored Tees ($30) & Embroidered Dad Hats ($35)',
-                      4
-                    )
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  onClick={() => handleSelectOption({ budget: 'under-50' }, 'Under $50', 4)}
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Tailored Tees ($30) &amp; Embroidered Dad Hats ($35)</span>
+                  <span>Under $50 (Tees, Hats, Candles &amp; Mugs)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectOption(
-                      { tier: 'polo' },
-                      'Embroidered Pique Polo ($65)',
-                      4
-                    )
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  onClick={() => handleSelectOption({ budget: '50-100' }, '$50–$100', 4)}
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Embroidered Pique Polos ($65)</span>
+                  <span>$50–$100 (Polos, Hoodies, Sweaters &amp; Throws)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectOption(
-                      { tier: 'hoodie' },
-                      'Heavyweight Fleece Hoodies ($75)',
-                      4
-                    )
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
+                  onClick={() => handleSelectOption({ budget: 'over-100' }, 'Over $100', 4)}
+                  className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Heavyweight Fleece Hoodies ($75)</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleSelectOption({ tier: 'set' }, 'Matched Atelier Lounge Set ($85)', 4)
-                  }
-                  className="flex items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
-                >
-                  <span>Matched Atelier Lounge Set ($85)</span>
+                  <span>Over $100 (Jackets &amp; Cardigans)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
               </div>
             </div>
           )}
 
-          {step >= 4 && curatedPicks.length > 0 && (
+          {step >= 4 && topPicks.length > 0 && (
             <div className="flex justify-center pt-1">
               <button
                 type="button"
                 onClick={handleResetQuiz}
-                className="inline-flex items-center gap-1.5 border-b border-[#141414]/45 pb-0.5 text-[10px] font-medium tracking-[0.16em] text-[#141414] uppercase transition-colors hover:border-[#102017] hover:text-[#102017]"
+                className="inline-flex cursor-pointer items-center gap-1.5 border-b border-[#141414]/45 pb-0.5 text-[10px] font-medium tracking-[0.16em] text-[#141414] uppercase transition-colors hover:border-[#102017] hover:text-[#102017]"
               >
                 <RotateCcw className="h-3 w-3" />
-                <span>Retake Style &amp; Gift Quiz</span>
+                <span>Start Over</span>
               </button>
             </div>
           )}
@@ -604,27 +550,26 @@ export function StyleQuizChatbot({
           <div ref={endRef} />
         </div>
 
-        {/* Free-Text Question Input */}
         <form
           onSubmit={handleSendMessage}
           className="border-t border-black/10 bg-white px-5 py-4"
         >
           <div className="flex items-center gap-2">
             <label htmlFor="advisor-question" className="sr-only">
-              Ask about sizing, gifting, or Etsy shipping
+              Ask about sizing, gifts, or Etsy shipping
             </label>
             <input
               id="advisor-question"
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder="Ask about sizing, gifting, fabrics, or Etsy shipping..."
+              placeholder="Ask about sizing, organic pieces, or shipping..."
               className="min-h-[42px] flex-1 border border-black/20 bg-[#FAF9F6] px-3.5 text-xs text-[#141414] placeholder:text-[#141414]/45 focus:border-[#102017] focus:outline-none"
             />
             <button
               type="submit"
               aria-label="Send message"
-              className="flex h-[42px] w-[42px] shrink-0 items-center justify-center bg-[#102017] text-white transition-colors hover:bg-[#1B3527]"
+              className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center bg-[#102017] text-white transition-colors hover:bg-[#1B3527]"
             >
               <Send className="h-3.5 w-3.5" />
             </button>

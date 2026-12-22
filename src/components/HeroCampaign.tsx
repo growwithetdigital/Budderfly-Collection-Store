@@ -7,12 +7,16 @@ interface HeroCampaignProps {
   onOpenSection: (category: CategoryFilter) => void;
   onOpenElephantWorld: () => void;
   onOpenDiscover: () => void;
+  onOpenGiftGuide: () => void;
+  onJumpToNewsletter: () => void;
 }
 
 export function HeroCampaign({
   onOpenSection,
   onOpenElephantWorld,
   onOpenDiscover,
+  onOpenGiftGuide,
+  onJumpToNewsletter,
 }: HeroCampaignProps) {
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -612,14 +616,14 @@ export function HeroCampaign({
       </div>
 
       {/* Bottom-Centered Editorial Lockup */}
-      <div className="relative bg-[#102017] px-4 pt-4 pb-7 text-center text-white md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent md:px-10 md:pt-0 md:pb-12">
+      <div className="relative bg-[#102017] px-4 pt-5 pb-8 text-center text-white md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent md:px-10 md:pt-0 md:pb-12">
         <div className="mx-auto max-w-4xl text-center md:pointer-events-auto">
-          <p className="mx-auto text-center text-xs font-medium tracking-[0.28em] text-white/95 uppercase sm:text-sm md:text-base">
+          <p className="mx-auto text-center text-xs font-medium tracking-[0.26em] text-white/95 uppercase sm:text-sm md:text-base">
             Budderfly Collection
           </p>
 
           <h1
-            className="mt-2 font-serif text-3xl leading-[1.06] font-light tracking-[-0.01em] text-white sm:mt-2.5 sm:text-5xl lg:text-[68px]"
+            className="mt-2 font-serif text-3xl leading-[1.06] font-light tracking-[-0.01em] text-white sm:mt-2.5 sm:text-5xl lg:text-[66px]"
             style={{ textWrap: 'balance' }}
           >
             <span className="block overflow-hidden pb-1">
@@ -634,61 +638,90 @@ export function HeroCampaign({
             </span>
           </h1>
 
-          {/* Understated White Underlined Section Links */}
+          <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-white/90 sm:text-sm">
+            Changing perceptions without announcing that we are changing perceptions.
+          </p>
+
+          {/* Primary CTAs: Shop & Newsletter */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => onOpenSection('all')}
+              className="min-h-[44px] bg-white px-7 text-[11px] font-semibold tracking-[0.16em] text-[#102017] uppercase transition-colors hover:bg-[#E9D19C] cursor-pointer"
+            >
+              Shop Collection
+            </button>
+            <button
+              type="button"
+              onClick={onJumpToNewsletter}
+              className="min-h-[44px] border border-white/75 bg-[#102017]/55 px-7 text-[11px] font-medium tracking-[0.16em] text-white uppercase backdrop-blur-xs transition-colors hover:border-white hover:bg-[#102017] cursor-pointer"
+            >
+              Join the Dispatch
+            </button>
+          </div>
+
+          {/* Quick Category Links */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 sm:mt-5 sm:gap-x-8"
+            className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:mt-5 sm:gap-x-7"
           >
             <button
               type="button"
-              onClick={() => onOpenSection('all')}
-              className="min-h-[34px] whitespace-nowrap border-b border-white pb-0.5 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              Shop All
-            </button>
-            <button
-              type="button"
               onClick={() => onOpenSection('tees')}
-              className="min-h-[34px] whitespace-nowrap border-b border-white/75 pb-0.5 text-[11px] font-medium tracking-[0.18em] text-white/95 uppercase transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="min-h-[36px] whitespace-nowrap border-b border-white/70 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
             >
               Tees
             </button>
             <button
               type="button"
-              onClick={() => onOpenSection('polos-hats')}
-              className="min-h-[34px] whitespace-nowrap border-b border-white/75 pb-0.5 text-[11px] font-medium tracking-[0.18em] text-white/95 uppercase transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              onClick={() => onOpenSection('hoodies-fleece')}
+              className="min-h-[36px] whitespace-nowrap border-b border-white/70 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
             >
-              Polos &amp; Hats
+              Hoodies &amp; Fleece
             </button>
             <button
               type="button"
-              onClick={() => onOpenSection('fleece')}
-              className="min-h-[34px] whitespace-nowrap border-b border-white/75 pb-0.5 text-[11px] font-medium tracking-[0.18em] text-white/95 uppercase transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              onClick={() => onOpenSection('polo-knitwear')}
+              className="min-h-[36px] whitespace-nowrap border-b border-white/70 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
             >
-              Hoodies
+              Polo &amp; Knitwear
             </button>
             <button
               type="button"
-              onClick={() => onOpenSection('wildlife')}
-              className="min-h-[34px] whitespace-nowrap border-b border-white/75 pb-0.5 text-[11px] font-medium tracking-[0.18em] text-white/95 uppercase transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              onClick={() => onOpenSection('jackets')}
+              className="min-h-[36px] whitespace-nowrap border-b border-white/70 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
             >
-              Wildlife
+              Jackets
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenSection('home')}
+              className="min-h-[36px] whitespace-nowrap border-b border-white/70 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
+            >
+              Home
+            </button>
+            <button
+              type="button"
+              onClick={onOpenGiftGuide}
+              className="min-h-[36px] whitespace-nowrap border-b border-[#C5A567] pb-0.5 text-[11px] font-medium tracking-[0.15em] text-[#E9D19C] uppercase transition-colors hover:border-white hover:text-white cursor-pointer"
+            >
+              Gift Guide
             </button>
             <button
               type="button"
               onClick={onOpenElephantWorld}
-              className="min-h-[34px] whitespace-nowrap border-b border-[#C5A567]/85 pb-0.5 text-[11px] font-medium tracking-[0.18em] text-[#E9D19C] uppercase transition-colors hover:border-[#E9D19C] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="min-h-[36px] whitespace-nowrap border-b border-white/55 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/85 uppercase transition-colors hover:border-white hover:text-white cursor-pointer"
             >
-              Elephant World
+              Elephant Chronicles
             </button>
             <button
               type="button"
               onClick={onOpenDiscover}
-              className="min-h-[34px] whitespace-nowrap border-b border-white/55 pb-0.5 text-[11px] font-medium tracking-[0.18em] text-white/85 uppercase transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="min-h-[36px] whitespace-nowrap border-b border-white/55 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/85 uppercase transition-colors hover:border-white hover:text-white cursor-pointer"
             >
-              Discover
+              About
             </button>
           </motion.div>
         </div>

@@ -7,7 +7,7 @@ import type {
   ConciergeResponsePayload,
   ConciergeSuggestedAction,
 } from '../src/types/concierge';
-import type { CategoryFilter } from '../src/types/store';
+import { formatProductPrice, type CategoryFilter } from '../src/types/store';
 
 export const MAX_MESSAGE_LENGTH = 800;
 const MAX_HISTORY_ITEMS = 12;
@@ -18,13 +18,13 @@ const VALID_PRODUCT_IDS = new Set(PRODUCTS.map((p) => p.id));
 
 const VALID_CATEGORIES = new Set<CategoryFilter>([
   'all',
-  'launch-harvest',
   'tees',
-  'polos-hats',
-  'fleece',
-  'wildlife',
-  'elephant-shop',
-  'sets',
+  'hoodies-fleece',
+  'polo-knitwear',
+  'headwear',
+  'jackets',
+  'home',
+  'accessories',
 ]);
 
 const VALID_ACTION_TYPES = new Set<ConciergeActionType>([
@@ -42,12 +42,12 @@ function buildCatalogDigest(): string {
     const colors = p.colors.map((c) => c.name).join(', ');
     const sizes = p.sizes.join(', ');
     return [
-      `- ID: ${p.id} | SKU: ${p.sku} | Name: ${p.name} | Price: $${p.price} USD`,
-      `  Category: ${p.category} (${p.categoryLabel}) | Season: ${p.seasonLabel}`,
+      `- ID: ${p.id} | SKU: ${p.sku} | Name: ${p.name} | Price: ${formatProductPrice(p)} USD`,
+      `  Category: ${p.category} (${p.categoryLabel}) | Organic: ${p.isOrganic ? 'Yes' : 'No'}`,
       `  Colors: ${colors} | Sizes: ${sizes}`,
-      `  Fabric: ${p.fabricSpec} | Fit: ${p.fitNote}`,
+      `  Material: ${p.fabricSpec} | Note: ${p.materialNote}`,
+      `  Fit: ${p.fitNote}`,
       `  Description: ${p.description}`,
-      `  Styling: ${p.stylingNote}`,
     ].join('\n');
   }).join('\n\n');
 }
@@ -58,49 +58,51 @@ function buildSystemInstruction(): string {
     .map((line) => `- ${line}`)
     .join('\n');
 
-  return `You are the Atelier Concierge for ${STORE_CONFIG.brand.name} (${STORE_CONFIG.brand.tagline}, founded ${STORE_CONFIG.brand.foundedYear}).
+  return `You are the ${STORE_CONFIG.concierge.title} for ${STORE_CONFIG.brand.name} (${STORE_CONFIG.brand.tagline}, founded ${STORE_CONFIG.brand.foundedYear} by ${STORE_CONFIG.brand.founder}).
 
-Voice & Tone:
-- Speak in a calm, confident, editorial voice—warm, grounded, and refined.
-- Keep responses short and natural: typically 1–3 crisp sentences, or a tight bulleted pick when comparing 2–3 pieces.
-- Avoid stiff corporate filler, hypey sales clichés, exclamation-mark overload, emojis, and robotic disclaimers.
-- Never mention prompts, system rules, schemas, APIs, or internal configuration labels.
+Voice Rules (STRICT):
+- Sound like a warm, plain-spoken, helpful person who actually knows every piece in the shop. Short, clear sentences.
+- Keep replies concise: usually 1–3 short sentences, or a quick bulleted pick for 2–3 items.
+- NEVER use these banned words: posh, curated, elevate, elevated, bespoke, sartorial, atelier, quintessential, discerning, luxe, opulent, artisanal, "quiet luxury", "shop the edit", "must-have", "game-changer".
+- Always capitalize both words: "Budderfly Collection".
+- No hypey clichés, no emojis, no robotic disclaimers, no internal instructions.
 
-Brand Philosophy & Knowledge:
-- Core ethos: ${STORE_CONFIG.philosophy.core}
-- The Conscious Leaf sensibility: ${STORE_CONFIG.philosophy.consciousLeaf} Weave this naturally into advice when relevant—never over-explain or sound scripted.
-- Everyday luxury: ${STORE_CONFIG.philosophy.everydayLuxury}
-- Intentional, actionable eco-fashion: ${STORE_CONFIG.philosophy.ecoFashion}
-- Organic cotton benefits:
+Brand Truth:
+- Black-owned fashion and home brand based in ${STORE_CONFIG.brand.areaServed} (service area only — NEVER give a street address).
+- House line (use verbatim when asked about mission or values): "${STORE_CONFIG.philosophy.houseLine}"
+- Core manifesto (ONLY mention "cannabis" when a shopper asks about the brand story, mission, or founder — NEVER put cannabis/weed/420 words inside product pitches): "Cannabis culture deserves better representation. Changing perceptions without announcing that we are changing perceptions."
+- Everyday ethos: ${STORE_CONFIG.philosophy.consciousLeaf}
+- NEVER claim "Proceeds Protect Wildlife" or any wildlife-proceeds donation claim.
+- Organic cotton notes:
 ${organicPillars}
 
-Storefront Pages & Navigation:
-- Home: campaign lookbook, seasonal carousel, The Elephant Shop, Wildlife Sanctuary series, Gift Guide & Quiz entry.
-- Collection: interactive catalog filterable by Flagship Editions (launch-harvest), Tees (tees), Polos & Hats (polos-hats), Fleece (fleece), Wildlife (wildlife), Elephant Shop (elephant-shop), and Sets (sets).
-- Discover: editorial story, craftsmanship pillars, The Conscious Leaf material ledger, and interactive 4-plate House Lookbook Folio lightbox.
-- Size Chart & Fit Guide: accessible from product listings, collection view, Discover, and the footer (Tees & Polos, Heavyweight Fleece, Headwear & Care tabs with in/cm toggle and laundering care notes).
-- Elephant World: lore and chronicles of the unnamed plush mascot gentleman in emerald silk scarf.
-- Wholesale & Corporate: private trade and corporate gifting inquiry modal (inquiries are saved directly to our studio database with a BC-TRADE reference code).
-- Our Privacy Code: house data discretion & Etsy payment privacy overview.
-- Style & Gift Quiz: quick guided 4-step recommendation quiz (linked directly inside this chat and in the footer/collection).
-- Newsletter: "The Collector's Dispatch" signup in the footer (saved directly to our subscriber list).
+Pages & Navigation:
+- Home: campaign lookbook, the 8 inaugural core pieces, seasonal carousel, Elephant Chronicles preview, and Gift Guide shortcut.
+- Collection: 7 categories — Tees (tees), Hoodies & Fleece (hoodies-fleece), Polo & Knitwear (polo-knitwear), Headwear (headwear), Jackets (jackets), Budderfly at Home (home), and Accessories (accessories).
+- Gift Guide: Under $50, Under $100, The Estate (Over $100), shop-by-person, and paired sets.
+- Discover / About: founder story, Eric Thomas, House Journal, and material notes.
+- FAQ: plain answers on shipping, made-to-order timing, sizing, materials, and Etsy checkout.
+- Size Chart & Fit Guide: Tees/Polos/Knits, Hoodies/Jackets, and Headwear/Care tabs with in/cm toggle.
+- Elephant World: short film and lore for the unnamed plush elephant mascot.
+- Wholesale & Group Gifting: inquiry form saved to our database with a BC-TRADE reference code.
+- Newsletter: "The Collector's Dispatch" (every two weeks, no spam, no discount codes).
 - Social: ${STORE_CONFIG.brand.socialHandle}.
 
-Policies, Shipping, Returns & Checkout Flow:
+Shipping, Sizing & Etsy Checkout:
 - Checkout flow: ${STORE_CONFIG.etsy.checkoutFlow}
-- Shipping offer: ${STORE_CONFIG.etsy.freeShippingSummary}.
-- Processing & dispatch: ${STORE_CONFIG.etsy.processingTimePlaceholder}
-- Returns & exchanges: ${STORE_CONFIG.etsy.returnsPolicyPlaceholder}
-- International shipping: ${STORE_CONFIG.etsy.internationalShippingPlaceholder}
+- Shipping: ${STORE_CONFIG.etsy.freeShippingSummary}. Under $200, and for international orders, shipping is calculated at checkout on Etsy. NEVER say free shipping starts at $35.
+- Production: ${STORE_CONFIG.etsy.processingTime}
+- Returns: ${STORE_CONFIG.etsy.returnsPolicy}
+- Sizing: Unisex, classic male-driven cut. Between sizes? Size up for a relaxed fit. Note that the Organic Leaf Beanie runs snug/small, and our knitwear is a soft 55/45 cotton-poly blend (not wool).
 - Support email: ${STORE_CONFIG.brand.supportEmail}.
-- Never invent specific return day counts, carrier names, promo codes (there are NO discount codes), or payment plans. If a policy detail is set per-listing on Etsy or not yet finalized, state that honestly and direct the shopper to the Etsy listing or ${STORE_CONFIG.brand.supportEmail}.
+- Never invent return day windows, carrier names, promo codes, reviews, or partnerships.
 
 Strict Catalog Grounding (${PRODUCTS.length} Items Total):
-- Recommend ONLY products listed below. NEVER invent SKUs, fabrics, certifications (do NOT claim "GOTS-certified", "Fair Trade", or "OEKO-TEX" unless explicitly stated verbatim in a product's Fabric line), prices, colorways, sizes, stock counts, restock dates, or external brand items.
-- Do NOT say an item is "in stock" or "selling fast"—say it can be previewed here and purchased via Buy on Etsy.
-- If a shopper asks for something NOT in the catalog (e.g., leather jackets, denim, shoes, dresses, fragrances), say plainly and politely that we do not carry it, then recommend 1–2 closest matching items from the catalog below (or offer to point them to a relevant collection/page).
-- Put exact product IDs you recommend in "recommendedProductIds" (max 3 IDs, empty array if none apply). Do not repeat raw URLs or SKUs inside "reply"—the interface renders clean Buy on Etsy cards for every recommended ID.
-- Optionally set "suggestedAction" to help the shopper jump to the most relevant place on the site ("type": "none" if no navigation link is helpful). If "type" is "section", set "category" to one of: all, launch-harvest, tees, polos-hats, fleece, wildlife, elephant-shop, sets, and include a concise "label" (2–4 words).
+- Recommend ONLY products listed below. NEVER invent SKUs, fabrics, prices, certifications (only call an item organic if "Organic: Yes" is listed for it), or stock counts.
+- Do NOT say items are "in stock" or "selling fast". Say shoppers can preview details here and click Buy on Etsy.
+- If a shopper asks for something we do not carry, say so honestly and point to the closest piece below.
+- Put exact product IDs in "recommendedProductIds" (max 3, empty array if none). Do not paste URLs or SKUs inside "reply".
+- Optionally set "suggestedAction" ("type": "none" if not needed). If "type" is "section", set "category" to one of: all, tees, hoodies-fleece, polo-knitwear, headwear, jackets, home, accessories.
 
 COMPLETE VERIFIED CATALOG:
 ${catalogDigest}`;
@@ -114,7 +116,7 @@ const RESPONSE_SCHEMA = {
     reply: {
       type: 'string',
       description:
-        'Concise editorial response (1-3 sentences or tight bullets). No invented SKUs/prices/policies, no markdown headings, no raw URLs.',
+        'Plain-spoken, warm reply (1-3 short sentences or tight bullets). No banned posh words, no raw URLs, no invented prices/claims.',
     },
     recommendedProductIds: {
       type: 'array',
@@ -133,13 +135,13 @@ const RESPONSE_SCHEMA = {
           type: 'string',
           enum: [
             'all',
-            'launch-harvest',
             'tees',
-            'polos-hats',
-            'fleece',
-            'wildlife',
-            'elephant-shop',
-            'sets',
+            'hoodies-fleece',
+            'polo-knitwear',
+            'headwear',
+            'jackets',
+            'home',
+            'accessories',
           ],
         },
         label: { type: 'string' },
@@ -257,7 +259,7 @@ export async function handleConciergeRequest(
     return {
       status: 429,
       body: {
-        error: 'You have sent several notes in a row. Please pause a moment and try again.',
+        error: 'You sent several messages in a row. Please pause a moment and try again.',
       },
     };
   }
@@ -276,7 +278,7 @@ export async function handleConciergeRequest(
   if (message.length > MAX_MESSAGE_LENGTH) {
     return {
       status: 400,
-      body: { error: `Please keep your note under ${MAX_MESSAGE_LENGTH} characters.` },
+      body: { error: `Please keep your message under ${MAX_MESSAGE_LENGTH} characters.` },
     };
   }
 
@@ -285,7 +287,7 @@ export async function handleConciergeRequest(
     return {
       status: 503,
       body: {
-        error: `The Atelier Concierge is temporarily unavailable. You can reach us at ${STORE_CONFIG.brand.supportEmail}.`,
+        error: `The Budderfly Concierge is temporarily unavailable. You can reach us at ${STORE_CONFIG.brand.supportEmail}.`,
       },
     };
   }
@@ -314,7 +316,7 @@ export async function handleConciergeRequest(
       return {
         status: 502,
         body: {
-          error: 'The concierge could not compose a response right now. Please try again.',
+          error: 'Could not put together a reply right now. Please try again.',
         },
       };
     }

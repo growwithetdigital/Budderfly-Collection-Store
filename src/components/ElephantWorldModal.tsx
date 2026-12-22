@@ -184,7 +184,7 @@ export function ElephantWorldModal({
                     }}
                     className="border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.16em] text-white uppercase hover:opacity-75"
                   >
-                    Enter Elephant Shop
+                    Shop Elephant Tee
                   </button>
                 </div>
               </div>
@@ -257,7 +257,7 @@ export function ElephantWorldModal({
               From the Unnamed Gentleman&apos;s Library
             </p>
             <h3 className="mt-2 font-serif text-3xl font-light text-[#141414] sm:text-4xl">
-              Studio Journal &amp; House Dispatches
+              House Journal &amp; Notes
             </h3>
           </div>
 

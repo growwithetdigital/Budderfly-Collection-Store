@@ -1,10 +1,12 @@
 import { ExternalLink, Heart, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { getComplementaryProducts } from '../data/catalog';
 import { getProductEtsyUrl } from '../data/etsyLinks';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
-import { Product } from '../types/store';
+import { formatProductPrice, type Product } from '../types/store';
+import { trackEtsyClick } from '../utils/analytics';
 import { ResilientImage } from './ResilientImage';
 import type { SizeGuideTab } from './SizeGuideModal';
 
@@ -47,11 +49,8 @@ export function ProductDetailModal({
   const activeColor = product.colors[selectedColorIndex] || product.colors[0];
   const activeImage = product.images[activeImageIndex] || product.images[0];
   const productEtsyUrl = getProductEtsyUrl(product);
-  const complementary = getComplementaryProducts(
-    product.complementaryIds,
-    [product.id],
-    3
-  );
+  const priceLabel = formatProductPrice(product);
+  const complementary = getComplementaryProducts(product.complementaryIds, [product.id], 3);
 
   return (
     <div
@@ -72,14 +71,13 @@ export function ProductDetailModal({
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="fixed top-4 right-4 z-20 flex h-10 w-10 items-center justify-center border border-black/15 bg-white/95 text-[#141414] transition-colors hover:bg-[#102017] hover:text-white sm:absolute"
+          className="fixed top-4 right-4 z-20 flex h-11 w-11 items-center justify-center border border-black/15 bg-white/95 text-[#141414] transition-colors hover:bg-[#102017] hover:text-white sm:absolute cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
-        {/* Contiguous Product Preview & Etsy Purchase Module */}
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left: Gallery with Multi-Plate Support */}
+          {/* Left: Gallery */}
           <div className="bg-[#F5F4F0] p-5 sm:p-8 lg:col-span-6">
             <div className="aspect-[3/4] w-full overflow-hidden bg-[#ECEAE4]">
               <ResilientImage
@@ -97,11 +95,11 @@ export function ProductDetailModal({
               <div className="mt-3 grid grid-cols-4 gap-2.5">
                 {product.images.map((img, idx) => (
                   <button
-                    key={img.src}
+                    key={`${img.src}-${idx}`}
                     type="button"
                     onClick={() => setActiveImageIndex(idx)}
-                    aria-label={`View plate ${idx + 1} for ${product.name}`}
-                    className={`aspect-[3/4] overflow-hidden border transition-all ${
+                    aria-label={`View photo ${idx + 1} for ${product.name}`}
+                    className={`aspect-[3/4] overflow-hidden border transition-all cursor-pointer ${
                       idx === activeImageIndex
                         ? 'border-[#102017] ring-1 ring-[#102017]'
                         : 'border-black/15 opacity-70 hover:opacity-100'
@@ -120,15 +118,13 @@ export function ProductDetailModal({
             )}
           </div>
 
-          {/* Right: Colorway & Size Availability Preview + Etsy CTA */}
+          {/* Right: Details & Buy on Etsy */}
           <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-6">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#141414]/55 uppercase">
                 <span>Budderfly Collection</span>
                 <span aria-hidden="true">·</span>
                 <span>{product.categoryLabel}</span>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums">{product.sku}</span>
                 {product.tag && (
                   <>
                     <span aria-hidden="true">·</span>
@@ -145,31 +141,29 @@ export function ProductDetailModal({
                   {product.name}
                 </h2>
                 <span className="shrink-0 text-xl font-normal text-[#141414] tabular-nums">
-                  ${product.price.toFixed(2)}
+                  {priceLabel}
                 </span>
               </div>
 
               <p className="mt-1.5 text-sm text-[#141414]/65">{product.subtitle}</p>
 
-              {product.conservationNote && (
-                <p className="mt-3 border border-[#1B4332]/20 bg-[#F2F7F3] px-3.5 py-2 text-xs font-medium text-[#1B4332]">
-                  {product.conservationNote}
-                </p>
-              )}
+              <p className="mt-3 border border-[#1B4332]/20 bg-[#F2F7F3] px-3.5 py-2 text-xs font-medium text-[#1B4332]">
+                {product.materialNote}
+              </p>
 
               <p className="mt-5 text-[15px] leading-relaxed text-[#141414]/85">
                 {product.description}
               </p>
 
-              {/* Colorway Availability Preview */}
+              {/* Color options preview */}
               <div className="mt-7 border-t border-[#14281D]/12 pt-6">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
-                    Available Colorways
+                    Colors
                   </span>
                   <span className="font-medium text-[#141414]">{activeColor.name}</span>
                 </div>
-                <div className="mt-3 flex items-center gap-3">
+                <div className="mt-3 flex flex-wrap items-center gap-2.5">
                   {product.colors.map((color, idx) => (
                     <button
                       key={color.name}
@@ -182,7 +176,7 @@ export function ProductDetailModal({
                       }}
                       aria-label={`Preview color ${color.name}`}
                       aria-pressed={idx === selectedColorIndex}
-                      className={`flex h-9 w-9 items-center justify-center border transition-all ${
+                      className={`flex h-9 w-9 items-center justify-center border transition-all cursor-pointer ${
                         idx === selectedColorIndex
                           ? 'border-[#14281D] ring-1 ring-[#14281D] ring-offset-2 ring-offset-[#FAF8F4]'
                           : 'border-[#141414]/25 hover:border-[#141414]'
@@ -193,30 +187,31 @@ export function ProductDetailModal({
                 </div>
               </div>
 
-              {/* Size Availability Preview */}
+              {/* Sizes */}
               <div className="mt-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
-                    Available Sizes
+                    Sizes · {product.fitLabel}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const lower = `${product.category} ${product.name}`.toLowerCase();
-                      const tab: SizeGuideTab =
-                        lower.includes('fleece') || lower.includes('hoodie') || lower.includes('crew')
-                          ? 'fleece'
-                          : lower.includes('hat') || lower.includes('cap') || lower.includes('beanie')
-                            ? 'headwear'
-                            : 'tops';
-                      onOpenSizeGuide(tab);
-                    }}
-                    className="cursor-pointer border-b border-[#1B4332]/50 pb-0.5 text-[11px] font-medium tracking-[0.08em] text-[#1B4332] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
-                  >
-                    Size Chart &amp; Fit Guide
-                  </button>
+                  {product.category !== 'home' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const tab: SizeGuideTab =
+                          product.category === 'hoodies-fleece' || product.category === 'jackets'
+                            ? 'fleece'
+                            : product.category === 'headwear'
+                              ? 'headwear'
+                              : 'tops';
+                        onOpenSizeGuide(tab);
+                      }}
+                      className="cursor-pointer border-b border-[#1B4332]/50 pb-0.5 text-[11px] font-medium tracking-[0.08em] text-[#1B4332] uppercase transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E]"
+                    >
+                      Size Guide
+                    </button>
+                  )}
                 </div>
-                <div className="mt-3 grid grid-cols-5 gap-2">
+                <div className="mt-3 flex flex-wrap gap-2">
                   {product.sizes.map((size) => {
                     const active = selectedSize === size;
                     return (
@@ -225,7 +220,7 @@ export function ProductDetailModal({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSelectedSize(size)}
-                        className={`min-h-[42px] border text-xs font-medium tracking-[0.08em] uppercase transition-colors ${
+                        className={`min-h-[44px] min-w-[54px] border px-3 text-xs font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer ${
                           active
                             ? 'border-[#14281D] bg-[#14281D] text-[#FAF8F4]'
                             : 'border-[#14281D]/20 bg-white text-[#141414] hover:border-[#14281D]'
@@ -236,18 +231,20 @@ export function ProductDetailModal({
                     );
                   })}
                 </div>
+                <p className="mt-2 text-xs text-[#555]">{product.fitNote}</p>
               </div>
 
-              {/* Primary Etsy Purchase Action */}
+              {/* Buy on Etsy */}
               <div className="mt-7">
                 <div className="flex gap-3">
                   <a
                     href={productEtsyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEtsyClick(product.slug, product.price)}
                     className="flex min-h-[50px] flex-1 items-center justify-center gap-2.5 border border-[#C5A567] bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-white uppercase shadow-sm transition-all hover:border-[#E9D19C] hover:bg-[#1B3527] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
                   >
-                    <span>Buy on Etsy — ${product.price.toFixed(2)}</span>
+                    <span>Buy on Etsy — {priceLabel}</span>
                     <ExternalLink className="h-3.5 w-3.5 text-[#E9D19C]" aria-hidden="true" />
                   </a>
 
@@ -255,50 +252,43 @@ export function ProductDetailModal({
                     type="button"
                     onClick={() => onToggleWishlist(product.id)}
                     aria-label={isWishlisted ? 'Remove from saved pieces' : 'Save piece'}
-                    className="flex min-h-[50px] w-12 shrink-0 items-center justify-center border border-[#14281D]/25 bg-white text-[#14281D] transition-colors hover:border-[#14281D]"
+                    className="flex min-h-[50px] w-12 shrink-0 items-center justify-center border border-[#14281D]/25 bg-white text-[#14281D] transition-colors hover:border-[#14281D] cursor-pointer"
                   >
                     <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-[#14281D]' : ''}`} />
                   </button>
                 </div>
 
-                <p className="mt-2.5 text-[11px] tracking-[0.04em] text-[#141414]/65">
-                  Opens our official Etsy listing in a new tab ·{' '}
-                  <span className="font-medium text-[#1B4332]">
-                    Free Shipping on Orders Over $200
-                  </span>
+                <p className="mt-2.5 text-[11px] leading-relaxed text-[#141414]/70">
+                  {SITE_CONFIG.shippingSummary}
                 </p>
               </div>
 
-              {/* Technical & Atelier Provenance */}
-              <div className="mt-6 space-y-2.5 border-t border-[#14281D]/12 pt-5 text-xs leading-relaxed text-[#141414]/75">
+              {/* Honest Materials & Trust Block */}
+              <div className="mt-6 space-y-2.5 border-t border-[#14281D]/12 pt-5 text-xs leading-relaxed text-[#141414]/80">
                 <p>
-                  <strong className="font-semibold text-[#141414]">Textile:</strong>{' '}
+                  <strong className="font-semibold text-[#141414]">Made of:</strong>{' '}
                   {product.fabricSpec}
                 </p>
                 <p>
-                  <strong className="font-semibold text-[#141414]">Fit:</strong> {product.fitNote}
-                </p>
-                <p>
-                  <strong className="font-semibold text-[#141414]">Provenance:</strong>{' '}
+                  <strong className="font-semibold text-[#141414]">Production:</strong>{' '}
                   {product.originNote}
                 </p>
+                <p className="pt-1 text-[#1B4332]">{SITE_CONFIG.trustBlock}</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Recommended Complementary Pieces */}
+        {/* Pairs Well With */}
         <div className="border-t border-black/10 bg-[#F7F6F2] p-6 sm:p-10">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] font-medium tracking-[0.16em] text-[#9A7B3E] uppercase">
-                Styled Pairings
-              </p>
-              <h3 className="mt-1 font-serif text-2xl font-light text-[#141414]">
-                Recommended Complementary Pieces
-              </h3>
-              <p className="mt-1 text-xs text-[#141414]/70">{product.stylingNote}</p>
-            </div>
+          <div>
+            <p className="text-[11px] font-medium tracking-[0.16em] text-[#9A7B3E] uppercase">
+              Pairs Well With
+            </p>
+            <h3 className="mt-1 font-serif text-2xl font-light text-[#141414]">
+              Easy Pieces to Wear Together
+            </h3>
+            <p className="mt-1 text-xs text-[#141414]/70">{product.stylingNote}</p>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -312,7 +302,7 @@ export function ProductDetailModal({
                   <button
                     type="button"
                     onClick={() => onSelectProduct(comp)}
-                    className="h-24 w-18 shrink-0 overflow-hidden bg-[#EFECE5]"
+                    className="h-24 w-18 shrink-0 overflow-hidden bg-[#EFECE5] cursor-pointer"
                   >
                     <ResilientImage
                       src={comp.images[0].srcSm}
@@ -328,18 +318,19 @@ export function ProductDetailModal({
                     <button
                       type="button"
                       onClick={() => onSelectProduct(comp)}
-                      className="mt-0.5 block truncate text-left font-serif text-base font-medium text-[#14281D] hover:underline"
+                      className="mt-0.5 block truncate text-left font-serif text-base font-medium text-[#14141D] hover:underline cursor-pointer"
                     >
                       {comp.name}
                     </button>
                     <p className="mt-0.5 text-xs font-medium text-[#141414] tabular-nums">
-                      ${comp.price.toFixed(2)}
+                      {formatProductPrice(comp)}
                     </p>
                     <a
                       href={compEtsyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2.5 inline-flex min-h-[32px] items-center gap-1.5 border border-[#C5A567]/75 bg-[#102017] px-3 py-1 text-[10px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+                      onClick={() => trackEtsyClick(comp.slug, comp.price)}
+                      className="mt-2.5 inline-flex min-h-[34px] items-center gap-1.5 border border-[#C5A567]/75 bg-[#102017] px-3 py-1 text-[10px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[#1B3527]"
                     >
                       <span>Buy on Etsy</span>
                       <ExternalLink className="h-2.5 w-2.5 text-[#E9D19C]" aria-hidden="true" />
@@ -349,6 +340,10 @@ export function ProductDetailModal({
               );
             })}
           </div>
+
+          <p className="mt-8 border-t border-black/10 pt-5 text-center font-serif italic text-base text-[#102017]">
+            {SITE_CONFIG.houseLine}
+          </p>
         </div>
       </motion.div>
     </div>

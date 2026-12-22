@@ -12,28 +12,28 @@ interface PrivacyModalProps {
 const PRIVACY_CHAPTERS = [
   {
     code: '01',
-    title: 'Client Discretion & Measured Collection',
-    body: 'Budderfly Collection collects only the details strictly required to deliver requested Collector’s Dispatch updates, style concierge guidance, and corporate or boutique trade inquiries.',
+    title: 'What We Collect',
+    body: 'Budderfly Collection only collects what you choose to send — your email if you join The Collector’s Dispatch, questions sent to the concierge chat, or details submitted for wholesale and group gifts.',
   },
   {
     code: '02',
-    title: 'Etsy Order Fulfillment & Security',
-    body: 'All garment purchases are completed securely on Etsy via protected encrypted checkout, ensuring your payment credentials never pass through or reside on this editorial showcase.',
+    title: 'Etsy Checkout & Security',
+    body: 'Every purchase happens on Etsy through Etsy’s encrypted checkout. Your payment info never passes through or stays on this website.',
   },
   {
     code: '03',
-    title: 'Zero Third-Party Data Brokerage',
-    body: "We do not sell, rent, trade, or syndicate client profiles, purchase preferences, or email addresses to external advertising brokers or data aggregators. The Collector's Dispatch invitations are issued exclusively by Budderfly Collection.",
+    title: 'We Never Sell Your Info',
+    body: 'We do not sell, rent, or trade email addresses or shopper details to advertisers or data brokers. The Collector’s Dispatch emails come only from Budderfly Collection.',
   },
   {
     code: '04',
-    title: 'Minimal Telemetry & Cookie Restraint',
-    body: 'Our digital flagship operates without invasive behavioral surveillance trackers. Essential local browser storage is reserved solely for preserving your saved pieces between visits.',
+    title: 'Cookies & Basic Analytics',
+    body: 'We keep tracking simple. Local browser storage saves your liked items and popup preference. When enabled, basic Google Analytics 4 helps us see which pages and Etsy links people click.',
   },
   {
     code: '05',
-    title: 'Global & Regional Client Rights',
-    body: 'Under California (CCPA/CPRA), European (GDPR), and international privacy standards, clients retain full authority to inspect, amend, export, or erase personal records at any moment by contacting concierge@budderflycollection.com.',
+    title: 'Your Privacy Rights',
+    body: 'Under California (CCPA/CPRA) and international privacy laws, you can ask to view, update, or delete your info anytime by emailing concierge@budderflycollection.com.',
   },
 ];
 
@@ -104,8 +104,7 @@ export function PrivacyModal({ isOpen, onClose }: PrivacyModalProps) {
             </span>
           </div>
           <p className="mt-4 font-serif text-xl leading-relaxed font-light text-[#141414] sm:text-2xl">
-            Every Budderfly Collection garment is guided by quiet restraint—and our stewardship of
-            your personal information follows that exact house discipline.
+            We keep your information simple and private. You browse here, and checkout happens securely on Etsy.
           </p>
         </div>
 
@@ -135,7 +134,7 @@ export function PrivacyModal({ isOpen, onClose }: PrivacyModalProps) {
               Client Privacy Concierge
             </p>
             <p className="mt-0.5">
-              Direct inquiries: concierge@budderflycollection.com · Los Angeles &amp; Malibu Atelier
+              Questions: concierge@budderflycollection.com · Playa del Rey, California
             </p>
           </div>
           <button
