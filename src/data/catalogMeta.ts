@@ -340,20 +340,6 @@ export const SEASONAL_CAROUSEL = [
     },
   },
   {
-    id: 'car-plant-based',
-    kicker: 'Signature Tee',
-    title: 'Plant Based',
-    cta: 'Shop Tees',
-    category: 'tees' as const,
-    season: 'spring-summer' as const,
-    image: {
-      src: '/assets/optimized/plant-based-tee-lg.webp',
-      srcSm: '/assets/optimized/plant-based-tee-sm.webp',
-      alt: 'Model seated in front of green ivy wearing white Plant Based Tee with small green leaf emblem',
-      focalPosition: 'center 22%',
-    },
-  },
-  {
     id: 'car-hoodies',
     kicker: 'Warm Layers',
     title: 'Hoodies & Fleece',

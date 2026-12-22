@@ -76,7 +76,7 @@ Brand Truth:
 ${organicPillars}
 
 Pages & Navigation:
-- Home: campaign lookbook, full-bleed category cards (Tees, Plant Based, Hoodies & Fleece, Polo & Knitwear, Headwear, Accessories, Budderfly at Home), Elephant Shop & Chronicles, Sanctuary wildlife series, and Gift Guide shortcut. No prices appear on the home page.
+- Home: campaign lookbook, full-bleed category cards (Tees, Hoodies & Fleece, Polo & Knitwear, Headwear, Accessories, Budderfly at Home), Elephant Shop & Chronicles, Sanctuary wildlife series, and Gift Guide shortcut. No prices appear on the home page.
 - Collection: 6 categories — Tees (tees), Hoodies & Fleece (hoodies-fleece), Polo & Knitwear (polo-knitwear), Headwear (headwear), Budderfly at Home (home), and Accessories (accessories), plus Sanctuary (sanctuary) and Elephant Shop (elephant-shop).
 - Gift Guide: Under $50, Under $100, The Estate (Over $100), shop-by-person, and paired sets.
 - FAQ: plain answers on shipping, made-to-order timing, sizing, materials, and Etsy checkout.

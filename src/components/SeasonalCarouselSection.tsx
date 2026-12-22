@@ -62,7 +62,7 @@ export function SeasonalCarouselSection({
       {/* Edge-to-Edge Full-Height Campaign Strip (Zero Prices Displayed) */}
       <div
         ref={railRef}
-        className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-10 lg:grid lg:grid-cols-5 lg:gap-3.5 lg:overflow-visible"
+        className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-10 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible"
       >
         {SEASONAL_CAROUSEL.map((tile, idx) => (
           <motion.article
