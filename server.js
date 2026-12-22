@@ -94,12 +94,6 @@ var PRODUCTS = [
         focalPosition: "center 16%"
       },
       {
-        src: "/assets/optimized/plant-manager-duo-lg.webp",
-        srcSm: "/assets/optimized/plant-manager-duo-sm.webp",
-        alt: "Black and studio male models wearing Warm Cream Plant Manager tee with official emerald Budderfly emblem",
-        focalPosition: "center 15%"
-      },
-      {
         src: "/assets/optimized/plant-manager-duo-women-lg.webp",
         srcSm: "/assets/optimized/plant-manager-duo-women-sm.webp",
         alt: "Two women wearing Natural Sand Plant Manager organic cotton tees",
