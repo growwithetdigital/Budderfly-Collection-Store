@@ -97,7 +97,7 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
   'surreal-smoke-rhino-hoodie':
     'https://www.etsy.com/listing/4646150258/surreal-smoke-rhino-hoodie-botanical',
 
-  // Home (7)
+  // Home (12)
   'canvas-wall-art-18x24':
     'https://www.etsy.com/listing/4646148128/canvas-wall-art-18x24-botanical-leaf',
   'the-painter-canvas-wall-art-24x24':
@@ -114,8 +114,18 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
   'tea-towel':
     'https://www.etsy.com/listing/4646148218/tea-towel-support-your-local-farmers',
   'organic-cotton-apron': 'https://www.etsy.com/listing/4646148876',
+  'bath-sheet-towel':
+    'https://www.etsy.com/listing/4646588443/bath-sheet-towel-oversized-cotton-terry',
+  'hand-towel':
+    'https://www.etsy.com/listing/4646588307/hand-towel-cotton-terry-fingertip-towel',
+  'face-towel-washcloth':
+    'https://www.etsy.com/listing/4646579602/face-towel-washcloth-13x13-single',
+  'beach-towel':
+    'https://www.etsy.com/listing/4646579760/beach-towel-single-botanical-leaf-corner',
+  'embroidered-leaf-beach-throw':
+    'https://www.etsy.com/listing/4646579900/embroidered-leaf-beach-throw-striped',
 
-  // Accessories (6)
+  // Accessories (7)
   'embroidered-leaf-scarf':
     'https://www.etsy.com/listing/4646148800/embroidered-leaf-scarf-heritage-prep',
   'embroidered-leaf-socks': 'https://www.etsy.com/listing/4646156599',
@@ -126,6 +136,8 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646157475/leaf-monogram-crew-socks-forest-all-over',
   'leaf-monogram-scarf':
     'https://www.etsy.com/listing/4646157557/leaf-monogram-scarf-mustard-gold',
+  'leaf-monogram-scarf-forest-green':
+    'https://www.etsy.com/listing/4646547128/leaf-monogram-scarf-forest-green',
   'estate-tote-bag':
     'https://www.etsy.com/listing/4646160492/estate-tote-bag-botanical-leaf-crest',
 };
@@ -181,12 +193,18 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'sherpa-fleece-throw-blanket': '',
   'tea-towel': '',
   'organic-cotton-apron': '',
+  'bath-sheet-towel': '',
+  'hand-towel': '',
+  'face-towel-washcloth': '',
+  'beach-towel': '',
+  'embroidered-leaf-beach-throw': '',
   'embroidered-leaf-scarf': '',
   'embroidered-leaf-socks': '',
   'knitted-leaf-pet-sweater': '',
   'leaf-logo-crew-socks': '',
   'leaf-monogram-crew-socks': '',
   'leaf-monogram-scarf': '',
+  'leaf-monogram-scarf-forest-green': '',
   'estate-tote-bag': '',
 };
 

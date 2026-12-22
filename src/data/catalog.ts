@@ -1505,7 +1505,7 @@ export const PRODUCTS: Product[] = [
   }),
 
   // =========================================================
-  // 6. HOME — BUDDERFLY AT HOME (7 live Etsy listings)
+  // 6. HOME — BUDDERFLY AT HOME (12 live Etsy listings)
   // =========================================================
   p({
     slug: 'canvas-wall-art-18x24',
@@ -1749,8 +1749,146 @@ export const PRODUCTS: Product[] = [
     complementaryIds: ['tea-towel', 'plant-manager-tee'],
   }),
 
+  p({
+    slug: 'bath-sheet-towel',
+    sku: 'BC-HM-048',
+    name: 'Bath Sheet Towel',
+    subtitle: 'Budderfly at Home · 35″ × 62″ Bath Sheet',
+    category: 'home',
+    season: 'year-round',
+    seasonLabel: 'Budderfly at Home',
+    toneFamily: 'sand-camel',
+    price: 60,
+    sizes: ['35″ × 62″'],
+    fitLabel: '35″ × 62″ bath sheet, one size',
+    fitNote: 'Oversized bath sheet size: 35″ × 62″.',
+    giftGroups: ['housewarming', 'the-host'],
+    description:
+      'One leaf. Nothing else. An oversized cotton terry bath sheet with a single leaf set low at the hem, the way a good house towel carries one quiet mark.',
+    seoDescription:
+      'Bath Sheet Towel by Budderfly Collection. Oversized 35x62 cotton terry bath sheet with a single printed leaf at the hem, in White or Navy. Made to order on Etsy. Take a look.',
+    fabricSpec: '100% cotton terry velour; single leaf printed at the hem band',
+    materialNote: 'Printed leaf (not embroidered). Offered in White and Navy. One size: 35″ × 62″. Part of the Budderfly towel set with the hand towel and face towel.',
+    colors: c('White', 'Navy'),
+    images: [
+      ext('https://images.printify.com/mockup/6b2ae56056390349d90eafc2/250895/169135/bath-sheet-towel-oversized-cotton-terry-bath-towel-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Bath Sheet Towel in White — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2ae56056390349d90eafc2/250897/169135/bath-sheet-towel-oversized-cotton-terry-bath-towel-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Bath Sheet Towel in Navy — exact Budderfly Collection design as sold on Etsy'),
+    ],
+    colorImages: {
+      'White': ext('https://images.printify.com/mockup/6b2ae56056390349d90eafc2/250895/169135/bath-sheet-towel-oversized-cotton-terry-bath-towel-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Bath Sheet Towel in White — exact Budderfly Collection design as sold on Etsy'),
+      'Navy': ext('https://images.printify.com/mockup/6b2ae56056390349d90eafc2/250897/169135/bath-sheet-towel-oversized-cotton-terry-bath-towel-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Bath Sheet Towel in Navy — exact Budderfly Collection design as sold on Etsy'),
+    },
+    complementaryIds: ['hand-towel', 'face-towel-washcloth', 'sherpa-fleece-throw-blanket'],
+  }),
+  p({
+    slug: 'hand-towel',
+    sku: 'BC-HM-049',
+    name: 'Hand Towel',
+    subtitle: 'Budderfly at Home · 11″ × 18″ Fingertip Towel',
+    category: 'home',
+    season: 'year-round',
+    seasonLabel: 'Budderfly at Home',
+    toneFamily: 'sand-camel',
+    price: 25,
+    sizes: ['11″ × 18″'],
+    fitLabel: '11″ × 18″ fingertip hand towel',
+    fitNote: 'Single size: 11″ × 18″.',
+    giftGroups: ['housewarming', 'the-host'],
+    description:
+      'One leaf. Nothing else. A cotton terry fingertip towel with a single leaf set at the hem, made for the bathroom sink or the guest bath.',
+    seoDescription:
+      'Hand Towel by Budderfly Collection. Cotton terry fingertip towel (11x18) with a single printed leaf at the hem, in White or Navy. Made to order on Etsy. Take a look.',
+    fabricSpec: '100% cotton terry velour; single leaf printed at the hem band',
+    materialNote: 'Printed leaf (not embroidered). Offered in White and Navy. One size: 11″ × 18″. Part of the Budderfly towel set.',
+    colors: c('White', 'Navy'),
+    images: [
+      ext('https://images.printify.com/mockup/6b2ae562bfc9ab52b30b538e/250889/168454/hand-towel-cotton-terry-fingertip-towel-11x18-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Hand Towel in White — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2ae562bfc9ab52b30b538e/250887/168454/hand-towel-cotton-terry-fingertip-towel-11x18-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Hand Towel in Navy — exact Budderfly Collection design as sold on Etsy'),
+    ],
+    colorImages: {
+      'White': ext('https://images.printify.com/mockup/6b2ae562bfc9ab52b30b538e/250889/168454/hand-towel-cotton-terry-fingertip-towel-11x18-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Hand Towel in White — exact Budderfly Collection design as sold on Etsy'),
+      'Navy': ext('https://images.printify.com/mockup/6b2ae562bfc9ab52b30b538e/250887/168454/hand-towel-cotton-terry-fingertip-towel-11x18-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Hand Towel in Navy — exact Budderfly Collection design as sold on Etsy'),
+    },
+    complementaryIds: ['bath-sheet-towel', 'face-towel-washcloth'],
+  }),
+  p({
+    slug: 'face-towel-washcloth',
+    sku: 'BC-HM-050',
+    name: 'Face Towel Washcloth',
+    subtitle: 'Budderfly at Home · 13″ × 13″',
+    category: 'home',
+    season: 'year-round',
+    seasonLabel: 'Budderfly at Home',
+    toneFamily: 'sand-camel',
+    price: 15,
+    sizes: ['13″ × 13″'],
+    fitLabel: '13″ × 13″ face towel and washcloth',
+    fitNote: 'Single size: 13″ × 13″.',
+    giftGroups: ['housewarming', 'the-host'],
+    description:
+      'One leaf. Nothing else. A soft face towel and washcloth with a single leaf in the corner, made for daily washing.',
+    seoDescription:
+      'Face Towel Washcloth by Budderfly Collection. Soft 13x13 washcloth with a single printed leaf in the corner, in White. Made to order on Etsy. Take a look.',
+    fabricSpec: 'Polyester front, 100% cotton back; single leaf printed in the corner',
+    materialNote: 'Printed leaf (not embroidered). White only. One size: 13″ × 13″. Part of the Budderfly towel set.',
+    colors: c('White'),
+    images: [ext('https://images.printify.com/mockup/6b2ae564861ea2ffb002e6cb/75135/21021/face-towel-washcloth-13x13-single-botanical-leaf-corner-quiet-luxury-bathroom-towel.jpg?camera_label=front', 'Face Towel Washcloth in White — exact Budderfly Collection design as sold on Etsy')],
+    complementaryIds: ['bath-sheet-towel', 'hand-towel'],
+  }),
+  p({
+    slug: 'beach-towel',
+    sku: 'BC-HM-051',
+    name: 'Beach Towel',
+    subtitle: 'Budderfly at Home · Beach',
+    category: 'home',
+    season: 'spring-summer',
+    seasonLabel: 'Budderfly at Home',
+    toneFamily: 'sand-camel',
+    price: 55,
+    sizes: ['30″ × 60″', '36″ × 72″'],
+    fitLabel: 'Beach towel, two sizes',
+    fitNote: 'Two sizes: 30″ × 60″ and 36″ × 72″.',
+    giftGroups: ['housewarming', 'for-anybody'],
+    description:
+      'One leaf. Nothing else. A soft beach towel with a single leaf set in the corner and the rest left clean.',
+    seoDescription:
+      'Beach Towel by Budderfly Collection. Soft beach towel with a single printed leaf in the corner, 30x60 or 36x72. Made to order on Etsy. Take a look.',
+    fabricSpec: 'Polyester front, cotton loop back; single leaf printed in the corner',
+    materialNote: 'Printed leaf (not embroidered). White. The 30″ × 60″ is $55; the 36″ × 72″ is $65 on Etsy.',
+    colors: c('White'),
+    images: [
+      ext('https://images.printify.com/mockup/6b2ae5657ed02a3d170f170b/44444/1013/beach-towel-single-botanical-leaf-corner-quiet-luxury-cotton-back-beach-towel.jpg?camera_label=front', 'Beach Towel in 30″ × 60″ — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2ae5657ed02a3d170f170b/44445/1014/beach-towel-single-botanical-leaf-corner-quiet-luxury-cotton-back-beach-towel.jpg?camera_label=front', 'Beach Towel in 36″ × 72″ — exact Budderfly Collection design as sold on Etsy'),
+    ],
+    complementaryIds: ['embroidered-leaf-beach-throw', 'sherpa-fleece-throw-blanket'],
+  }),
+  p({
+    slug: 'embroidered-leaf-beach-throw',
+    sku: 'BC-HM-052',
+    name: 'Embroidered Leaf Beach Throw',
+    subtitle: 'Budderfly at Home · 38.5″ × 70″',
+    category: 'home',
+    season: 'spring-summer',
+    seasonLabel: 'Budderfly at Home',
+    toneFamily: 'sand-camel',
+    price: 65,
+    tag: 'Embroidered',
+    sizes: ['38.5″ × 70″'],
+    fitLabel: '38.5″ × 70″ striped beach throw',
+    fitNote: 'Single size: 38.5″ × 70″, fringe at both ends.',
+    giftGroups: ['housewarming', 'for-anybody'],
+    description:
+      'One leaf, stitched. A striped cotton beach throw with a single leaf embroidered at the hem, fringed at both ends, from the beach to the game.',
+    seoDescription:
+      'Embroidered Leaf Beach Throw by Budderfly Collection. Striped cotton throw (38.5x70) with one embroidered leaf at the hem, in Sahara/White. Made to order on Etsy. Take a look.',
+    fabricSpec: '100% cotton striped throw; single leaf embroidered at the hem band; fringe at top and bottom',
+    materialNote: 'Embroidered leaf. Sahara/White only. One size: 38.5″ × 70″.',
+    colors: c('Sahara/White'),
+    images: [ext('https://images.printify.com/mockup/6b2ae55f56390349d90eafbf/252408/126484/embroidered-leaf-beach-throw-striped-cotton-throw-single-embroidered-leaf-quiet-luxury-beach.jpg?camera_label=front', 'Embroidered Leaf Beach Throw in Sahara/White — exact Budderfly Collection design as sold on Etsy')],
+    complementaryIds: ['beach-towel', 'sherpa-fleece-throw-blanket'],
+  }),
   // =========================================================
-  // 7. ACCESSORIES (6 live Etsy listings)
+  // 7. ACCESSORIES (7 live Etsy listings)
   // =========================================================
   p({
     slug: 'embroidered-leaf-scarf',
@@ -1911,6 +2049,34 @@ export const PRODUCTS: Product[] = [
     colors: c('Mustard Gold'),
     images: [jpg('accessories-leaf-monogram-scarf.jpg', 'Leaf Monogram Scarf — professional campaign mockup'), ext('https://images.printify.com/mockup/6b297027c5a7945a4d01b482/100848/93994/leaf-monogram-scarf-mustard-gold-botanical-repeat-scarf-quiet-luxury-wrap-botanical-gift.jpg?camera_label=flat', 'Leaf Monogram Scarf in 27" × 71 in — exact Budderfly Collection design as sold on Etsy')],
     complementaryIds: ['embroidered-leaf-scarf', 'classic-cuffed-beanie'],
+  }),
+  p({
+    slug: 'leaf-monogram-scarf-forest-green',
+    sku: 'BC-AC-052',
+    name: 'Leaf Monogram Scarf — Forest Green',
+    subtitle: 'Printed Scarf · 27″ × 71″',
+    category: 'accessories',
+    season: 'fall-winter',
+    seasonLabel: 'Accessories',
+    toneFamily: 'forest-sage',
+    price: 45,
+    sizes: ['27″ × 71″'],
+    fitLabel: '27″ × 71″ printed scarf',
+    fitNote: 'Single size: 27″ × 71″.',
+    giftGroups: ['the-collector', 'for-anybody'],
+    description:
+      'Our leaf in antique gold, repeated across a deep forest green ground. An original Budderfly pattern, printed, and made to order.',
+    seoDescription:
+      'Leaf Monogram Scarf in Forest Green (27x71) by Budderfly Collection. Antique gold leaf monogram on deep forest green, printed and made to order on Etsy. Take a look.',
+    fabricSpec: 'Printed scarf, 27″ × 71″ (not embroidered); lightweight polyester, one-sided print',
+    materialNote: 'Printed pattern — NOT embroidered. Size: 27″ × 71″.',
+    colors: c('Forest Green'),
+    images: [
+      ext('https://images.printify.com/mockup/6b2ae552861ea2ffb002e6b2/100848/94059/leaf-monogram-scarf-forest-green-botanical-repeat-scarf-quiet-luxury-wrap-botanical-gift.jpg?camera_label=person', 'Leaf Monogram Scarf — Forest Green worn — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2ae552861ea2ffb002e6b2/100848/93994/leaf-monogram-scarf-forest-green-botanical-repeat-scarf-quiet-luxury-wrap-botanical-gift.jpg?camera_label=flat', 'Leaf Monogram Scarf — Forest Green flat — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2ae552861ea2ffb002e6b2/100848/93941/leaf-monogram-scarf-forest-green-botanical-repeat-scarf-quiet-luxury-wrap-botanical-gift.jpg?camera_label=folded', 'Leaf Monogram Scarf — Forest Green folded — exact Budderfly Collection design as sold on Etsy'),
+    ],
+    complementaryIds: ['leaf-monogram-scarf', 'embroidered-leaf-scarf'],
   }),
   p({
     slug: 'estate-tote-bag',
