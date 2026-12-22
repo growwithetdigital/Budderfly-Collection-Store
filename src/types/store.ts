@@ -63,6 +63,7 @@ export interface Product {
   sizes: string[];
   colors: ProductColor[];
   images: ProductMedia[];
+  colorImages?: Record<string, ProductMedia>;
   complementaryIds: string[];
   stylingNote: string;
   giftGroups?: GiftPersonGroup[];

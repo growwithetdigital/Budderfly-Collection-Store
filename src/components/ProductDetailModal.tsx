@@ -5,7 +5,7 @@ import { SITE_CONFIG } from '../config/siteConfig';
 import { getComplementaryProducts } from '../data/catalog';
 import { getProductEtsyUrl } from '../data/etsyLinks';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
-import { formatProductPrice, type Product } from '../types/store';
+import { formatProductPrice, type Product, type ProductMedia } from '../types/store';
 import { trackEtsyClick } from '../utils/analytics';
 import { ResilientImage } from './ResilientImage';
 import type { SizeGuideTab } from './SizeGuideModal';
@@ -28,8 +28,17 @@ export function ProductDetailModal({
   );
   const [selectedColorIndex, setSelectedColorIndex] = useState<number>(0);
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
+  const [colorFlat, setColorFlat] = useState<ProductMedia | null>(null);
 
   useBodyScrollLock(Boolean(product));
+
+  useEffect(() => {
+    if (!product) return;
+    setSelectedSize(product.sizes.includes('M') ? 'M' : product.sizes[0]);
+    setSelectedColorIndex(0);
+    setActiveImageIndex(0);
+    setColorFlat(null);
+  }, [product]);
 
   useEffect(() => {
     if (!product) return;
@@ -43,7 +52,7 @@ export function ProductDetailModal({
   if (!product) return null;
 
   const activeColor = product.colors[selectedColorIndex] ?? product.colors[0] ?? null;
-  const activeImage = product.images[activeImageIndex] || product.images[0];
+  const activeImage = colorFlat ?? (product.images[activeImageIndex] || product.images[0]);
   const productEtsyUrl = getProductEtsyUrl(product);
   const priceLabel = formatProductPrice(product);
   const complementary = getComplementaryProducts(product.complementaryIds, [product.id], 3);
@@ -93,10 +102,13 @@ export function ProductDetailModal({
                   <button
                     key={`${img.src}-${idx}`}
                     type="button"
-                    onClick={() => setActiveImageIndex(idx)}
+                    onClick={() => {
+                      setColorFlat(null);
+                      setActiveImageIndex(idx);
+                    }}
                     aria-label={`View photo ${idx + 1} for ${product.name}`}
                     className={`aspect-[3/4] overflow-hidden border transition-all cursor-pointer ${
-                      idx === activeImageIndex
+                      idx === activeImageIndex && !colorFlat
                         ? 'border-[#102017] ring-1 ring-[#102017]'
                         : 'border-black/15 opacity-70 hover:opacity-100'
                     }`}
@@ -169,9 +181,7 @@ export function ProductDetailModal({
                         type="button"
                         onClick={() => {
                           setSelectedColorIndex(idx);
-                          if (product.images[idx]) {
-                            setActiveImageIndex(idx);
-                          }
+                          setColorFlat(product.colorImages?.[color.name] ?? null);
                         }}
                         aria-label={`Preview color ${color.name}`}
                         aria-pressed={idx === selectedColorIndex}
