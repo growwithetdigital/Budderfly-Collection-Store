@@ -86,6 +86,7 @@ export function SeasonalCarouselSection({
                 alt={tile.image.alt}
                 focalPosition={tile.image.focalPosition}
                 hoverZoom
+                priority
                 title={tile.title}
               />
             </button>
