@@ -16,6 +16,7 @@ interface FooterProps {
   onOpenPrivacy: () => void;
   onOpenQuiz: () => void;
   onOpenSizeGuide: () => void;
+  onOpenAbout?: () => void;
 }
 
 export function Footer({
@@ -26,6 +27,7 @@ export function Footer({
   onOpenPrivacy,
   onOpenQuiz,
   onOpenSizeGuide,
+  onOpenAbout,
 }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -232,6 +234,17 @@ export function Footer({
               Budderfly Collection
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F4]/80">
+              {onOpenAbout && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenAbout}
+                    className="text-left hover:text-white cursor-pointer"
+                  >
+                    About Us &amp; Founder&apos;s Note
+                  </button>
+                </li>
+              )}
               <li>
                 <button
                   type="button"

@@ -43,16 +43,16 @@ export const STORE_CONFIG = {
     ],
   },
   concierge: {
-    endpoint: '/api/concierge',
-    title: 'Budderfly Concierge',
-    subtitle: 'Sizing, Fabrics & Etsy Guide',
+    contactEmail: 'budderflywear@gmail.com',
+    title: 'Budderfly Guide',
+    subtitle: 'Instant Help · Style & Gift Quizzes',
     welcomeMessage:
-      'Hey, welcome to Budderfly Collection. Ask me about sizing, what each piece is made of, gift sets, or how ordering on Etsy works.',
+      'Hey, welcome to Budderfly Collection. Pick a quick 2–3 question quiz or direct answer below — no waiting. Still have a question? You can message us straight at budderflywear@gmail.com.',
     starterChips: [
-      'Best tee or polo?',
-      'Which pieces are organic?',
-      'Shipping & Etsy checkout',
-      'Gift ideas under $50',
+      'Find my piece (style, color, size)',
+      'Gift ideas quiz',
+      'Sizing & fit help',
+      'Shipping, returns & exchanges',
     ],
   },
 } as const;

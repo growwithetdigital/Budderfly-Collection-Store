@@ -5,6 +5,7 @@
 
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { AboutFounderSection } from './components/AboutFounderSection';
 import { CategoryBandsSection } from './components/CategoryBandsSection';
 import { CollectionGrid } from './components/CollectionGrid';
 import { Footer } from './components/Footer';
@@ -307,6 +308,23 @@ export default function App() {
     }
   }, []);
 
+  const handleJumpToAbout = useCallback(() => {
+    const scrollToAbout = () => {
+      const el = document.getElementById('about-us');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+    if (activeView !== 'home') {
+      setSelectedProduct(null);
+      setActiveView('home');
+      pushUrl(buildRoutePath('home', 'all', null));
+      window.setTimeout(scrollToAbout, 120);
+      return;
+    }
+    scrollToAbout();
+  }, [activeView, pushUrl]);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-white text-[#141414]">
@@ -416,6 +434,11 @@ export default function App() {
                   onOpenGiftGuide={() => handleSelectView('gift-guide')}
                   onOpenQuiz={() => setIsQuizOpen(true)}
                 />
+
+                <AboutFounderSection
+                  onOpenSection={handleOpenSection}
+                  onOpenFaq={() => handleSelectView('faq')}
+                />
               </motion.div>
             )}
           </AnimatePresence>
@@ -429,6 +452,7 @@ export default function App() {
           onOpenPrivacy={() => setIsPrivacyOpen(true)}
           onOpenQuiz={() => setIsQuizOpen(true)}
           onOpenSizeGuide={() => handleOpenSizeGuide('tops')}
+          onOpenAbout={handleJumpToAbout}
         />
 
         <Suspense fallback={null}>
@@ -489,6 +513,7 @@ export default function App() {
             )}
             onSelectProduct={handleSelectProduct}
             onOpenSection={handleOpenSection}
+            onOpenSizeGuide={handleOpenSizeGuide}
             onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
             onOpenPrivacy={() => setIsPrivacyOpen(true)}
             onOpenQuiz={() => setIsQuizOpen(true)}

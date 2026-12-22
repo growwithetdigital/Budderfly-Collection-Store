@@ -403,7 +403,7 @@ export const SEASONAL_CAROUSEL = [
 
 export const FOUNDER_PROFILE = {
   name: 'Eric Thomas',
-  role: 'Founder',
+  role: 'Founder & CEO',
   quote:
     'I started Budderfly Collection because cannabis culture deserves better representation—clothes you feel good wearing around anybody, with one small leaf and nothing extra.',
   noteParagraphs: [
