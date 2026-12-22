@@ -98,6 +98,8 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
   // Home (7)
   'canvas-wall-art-18x24':
     'https://www.etsy.com/listing/4646148128/canvas-wall-art-18x24-botanical-leaf',
+  'the-painter-canvas-wall-art-24x24':
+    'https://www.etsy.com/listing/4646510677/the-painter-canvas-wall-art-24x24-starry',
   'leaf-throw-pillow-wheat-sand': 'https://www.etsy.com/listing/4646147548',
   'lumbar-pillow':
     'https://www.etsy.com/listing/4646148408/lumbar-pillow-wheat-sand-single-leaf',
@@ -166,6 +168,7 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'surreal-smoke-panther-hoodie': '',
   'surreal-smoke-rhino-hoodie': '',
   'canvas-wall-art-18x24': '',
+  'the-painter-canvas-wall-art-24x24': '',
   'leaf-throw-pillow-wheat-sand': '',
   'lumbar-pillow': '',
   'oakmoss-and-amber-candle': '',
