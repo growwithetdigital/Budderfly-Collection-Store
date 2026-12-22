@@ -1031,6 +1031,7 @@ export const PRODUCTS: Product[] = [
     colors: c('Baby Pink', 'Black', 'Dark Grey', 'Olive', 'Royal', 'Spruce'),
     images: [
       opt('beanie-charcoal-model', 'Black male model wearing dark grey Classic Cuffed Beanie with cream crewneck and sweatpants', 'center 16%'),
+      v2('beanie_model_editorial_1797045879044.jpg', 'Black woman on a coastal terrace wearing charcoal Classic Cuffed Beanie with green leaf and an olive tweed blazer'),
       ext('https://images.printify.com/mockup/6a97bc0f602dd54e1a0dd6fd/116426/109382/classic-cuffed-beanie-embroidered-cannabis-leaf-hat-botanical-winter-cap-quiet-luxury-streetwear-headwear.jpg?camera_label=front', 'Classic Cuffed Beanie in Olive — exact Budderfly Collection design as sold on Etsy'),
     ],
     complementaryIds: ['enjoy-budderfly-hoodie', 'embroidered-leaf-duck-cloth-work-jacket'],
@@ -1335,7 +1336,10 @@ export const PRODUCTS: Product[] = [
     fabricSpec: 'Organic cotton bib apron with leaf crest',
     materialNote: 'Organic cotton. Saved colors include Red; see Etsy listing for current colors.',
     colors: c('Rope', 'Black', 'Navy', 'Red'),
-    images: [ext('https://files.cdn.printful.com/files/d9c/d9c7994e3c48c3f9f4547ca0acb4bd61_preview.png', 'Organic Cotton Apron — Leaf Crest Bib Apron in Rope — exact Budderfly Collection design as sold on Etsy')],
+    images: [
+      v2('v2_home_kitchen_1797919352810.jpg', 'Black woman in a bright kitchen wearing the natural Organic Cotton Apron with green leaf crest'),
+      ext('https://files.cdn.printful.com/files/d9c/d9c7994e3c48c3f9f4547ca0acb4bd61_preview.png', 'Organic Cotton Apron — Leaf Crest Bib Apron in Rope — exact Budderfly Collection design as sold on Etsy'),
+    ],
     complementaryIds: ['tea-towel', 'plant-manager-tee'],
   }),
 
@@ -1414,7 +1418,10 @@ export const PRODUCTS: Product[] = [
     fabricSpec: 'Knitted pet sweater; see Etsy listing for fiber content',
     materialNote: 'Small-to-medium dogs only — large-dog sizes are not offered.',
     colors: c('Custom'),
-    images: [ext('https://files.cdn.printful.com/files/b5a/b5a9d8f9ca9d83e628be9e15f69475b9_preview.png', 'Knitted Leaf Pet Sweater in Custom — exact Budderfly Collection design as sold on Etsy')],
+    images: [
+      v2('v2_pet_sweater_1797919352849.jpg', 'Black man on a sunlit porch with his dog wearing the forest Knitted Leaf Pet Sweater with cream leaf motif'),
+      ext('https://files.cdn.printful.com/files/b5a/b5a9d8f9ca9d83e628be9e15f69475b9_preview.png', 'Knitted Leaf Pet Sweater in Custom — exact Budderfly Collection design as sold on Etsy'),
+    ],
     complementaryIds: ['sherpa-fleece-throw-blanket', 'leaf-throw-pillow-wheat-sand'],
   }),
   p({
