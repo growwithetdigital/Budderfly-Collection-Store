@@ -365,10 +365,10 @@ export const SEASONAL_CAROUSEL = [
     category: 'polo-staples' as const,
     season: 'spring-summer' as const,
     image: {
-      src: '/assets/optimized/polo-forest-lg.webp',
-      srcSm: '/assets/optimized/polo-forest-sm.webp',
-      alt: 'Black male model on a sunlit terrace wearing forest green Embroidered Leaf Polo and sand trousers',
-      focalPosition: 'center 14%',
+      src: '/assets/optimized/polo-navy-model-lg.webp',
+      srcSm: '/assets/optimized/polo-navy-model-sm.webp',
+      alt: 'Smiling Black male model wearing navy Embroidered Leaf Polo with one small green leaf on the chest',
+      focalPosition: 'center 12%',
     },
   },
   {
@@ -450,7 +450,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-shipping',
     question: 'How does shipping work?',
     answer:
-      'U.S. orders of $200 and up ship free. Orders under $200 have shipping charged and calculated at checkout on Etsy. Because each item is made to order, delivery windows appear clearly on Etsy before you pay.',
+      'Free U.S. shipping on all orders. Because each item is made to order, delivery windows appear clearly on Etsy before you pay.',
   },
   {
     id: 'faq-made-to-order',

@@ -88,7 +88,7 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
       ['embroidered-leaf-classic-dad-hat', 'tea-towel', 'oakmoss-and-amber-candle'].includes(p.id)
     );
     return {
-      text: 'Easy gifts under $50 with no size stress: the Embroidered Leaf Classic Dad Hat ($40), Oakmoss and Amber Candle ($40), or Tea Towel ($25). Orders $200 and up ship free in the U.S.',
+      text: 'Easy gifts under $50 with no size stress: the Embroidered Leaf Classic Dad Hat ($40), Oakmoss and Amber Candle ($40), or Tea Towel ($25). Free U.S. shipping on all orders.',
       recommendations: giftPicks,
     };
   }

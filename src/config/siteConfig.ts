@@ -26,19 +26,19 @@ export const SITE_CONFIG = {
   kitFormUrl: 'REPLACE_ME_KIT_FORM_URL',
   ga4Id: 'REPLACE_ME_GA4_ID',
 
-  freeShippingThresholdUsd: 200,
+  freeShippingThresholdUsd: 0,
 
   // Verbatim brand copy
-  announcementText: 'Free U.S. shipping on orders $200+ · Checkout securely on Etsy',
+  announcementText: 'Free U.S. shipping on all orders · Checkout securely on Etsy',
   houseLine:
     'Rooted in nature. Inspired by sustainability. Committed to a better relationship with our planet.',
   trustBlock:
     'Checkout is secure on Etsy. Everything is made to order. We tell you exactly what each piece is made of.',
   betweenSizesNote: 'Between sizes? Size up for a relaxed fit.',
   shippingSummary:
-    'Free U.S. shipping on orders $200+. Under $200, shipping is charged and calculated at checkout.',
+    'Free U.S. shipping on all orders. International shipping is calculated at checkout.',
   footerTagline: 'Los Angeles, California · Checkout securely on Etsy',
-  giftGuideShippingLine: 'Orders $200 and up ship free in the U.S.',
+  giftGuideShippingLine: 'Free U.S. shipping on all orders.',
 
   socialLinks: [
     { name: 'Instagram', url: 'https://www.instagram.com/budderflycollection_' },

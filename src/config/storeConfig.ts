@@ -28,7 +28,7 @@ export const STORE_CONFIG = {
     returnsPolicy:
       'Because items are made to order, returns and exchanges follow the shop policy shown on Etsy. Message us on Etsy or email concierge@budderflycollection.com if something arrives damaged or wrong.',
     internationalShipping:
-      'U.S. orders $200 and up ship free. Under $200, and for international orders, shipping is charged and calculated at checkout on Etsy.',
+      'Free U.S. shipping on all orders. For international orders, shipping is calculated at checkout on Etsy.',
   },
   philosophy: {
     core: 'Budderfly Collection — Homegrown Couture. A Black-owned fashion and home brand from Los Angeles, California. Cannabis culture deserves better representation. Changing perceptions without announcing that we are changing perceptions.',

@@ -200,7 +200,7 @@ export default function App() {
       applySeoMeta({
         title: 'Gift Guide | Budderfly Collection',
         description:
-          'Simple gift ideas from Budderfly Collection — under $50, under $100, and over $100, plus ready-made sets. Orders $200+ ship free in the U.S. Take a look.',
+          'Simple gift ideas from Budderfly Collection — under $50, under $100, and over $100, plus ready-made sets. Free U.S. shipping on all orders. Take a look.',
         path: '/gift-guide',
         jsonLd: buildCategoryJsonLd('Gift Guide', '/gift-guide'),
       });
