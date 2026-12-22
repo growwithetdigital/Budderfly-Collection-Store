@@ -26,14 +26,14 @@ export function HeroCampaign({
 
   return (
     <section ref={heroRef} id="top" className="relative overflow-hidden bg-[#102017]">
-      {/* Responsive Frame: Full 16:9 Uncropped Campaign Scene on Mobile, Full-Bleed Atmospheric Plate on Desktop */}
-      <div className="relative w-full overflow-hidden md:h-[80vh] md:min-h-[540px] lg:h-[88vh]">
+      {/* Responsive Frame: Full 16:9 Uncropped Campaign Scene Above the Green Bar on Mobile & Desktop */}
+      <div className="relative w-full overflow-hidden">
         <motion.div
           initial={{ opacity: 0.94, scale: 1.07 }}
           animate={{ opacity: 1, scale: 1.05 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           style={{ y: plateY }}
-          className="relative flex aspect-[16/9] w-full items-center justify-center will-change-transform md:aspect-auto md:h-full"
+          className="relative flex aspect-[16/9] w-full items-center justify-center will-change-transform"
         >
           {/* Aspect-locked 16:9 Scene Wrapper guarantees base photo & ambient SVG stay pixel-aligned at every viewport size */}
           <div className="relative aspect-[16/9] min-h-full w-full min-w-full shrink-0">
@@ -606,16 +606,16 @@ export function HeroCampaign({
           </div>
         </motion.div>
 
-        {/* Measured Gradient Scrim for Seamless Editorial Transition */}
+        {/* Subtle Bottom Fade Seam into the Green Bar */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#102017] via-[#102017]/60 to-transparent md:inset-0 md:h-full md:bg-gradient-to-t md:from-black/75 md:via-black/20 md:to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#102017] via-[#102017]/55 to-transparent sm:h-20"
         />
       </div>
 
-      {/* Bottom-Centered Editorial Lockup */}
-      <div className="relative bg-[#102017] px-4 pt-5 pb-8 text-center text-white md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent md:px-10 md:pt-0 md:pb-12">
-        <div className="mx-auto max-w-4xl text-center md:pointer-events-auto">
+      {/* Dedicated Green Editorial Bar Beneath the Hero Image on Mobile & Desktop */}
+      <div className="relative border-t border-[#102017] bg-[#102017] px-4 pt-5 pb-8 text-center text-white md:px-10 md:pt-8 md:pb-12">
+        <div className="mx-auto max-w-4xl text-center">
           <p className="mx-auto text-center text-xs font-medium tracking-[0.26em] text-white/95 uppercase sm:text-sm md:text-base">
             Budderfly Collection
           </p>
