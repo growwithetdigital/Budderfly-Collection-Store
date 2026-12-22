@@ -58,8 +58,6 @@ const SizeGuideModal = lazy(() =>
   import('./components/SizeGuideModal').then((m) => ({ default: m.SizeGuideModal }))
 );
 
-const WISHLIST_STORAGE_KEY = 'budderfly_wishlist_v1';
-
 const CATEGORY_SLUGS = new Set<CategoryFilter>([
   'tees',
   'hoodies-fleece',
@@ -124,16 +122,6 @@ function buildRoutePath(view: AppView, category: CategoryFilter, product: Produc
   return '/';
 }
 
-function readWishlist(): string[] {
-  try {
-    const raw = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
-    if (!raw) return [];
-    return JSON.parse(raw) as string[];
-  } catch {
-    return [];
-  }
-}
-
 export default function App() {
   const initialRouteRef = useRef<ParsedRoute | null>(null);
   if (initialRouteRef.current === null && typeof window !== 'undefined') {
@@ -141,7 +129,6 @@ export default function App() {
   }
   const initial = initialRouteRef.current ?? { view: 'home' as AppView, category: 'all' as CategoryFilter, product: null };
 
-  const [wishlist, setWishlist] = useState<string[]>(() => readWishlist());
   const [activeView, setActiveView] = useState<AppView>(initial.view);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>(initial.category);
   const [searchQuery, setSearchQuery] = useState('');
@@ -175,14 +162,6 @@ export default function App() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [wishlist]);
 
   useEffect(() => {
     if (selectedProduct) {
@@ -246,14 +225,6 @@ export default function App() {
   const handleOpenSizeGuide = useCallback((tab: SizeGuideTab = 'tops') => {
     setSizeGuideTab(tab);
     setIsSizeGuideOpen(true);
-  }, []);
-
-  const handleToggleWishlist = useCallback((productId: string) => {
-    setWishlist((prev) =>
-      prev.includes(productId)
-        ? prev.filter((id) => id !== productId)
-        : [...prev, productId]
-    );
   }, []);
 
   const handleSelectView = useCallback(
@@ -390,7 +361,6 @@ export default function App() {
                   activeCategory={activeCategory}
                   searchQuery={searchQuery}
                   sortBy={sortBy}
-                  wishlist={wishlist}
                   onCategoryChange={(cat) => {
                     setActiveCategory(cat);
                     pushUrl(buildRoutePath('collection', cat, null));
@@ -398,7 +368,6 @@ export default function App() {
                   onSearchChange={setSearchQuery}
                   onSortChange={setSortBy}
                   onSelectProduct={handleSelectProduct}
-                  onToggleWishlist={handleToggleWishlist}
                   onOpenQuiz={() => setIsQuizOpen(true)}
                   onOpenSizeGuide={() => handleOpenSizeGuide('tops')}
                   onReturnHome={() => handleSelectView('home')}
@@ -460,9 +429,7 @@ export default function App() {
             <ProductDetailModal
               key={selectedProduct.id}
               product={selectedProduct}
-              isWishlisted={wishlist.includes(selectedProduct.id)}
               onClose={handleCloseProduct}
-              onToggleWishlist={handleToggleWishlist}
               onSelectProduct={handleSelectProduct}
               onOpenSizeGuide={handleOpenSizeGuide}
             />

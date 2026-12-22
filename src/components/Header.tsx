@@ -61,7 +61,7 @@ export function Header({
     <div className="sticky top-0 z-40 w-full">
       {showAnnouncement && (
         <div className="relative flex min-h-9 items-center justify-between border-b border-white/10 bg-[#102017] px-3 py-1.5 text-[11px] tracking-[0.06em] text-white sm:px-8">
-          <div className="hidden w-36 text-[10px] tracking-[0.14em] text-white/65 uppercase xl:block">
+          <div className="hidden w-36 whitespace-nowrap text-[10px] tracking-[0.14em] text-white/65 uppercase xl:block">
             Homegrown Couture
           </div>
 
@@ -89,7 +89,7 @@ export function Header({
         </div>
       )}
 
-      <header className="border-b border-black/10 bg-white/95 backdrop-blur-md">
+      <header className="border-b border-black/10 bg-white">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-3 sm:gap-5 sm:px-8 sm:py-3.5">
           <a
             href="/"

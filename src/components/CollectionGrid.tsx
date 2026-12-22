@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, Heart, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Search, SlidersHorizontal } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
 import { CATEGORY_DEFINITIONS } from '../data/catalog';
@@ -18,12 +18,10 @@ interface CollectionGridProps {
   activeCategory: CategoryFilter;
   searchQuery: string;
   sortBy: SortOption;
-  wishlist: string[];
   onCategoryChange: (cat: CategoryFilter) => void;
   onSearchChange: (q: string) => void;
   onSortChange: (sort: SortOption) => void;
   onSelectProduct: (product: Product) => void;
-  onToggleWishlist: (productId: string) => void;
   onOpenQuiz: () => void;
   onOpenSizeGuide: () => void;
   onReturnHome: () => void;
@@ -36,12 +34,10 @@ export function CollectionGrid({
   activeCategory,
   searchQuery,
   sortBy,
-  wishlist,
   onCategoryChange,
   onSearchChange,
   onSortChange,
   onSelectProduct,
-  onToggleWishlist,
   onOpenQuiz,
   onOpenSizeGuide,
   onReturnHome,
@@ -214,7 +210,6 @@ export function CollectionGrid({
           <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product, index) => {
               const primaryImage = product.images[0];
-              const isWishlisted = wishlist.includes(product.id);
               const etsyUrl = getProductEtsyUrl(product);
               const priceLabel = formatProductPrice(product);
 
@@ -252,22 +247,6 @@ export function CollectionGrid({
                           />
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => onToggleWishlist(product.id)}
-                          aria-label={
-                            isWishlisted
-                              ? `Remove ${product.name} from saved pieces`
-                              : `Save ${product.name}`
-                          }
-                          className="absolute top-3.5 right-3.5 flex h-11 w-11 items-center justify-center bg-white/85 text-[#141414] backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017] cursor-pointer"
-                        >
-                          <Heart
-                            className={`h-4 w-4 stroke-[1.5] ${
-                              isWishlisted ? 'fill-[#102017] text-[#102017]' : ''
-                            }`}
-                          />
-                        </button>
 
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 grid-cols-2 divide-x divide-black/10 border-t border-black/10 bg-white/95 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 lg:grid">
                           <button

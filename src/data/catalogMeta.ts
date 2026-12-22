@@ -379,9 +379,9 @@ export const SEASONAL_CAROUSEL = [
     category: 'polo-staples' as const,
     season: 'spring-summer' as const,
     image: {
-      src: '/assets/optimized/polo-forest-lg.webp',
-      srcSm: '/assets/optimized/polo-forest-sm.webp',
-      alt: 'Black male model on a sunlit terrace wearing forest green Embroidered Leaf Polo and sand trousers',
+      src: '/src/assets/images/editorial_polo_navy_1797943869677.jpg',
+      srcSm: '/src/assets/images/editorial_polo_navy_1797943869677.jpg',
+      alt: 'Black male model wearing navy Embroidered Leaf Polo with one small green leaf on the chest',
       focalPosition: 'center 14%',
     },
   },
@@ -441,8 +441,8 @@ export const GIFT_GUIDE_SETS: GiftGuideSet[] = [
       { productId: 'sherpa-fleece-throw-blanket', label: 'Sherpa Fleece Throw Blanket 50x60 ($60)' },
       { productId: 'leaf-throw-pillow-wheat-sand', label: 'Leaf Throw Pillow 18x18 ($40)' },
     ],
-    image: '/src/assets/images/budderfly_home_clean_1797933888706.jpg',
-    imageAlt: 'Cream linen sofa styled with the wheat sand 18×18 leaf throw pillow and forest-and-gold striped cream throw blanket',
+    image: 'https://images.printify.com/mockup/6b2a08c69833383d980cae21/41656/439/sherpa-fleece-throw-blanket-50x60-ivory-botanical-leaf-blanket-forest-stripe-quiet-luxury-home-gift.jpg?camera_label=front',
+    imageAlt: 'Sherpa Fleece Throw Blanket 50x60 in ivory with forest stripe and Budderfly Collection leaf, exact design as sold on Etsy',
   },
   {
     id: 'greenhouse-set',

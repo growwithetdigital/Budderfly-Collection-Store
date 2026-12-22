@@ -120,6 +120,8 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646157475/leaf-monogram-crew-socks-forest-all-over',
   'leaf-monogram-scarf':
     'https://www.etsy.com/listing/4646157557/leaf-monogram-scarf-mustard-gold',
+  'estate-tote-bag':
+    'https://www.etsy.com/listing/4646160492/estate-tote-bag-botanical-leaf-crest',
 };
 
 /**
@@ -176,6 +178,7 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'leaf-logo-crew-socks': '',
   'leaf-monogram-crew-socks': '',
   'leaf-monogram-scarf': '',
+  'estate-tote-bag': '',
 };
 
 export function getProductEtsyUrl(product: {

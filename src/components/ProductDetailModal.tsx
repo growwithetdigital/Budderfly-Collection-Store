@@ -1,4 +1,4 @@
-import { ExternalLink, Heart, X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
@@ -12,18 +12,14 @@ import type { SizeGuideTab } from './SizeGuideModal';
 
 interface ProductDetailModalProps {
   product: Product | null;
-  isWishlisted: boolean;
   onClose: () => void;
-  onToggleWishlist: (productId: string) => void;
   onSelectProduct: (product: Product) => void;
   onOpenSizeGuide: (tab: SizeGuideTab) => void;
 }
 
 export function ProductDetailModal({
   product,
-  isWishlisted,
   onClose,
-  onToggleWishlist,
   onSelectProduct,
   onOpenSizeGuide,
 }: ProductDetailModalProps) {
@@ -256,14 +252,6 @@ export function ProductDetailModal({
                     <ExternalLink className="h-3.5 w-3.5 text-[#E9D19C]" aria-hidden="true" />
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={() => onToggleWishlist(product.id)}
-                    aria-label={isWishlisted ? 'Remove from saved pieces' : 'Save piece'}
-                    className="flex min-h-[50px] w-12 shrink-0 items-center justify-center border border-[#14281D]/25 bg-white text-[#14281D] transition-colors hover:border-[#14281D] cursor-pointer"
-                  >
-                    <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-[#14281D]' : ''}`} />
-                  </button>
                 </div>
 
                 <p className="mt-2.5 text-[11px] leading-relaxed text-[#141414]/70">
