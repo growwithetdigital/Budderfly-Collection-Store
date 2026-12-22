@@ -16,7 +16,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/',
     headline: 'Budderfly Collection',
     description:
-      'Browse all 50 live pieces from Budderfly Collection — tees, hoodies, polos, jackets, headwear, home goods, and accessories. Order directly on Etsy.',
+      'Browse all 51 live pieces from Budderfly Collection — tees, hoodies, polos, jackets, headwear, home goods, and accessories. Order directly on Etsy.',
   },
   {
     id: 'tees',
