@@ -1080,7 +1080,7 @@ export const PRODUCTS: Product[] = [
     season: 'year-round',
     seasonLabel: 'Headwear',
     toneFamily: 'sand-camel',
-    price: 35,
+    price: 40,
     sizes: ['See Etsy listing'],
     fitLabel: 'Adjustable corduroy cap',
     fitNote: 'See Etsy listing for current colors.',
