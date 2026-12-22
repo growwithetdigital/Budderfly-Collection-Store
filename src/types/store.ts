@@ -10,7 +10,7 @@ export type CategoryFilter =
   | 'sanctuary'
   | 'elephant-shop';
 
-export type ProductCategory = Exclude<CategoryFilter, 'all' | 'sanctuary' | 'elephant-shop'>;
+export type ProductCategory = Exclude<CategoryFilter, 'all' | 'elephant-shop'>;
 
 export type SeasonFilter = 'all' | 'spring-summer' | 'fall-winter';
 

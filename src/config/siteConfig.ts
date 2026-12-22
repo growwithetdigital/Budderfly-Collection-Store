@@ -21,8 +21,8 @@ export const SITE_CONFIG = {
   supportEmail: 'concierge@budderflycollection.com',
   socialHandle: '@budderflycollection_',
 
-  // Replace these placeholders with your live values
-  etsyStoreUrl: 'REPLACE_ME_ETSY_STORE_URL',
+  // Live store URL and integration placeholders
+  etsyStoreUrl: 'https://budderflycollection.etsy.com/',
   kitFormUrl: 'REPLACE_ME_KIT_FORM_URL',
   ga4Id: 'REPLACE_ME_GA4_ID',
 

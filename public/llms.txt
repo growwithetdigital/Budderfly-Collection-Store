@@ -9,7 +9,7 @@
 - **Tagline:** Homegrown Couture
 - **Founder:** Eric Thomas
 - **Location:** Los Angeles, California (no public street address)
-- **Shipping:** Free U.S. shipping on orders $200+. Under $200, and for international orders, shipping is charged and calculated at checkout on Etsy.
+- **Shipping:** Free U.S. shipping on all orders. International shipping is calculated at checkout on Etsy.
 - **Checkout:** Browse colors, sizes, and exact materials here, then click **Buy on Etsy** on any piece to go straight to its Etsy listing.
 - **Sizing:** Most clothing is unisex with a classic, male-driven cut. Men's-cut pieces (Embroidered Leaf Polo and Quarter-Zip Pullover) use a classic fit, worn by anybody. Between sizes? Size up for a relaxed fit.
 - **Materials:** Honest labeling only. Duck cloth work jacket is cotton duck cloth, not organic. Printed socks and monogram scarf are printed, not embroidered.
@@ -18,7 +18,7 @@
 
 ## Categories (50 Live Etsy Pieces)
 - **Tees** (`/tees`) — 16 everyday botanical tees ($35–$55)
-- **Hoodies & Fleece** (`/hoodies-fleece`) — 11 hoodies, pullovers, joggers, and Sanctuary wildlife hoodies ($65–$90)
+- **Hoodies & Fleece** (`/hoodies-fleece`) — 6 hoodies, pullovers, zip-ups, and heavyweight joggers ($65–$90)
 - **Polo & Staples** (`/polo-staples`) — 1 classic fit Embroidered Leaf Polo ($65)
 - **Jackets & Layers** (`/jackets-layers`) — 2 pieces: Duck Cloth Work Jacket ($150) and Quarter-Zip Pullover ($85)
 - **Headwear** (`/headwear`) — 7 dad hats, beanie, bucket hat, corduroy hat, trucker caps, and two-tone snapback ($30–$40)

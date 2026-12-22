@@ -50,7 +50,11 @@ function scoreProduct(product: Product, answers: QuizAnswers): number {
     }
     if (product.season === 'spring-summer' || product.season === 'year-round') score += 2;
   } else if (answers.feel === 'warm') {
-    if (product.category === 'hoodies-fleece' || product.category === 'jackets-layers') {
+    if (
+      product.category === 'hoodies-fleece' ||
+      product.category === 'sanctuary' ||
+      product.category === 'jackets-layers'
+    ) {
       score += 5;
     }
     if (product.season === 'fall-winter') score += 2;
@@ -348,7 +352,8 @@ export function StyleQuizChatbot({
                             {rec.name}
                           </button>
                           <p className="text-[11px] text-[#141414]/65 tabular-nums">
-                            {formatProductPrice(rec)} · {rec.colors[0].name}
+                            {formatProductPrice(rec)} ·{' '}
+                            {rec.colors.length > 0 ? rec.colors[0].name : 'See Etsy for colors'}
                           </p>
                         </div>
                         <a
@@ -428,11 +433,11 @@ export function StyleQuizChatbot({
                 <button
                   type="button"
                   onClick={() =>
-                    handleSelectOption({ feel: 'warm' }, 'Hoodies or knitwear', 2)
+                    handleSelectOption({ feel: 'warm' }, 'Hoodies, jackets, or layers', 2)
                   }
                   className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Warm Hoodies &amp; Knitwear</span>
+                  <span>Warm Hoodies, Jackets &amp; Layers</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
@@ -509,7 +514,7 @@ export function StyleQuizChatbot({
                   onClick={() => handleSelectOption({ budget: 'under-50' }, 'Under $50', 4)}
                   className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Under $50 (Tees, Hats, Candles &amp; Mugs)</span>
+                  <span>Under $50 (Tees, Hats, Candles &amp; Towels)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
@@ -517,7 +522,7 @@ export function StyleQuizChatbot({
                   onClick={() => handleSelectOption({ budget: '50-100' }, '$50–$100', 4)}
                   className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>$50–$100 (Polos, Hoodies, Sweaters &amp; Throws)</span>
+                  <span>$50–$100 (Polos, Hoodies, Joggers &amp; Throws)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
@@ -525,7 +530,7 @@ export function StyleQuizChatbot({
                   onClick={() => handleSelectOption({ budget: 'over-100' }, 'Over $100', 4)}
                   className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Over $100 (Cardigans)</span>
+                  <span>Over $100 (Work Jacket)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
               </div>

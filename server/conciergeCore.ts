@@ -88,7 +88,7 @@ Pages & Navigation:
 
 Shipping, Sizing & Etsy Checkout:
 - Checkout flow: ${STORE_CONFIG.etsy.checkoutFlow}
-- Shipping: ${STORE_CONFIG.etsy.freeShippingSummary}. Under $200, and for international orders, shipping is charged and calculated at checkout on Etsy. NEVER say free shipping starts at $35.
+- Shipping: ${STORE_CONFIG.etsy.freeShippingSummary}. All U.S. orders ship free; international shipping is calculated at checkout on Etsy. NEVER say free shipping starts at $35 or $200.
 - Production: ${STORE_CONFIG.etsy.processingTime}
 - Returns: ${STORE_CONFIG.etsy.returnsPolicy}
 - Sizing: Most clothing is unisex with a classic, male-driven cut. The Embroidered Leaf Polo and Quarter-Zip Pullover are a classic fit, worn by anybody. Between sizes? Size up for a relaxed fit. Duck cloth work jacket is cotton duck cloth (not organic). Printed socks and monogram scarf are printed, not embroidered. No cardigans, mugs, cups, or gift cards are sold.

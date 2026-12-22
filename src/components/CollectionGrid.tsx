@@ -29,14 +29,6 @@ interface CollectionGridProps {
   onReturnHome: () => void;
 }
 
-const SANCTUARY_IDS = new Set([
-  'surreal-smoke-chimp-hoodie',
-  'surreal-smoke-hoodie',
-  'surreal-smoke-lion-hoodie',
-  'surreal-smoke-panther-hoodie',
-  'surreal-smoke-rhino-hoodie',
-]);
-
 const ELEPHANT_SHOP_IDS = new Set(['surreal-smoke-hoodie']);
 
 export function CollectionGrid({
@@ -61,7 +53,7 @@ export function CollectionGrid({
         activeCategory === 'all'
           ? true
           : activeCategory === 'sanctuary'
-            ? SANCTUARY_IDS.has(item.id)
+            ? item.category === 'sanctuary'
             : activeCategory === 'elephant-shop'
               ? ELEPHANT_SHOP_IDS.has(item.id)
               : item.category === activeCategory;
@@ -328,20 +320,28 @@ export function CollectionGrid({
                   </div>
 
                   <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-black/8 pt-3">
-                    <div className="flex items-center gap-1.5">
-                      {product.colors.slice(0, 5).map((color) => (
-                        <span
-                          key={color.name}
-                          title={color.name}
-                          className="h-3 w-3 border border-black/20"
-                          style={{ backgroundColor: color.hex }}
-                        />
-                      ))}
-                      <span className="ml-1 truncate text-[11px] text-[#141414]/60">
-                        {product.colors.length > 1
-                          ? `${product.colors.length} colors`
-                          : product.colors[0].name}
-                      </span>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      {product.colors.length > 0 ? (
+                        <>
+                          {product.colors.slice(0, 5).map((color) => (
+                            <span
+                              key={color.name}
+                              title={color.name}
+                              className="h-3 w-3 shrink-0 border border-black/20"
+                              style={{ backgroundColor: color.hex }}
+                            />
+                          ))}
+                          <span className="ml-1 truncate text-[11px] text-[#141414]/60">
+                            {product.colors.length > 1
+                              ? `${product.colors.length} colors`
+                              : product.colors[0].name}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="truncate text-[11px] text-[#141414]/60">
+                          See Etsy for colors
+                        </span>
+                      )}
                     </div>
 
                     <div className="flex shrink-0 items-center gap-4">

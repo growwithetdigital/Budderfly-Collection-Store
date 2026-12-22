@@ -34,7 +34,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/hoodies-fleece',
     headline: 'Hoodies & Fleece',
     description:
-      'Pullover hoodies, zip-ups, joggers, and our Sanctuary elephant hoodie series from Budderfly Collection. Warm layers made to order on Etsy. Take a look.',
+      'Pullover hoodies, zip-ups, and heavyweight joggers from Budderfly Collection. Warm layers made to order on Etsy. Take a look.',
   },
   {
     id: 'polo-staples',
@@ -279,9 +279,9 @@ export const WILDLIFE_COLLECTION = {
       primaryToggleLabel: '',
       alternateToggleLabel: '',
       primaryImage: {
-        src: '/assets/optimized/sanctuary-elephant-black-hoodie-lg.webp',
-        srcSm: '/assets/optimized/sanctuary-elephant-black-hoodie-sm.webp',
-        alt: 'Black female model wearing black Surreal Smoke Hoodie with gray-wash elephant artwork and one green leaf',
+        src: '/src/assets/images/sanctuary_elephant_hoodie_1797944629081.jpg',
+        srcSm: '/src/assets/images/sanctuary_elephant_hoodie_1797944629081.jpg',
+        alt: 'Black female model on a coastal bluff wearing black Surreal Smoke Hoodie with unframed gray-wash elephant artwork and one green leaf',
         focalPosition: 'center 14%',
       },
       alternateImage: undefined,
@@ -296,10 +296,10 @@ export const WILDLIFE_COLLECTION = {
       primaryToggleLabel: 'White Hoodie',
       alternateToggleLabel: 'Black Hoodie',
       primaryImage: {
-        src: '/assets/optimized/panther-cream-model-lg.webp',
-        srcSm: '/assets/optimized/panther-cream-model-sm.webp',
-        alt: 'Black female model wearing white Surreal Smoke Panther Hoodie with gray-wash panther artwork',
-        focalPosition: 'center 16%',
+        src: '/src/assets/images/sanctuary_panther_hoodie_1797944633640.jpg',
+        srcSm: '/src/assets/images/sanctuary_panther_hoodie_1797944633640.jpg',
+        alt: 'Black female model on a coastal bluff wearing white Surreal Smoke Panther Hoodie with unframed gray-wash panther artwork and one green leaf',
+        focalPosition: 'center 14%',
       },
       alternateImage: {
         src: '/assets/optimized/22_f3482366-lg.webp',
@@ -318,9 +318,9 @@ export const WILDLIFE_COLLECTION = {
       primaryToggleLabel: '',
       alternateToggleLabel: '',
       primaryImage: {
-        src: '/assets/optimized/sanctuary-chimp-black-tee-lg.webp',
-        srcSm: '/assets/optimized/sanctuary-chimp-black-tee-sm.webp',
-        alt: 'Black male model wearing black Surreal Smoke Chimp graphic top with charcoal trousers',
+        src: '/src/assets/images/sanctuary_chimp_hoodie_1797944630499.jpg',
+        srcSm: '/src/assets/images/sanctuary_chimp_hoodie_1797944630499.jpg',
+        alt: 'Black male model on a coastal terrace wearing black Surreal Smoke Chimp Hoodie with unframed gray-wash chimp artwork and one green leaf',
         focalPosition: 'center 14%',
       },
       alternateImage: undefined,
@@ -365,10 +365,10 @@ export const SEASONAL_CAROUSEL = [
     category: 'polo-staples' as const,
     season: 'spring-summer' as const,
     image: {
-      src: '/assets/optimized/polo-navy-model-lg.webp',
-      srcSm: '/assets/optimized/polo-navy-model-sm.webp',
-      alt: 'Smiling Black male model wearing navy Embroidered Leaf Polo with one small green leaf on the chest',
-      focalPosition: 'center 12%',
+      src: '/assets/optimized/polo-forest-lg.webp',
+      srcSm: '/assets/optimized/polo-forest-sm.webp',
+      alt: 'Black male model on a sunlit terrace wearing forest green Embroidered Leaf Polo and sand trousers',
+      focalPosition: 'center 14%',
     },
   },
   {

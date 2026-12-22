@@ -56,6 +56,7 @@ const CATEGORY_LABEL_MAP: Record<ProductCategory, string> = {
   headwear: 'Headwear',
   home: 'Budderfly at Home',
   accessories: 'Accessories',
+  sanctuary: 'Sanctuary Series',
 };
 
 const UNISEX_FIT = 'Unisex, classic male-driven cut';
@@ -124,6 +125,7 @@ const HEX: Record<string, string> = {
   'Light Grey': '#C2C5C7',
   Army: '#4F5740',
   'Wheat Sand': '#D9CAB2',
+  'Oakmoss and Amber': '#EAE6DC',
   'Oakmoss & Amber': '#EAE6DC',
   Ivory: '#F3EFE4',
   'Mustard Gold': '#C29638',
@@ -297,7 +299,7 @@ export const PRODUCTS: Product[] = [
     colors: STANDARD_TEE_COLORS,
     sizes: TEE_SIZES_S_3XL,
     images: [
-      opt('17_c64bbd95', 'Model wearing ivory LOVE Botanical Tee with small green leaf emblem', 'center 20%'),
+      v2('editorial_love_tee_1797943873735.jpg', 'Smiling Black woman on a coastal bluff wearing natural ivory LOVE Botanical Tee with green leaf mark', 'center 16%'),
     ],
     complementaryIds: ['love-botanical-hoodie', 'embroidered-leaf-classic-dad-hat', 'leaf-logo-crew-socks'],
   }),
@@ -574,7 +576,7 @@ export const PRODUCTS: Product[] = [
   }),
 
   // =========================================================
-  // 2. HOODIES & FLEECE (6 core + 5 Sanctuary/Elephant = 11)
+  // 2. HOODIES & FLEECE (6 live Etsy listings)
   // =========================================================
   p({
     slug: 'love-botanical-hoodie',
@@ -597,7 +599,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Offered in Heather Grey, Army Green, Pale Pink, and White. Sizes XS–3XL.',
     colors: c('Heather Grey', 'Army Green', 'Pale Pink', 'White'),
     sizes: SIZES_XS_3XL,
-    images: [opt('17_c64bbd95', 'Model wearing white LOVE Botanical Hoodie with small green leaf mark', 'center 22%')],
+    images: [v2('editorial_love_hoodie_1797943872099.jpg', 'Black woman with box braids on a coastal bluff wearing white LOVE Botanical Hoodie with green leaf mark', 'center 14%')],
     complementaryIds: ['love-botanical-tee', 'embroidered-leaf-classic-dad-hat'],
   }),
   p({
@@ -605,7 +607,7 @@ export const PRODUCTS: Product[] = [
     sku: 'BC-HF-018',
     name: 'Surreal Smoke Hoodie',
     subtitle: 'Sanctuary Series · Elephant Shop',
-    category: 'hoodies-fleece',
+    category: 'sanctuary',
     season: 'fall-winter',
     seasonLabel: 'Elephant Shop',
     toneFamily: 'espresso-onyx',
@@ -622,7 +624,7 @@ export const PRODUCTS: Product[] = [
     colors: c('Black', 'White'),
     sizes: SIZES_XS_3XL,
     images: [
-      opt('sanctuary-elephant-black-hoodie', 'Black female model wearing black Surreal Smoke Hoodie with gray-wash elephant artwork and one green leaf', 'center 14%'),
+      v2('sanctuary_elephant_hoodie_1797944629081.jpg', 'Black female model on a coastal bluff wearing black Surreal Smoke Hoodie with unframed gray-wash elephant artwork and one green leaf', 'center 14%'),
       opt('sketch-elephant', 'Original gray-wash elephant artwork for Surreal Smoke Hoodie', 'center center'),
     ],
     complementaryIds: ['classic-cuffed-beanie', 'surreal-smoke-panther-hoodie'],
@@ -691,7 +693,7 @@ export const PRODUCTS: Product[] = [
       'Heavyweight Jogger Pants with a small embroidered leaf by Budderfly Collection. Built for real days and made to order on Etsy. Take a look.',
     fabricSpec: 'Heavyweight fleece with embroidered green leaf; see Etsy listing for color options',
     materialNote: 'Embroidered leaf detail. See Etsy listing for current colors and sizes.',
-    colors: c('Khaki', 'Forest Green', 'Black'),
+    colors: [],
     sizes: ['See Etsy listing'],
     fitNote: 'See Etsy listing for current sizes and colors. Between sizes? Size up for a relaxed fit.',
     images: [v2('v2_fleece_monogram_1797919294724.jpg', 'Black man wearing Heavyweight Jogger Pants with forest green fleece pullover', 'center 42%')],
@@ -740,7 +742,7 @@ export const PRODUCTS: Product[] = [
       'Organic Zip Hoodie with a small embroidered leaf by Budderfly Collection. Clean, warm, easy to layer, and made to order on Etsy. Take a look.',
     fabricSpec: 'Organic cotton zip hoodie with embroidered green leaf',
     materialNote: 'Organic cotton with embroidered leaf. See Etsy listing for current colors and sizes.',
-    colors: c('Natural', 'Forest Green', 'Black'),
+    colors: [],
     sizes: ['See Etsy listing'],
     fitNote: 'See Etsy listing for current sizes and colors. Between sizes? Size up for a relaxed fit.',
     images: [v2('v2_fleece_monogram_1797919294724.jpg', 'East Asian woman wearing natural Organic Zip Hoodie with Black man in forest green fleece', 'center 18%')],
@@ -751,7 +753,7 @@ export const PRODUCTS: Product[] = [
     sku: 'BC-HF-024',
     name: 'Surreal Smoke Chimp Hoodie',
     subtitle: 'Sanctuary Series · XS–3XL',
-    category: 'hoodies-fleece',
+    category: 'sanctuary',
     season: 'fall-winter',
     seasonLabel: 'Sanctuary Series',
     toneFamily: 'espresso-onyx',
@@ -766,7 +768,7 @@ export const PRODUCTS: Product[] = [
     colors: c('Black', 'White'),
     sizes: SIZES_XS_3XL,
     images: [
-      opt('sanctuary-chimp-black-tee', 'Black male model wearing black Surreal Smoke Chimp artwork with charcoal trousers', 'center 14%'),
+      v2('sanctuary_chimp_hoodie_1797944630499.jpg', 'Black male model on a coastal terrace wearing black Surreal Smoke Chimp Hoodie with unframed gray-wash chimp artwork and one green leaf', 'center 14%'),
       opt('sketch-chimp', 'Original gray-wash chimpanzee artwork for Surreal Smoke Chimp Hoodie', 'center center'),
     ],
     complementaryIds: ['surreal-smoke-hoodie', 'classic-cuffed-beanie'],
@@ -776,7 +778,7 @@ export const PRODUCTS: Product[] = [
     sku: 'BC-HF-025',
     name: 'Surreal Smoke Lion Hoodie',
     subtitle: 'Sanctuary Series · XS–3XL',
-    category: 'hoodies-fleece',
+    category: 'sanctuary',
     season: 'fall-winter',
     seasonLabel: 'Sanctuary Series',
     toneFamily: 'espresso-onyx',
@@ -790,7 +792,9 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Offered in Black and White only. Sizes XS through 3XL.',
     colors: c('Black', 'White'),
     sizes: SIZES_XS_3XL,
-    images: [opt('wildlife-sanctuary-banner', 'Models wearing Sanctuary Series hoodies in natural light', 'center 16%')],
+    images: [
+      v2('sanctuary_lion_hoodie_1797944631937.jpg', 'Black male model on a coastal bluff wearing white Surreal Smoke Lion Hoodie with unframed gray-wash lion artwork and one green leaf', 'center 14%'),
+    ],
     complementaryIds: ['surreal-smoke-hoodie', 'surreal-smoke-panther-hoodie'],
   }),
   p({
@@ -798,7 +802,7 @@ export const PRODUCTS: Product[] = [
     sku: 'BC-HF-026',
     name: 'Surreal Smoke Panther Hoodie',
     subtitle: 'Sanctuary Series · XS–3XL',
-    category: 'hoodies-fleece',
+    category: 'sanctuary',
     season: 'fall-winter',
     seasonLabel: 'Sanctuary Series',
     toneFamily: 'espresso-onyx',
@@ -813,9 +817,9 @@ export const PRODUCTS: Product[] = [
     colors: c('Black', 'White'),
     sizes: SIZES_XS_3XL,
     images: [
-      opt('panther-cream-model', 'Black female model wearing white Surreal Smoke Panther Hoodie', 'center 16%'),
+      v2('sanctuary_panther_hoodie_1797944633640.jpg', 'Black female model on a coastal bluff wearing white Surreal Smoke Panther Hoodie with unframed gray-wash panther artwork and one green leaf', 'center 14%'),
       opt('22_f3482366', 'Black female model wearing black Surreal Smoke Panther Hoodie', 'center 16%'),
-      opt('panther-black-model', 'Male model wearing black Surreal Smoke Panther Hoodie', 'center 14%'),
+      opt('sketch-panther', 'Original gray-wash panther artwork for Surreal Smoke Panther Hoodie', 'center center'),
     ],
     complementaryIds: ['surreal-smoke-hoodie', 'classic-cuffed-beanie'],
   }),
@@ -824,7 +828,7 @@ export const PRODUCTS: Product[] = [
     sku: 'BC-HF-027',
     name: 'Surreal Smoke Rhino Hoodie',
     subtitle: 'Sanctuary Series · XS–3XL',
-    category: 'hoodies-fleece',
+    category: 'sanctuary',
     season: 'fall-winter',
     seasonLabel: 'Sanctuary Series',
     toneFamily: 'espresso-onyx',
@@ -838,7 +842,9 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Offered in Black and White only. Sizes XS through 3XL.',
     colors: c('Black', 'White'),
     sizes: SIZES_XS_3XL,
-    images: [opt('wildlife-sanctuary-banner', 'Models wearing Sanctuary Series hoodies in natural light', 'center 16%')],
+    images: [
+      v2('sanctuary_rhino_hoodie_1797944632347.jpg', 'Black female model on a coastal bluff wearing black Surreal Smoke Rhino Hoodie with unframed gray-wash rhino artwork and one green leaf', 'center 14%'),
+    ],
     complementaryIds: ['surreal-smoke-hoodie', 'surreal-smoke-chimp-hoodie'],
   }),
 
@@ -869,8 +875,7 @@ export const PRODUCTS: Product[] = [
     colors: c('Black', 'Navy', 'Steel Grey', 'Stone', 'White', 'Red', 'Cool Grey'),
     sizes: TEE_SIZES_S_3XL,
     images: [
-      opt('polo-navy-model', 'Smiling Black male model wearing navy Embroidered Leaf Polo with one small green leaf on the chest', 'center 12%'),
-      opt('polo-khaki-model', 'Smiling Black male model wearing stone Embroidered Leaf Polo with one small green leaf on the chest', 'center 12%'),
+      v2('editorial_polo_navy_1797943869677.jpg', 'Black male model on a coastal bluff wearing deep navy Embroidered Leaf Polo with one small green leaf on the chest', 'center 14%'),
     ],
     complementaryIds: ['embroidered-leaf-classic-dad-hat', 'embroidered-leaf-quarter-zip-pullover'],
     stylingNote: 'Tuck into pleated chinos or wear untucked over dark denim.',
@@ -937,7 +942,7 @@ export const PRODUCTS: Product[] = [
     ),
     sizes: SIZES_XS_4XL,
     images: [
-      opt('autumn-hoodie', 'Black male model layered in dark pullover outerwear with clean lines', 'center 14%'),
+      v2('editorial_quarter_zip_1797943871123.jpg', 'Black male model on a coastal bluff wearing true navy Embroidered Leaf Quarter-Zip Pullover with small stitched green leaf on the chest', 'center 14%'),
     ],
     complementaryIds: ['embroidered-leaf-polo', 'embroidered-leaf-classic-dad-hat'],
   }),
@@ -981,8 +986,7 @@ export const PRODUCTS: Product[] = [
       'Cranberry'
     ),
     images: [
-      opt('dad-hat', 'Model wearing Embroidered Leaf Classic Dad Hat with small green leaf on front', 'center 16%'),
-      opt('gift-guide-hat', 'Close-up portrait of Embroidered Leaf Classic Dad Hat', 'center 16%'),
+      v2('editorial_dad_hat_1797943873695.jpg', 'Smiling Black male model on a coastal terrace wearing khaki Embroidered Leaf Classic Dad Hat with small stitched green leaf', 'center 16%'),
     ],
     complementaryIds: ['plant-manager-tee', 'embroidered-leaf-polo'],
   }),
@@ -1034,7 +1038,7 @@ export const PRODUCTS: Product[] = [
       'Embroidered Leaf Bucket Hat in organic cotton by Budderfly Collection. Simple shade with our stitched green leaf, made to order on Etsy. Take a look.',
     fabricSpec: 'Organic cotton with embroidered green leaf',
     materialNote: 'Organic cotton. Embroidered leaf. Black variant is not offered; see Etsy listing for current colors.',
-    colors: c('Natural', 'Stone'),
+    colors: [],
     images: [
       opt('gift-guide-hat', 'Portrait wearing Budderfly Collection headwear with embroidered green leaf', 'center 16%'),
     ],
@@ -1059,7 +1063,7 @@ export const PRODUCTS: Product[] = [
       'Embroidered Leaf Corduroy Hat by Budderfly Collection. Clean classic corduroy cap with a small stitched green leaf, made to order on Etsy. Take a look.',
     fabricSpec: 'Corduroy cap with embroidered green leaf',
     materialNote: 'Embroidered leaf. See Etsy listing for current colors.',
-    colors: c('Stone', 'Forest Green'),
+    colors: [],
     images: [opt('beanie-white-model', 'Smiling Black woman wearing light Budderfly Collection headwear', 'center 15%')],
     complementaryIds: ['embroidered-leaf-polo', 'embroidered-leaf-quarter-zip-pullover'],
   }),
@@ -1129,7 +1133,7 @@ export const PRODUCTS: Product[] = [
     fabricSpec: 'See Etsy listing for exact cap material',
     materialNote: 'Offered in Black, Forest, Midnight, Natural, Walnut, Light Grey, and Army. One size.',
     colors: c('Black', 'Forest', 'Midnight', 'Natural', 'Walnut', 'Light Grey', 'Army'),
-    images: [opt('snapback-olive', 'Two Tone Baseball Cap with natural crown, dark brim, and small green leaf', 'center center')],
+    images: [v2('editorial_two_tone_cap_1797943872642.jpg', 'Black woman on a coastal bluff wearing natural and forest green Two Tone Baseball Cap with small stitched green leaf', 'center 18%')],
     complementaryIds: ['embroidered-leaf-tee', 'embroidered-leaf-polo'],
   }),
 
@@ -1227,7 +1231,7 @@ export const PRODUCTS: Product[] = [
       'Oakmoss and Amber Candle by Budderfly Collection. 11oz frosted glass jar with wooden wick and clean green leaf label. Order on Etsy. Take a look.',
     fabricSpec: '11oz frosted glass candle with wooden wick and wood lid',
     materialNote: 'Oakmoss and Amber scent. Frosted glass jar with wooden wick.',
-    colors: c('Oakmoss & Amber'),
+    colors: c('Oakmoss and Amber'),
     images: [v2('budderfly_home_clean_1797933888706.jpg', 'Oakmoss and Amber Candle in frosted glass with wooden lid on an oak coffee table', '52% 76%')],
     complementaryIds: ['tea-towel', 'sherpa-fleece-throw-blanket'],
   }),
@@ -1301,7 +1305,7 @@ export const PRODUCTS: Product[] = [
       'Organic Cotton Apron with leaf crest by Budderfly Collection. Made for cooking and gardening, a thoughtful plant lover gift on Etsy. Take a look.',
     fabricSpec: 'Organic cotton bib apron with leaf crest',
     materialNote: 'Organic cotton. Saved colors include Red; see Etsy listing for current colors.',
-    colors: c('Red', 'Natural'),
+    colors: c('Red'),
     images: [v2('v2_home_kitchen_1797919352810.jpg', 'Black woman smiling in a sunlit kitchen wearing Organic Cotton Apron with leaf crest', 'center 25%')],
     complementaryIds: ['tea-towel', 'plant-manager-tee'],
   }),
@@ -1355,7 +1359,7 @@ export const PRODUCTS: Product[] = [
       'Embroidered Leaf Socks by Budderfly Collection. Crew socks with a stitched green leaf, not printed. Made to order on Etsy. Take a look.',
     fabricSpec: 'Crew socks with embroidered leaf (not printed)',
     materialNote: 'Embroidered — NOT printed. See Etsy listing for current colors and sizes.',
-    colors: c('White', 'Forest Green'),
+    colors: [],
     images: [v2('v2_accessories_library_1797919351527.jpg', 'Accessories featuring Embroidered Leaf Socks styled outdoors on stone steps', 'center 58%')],
     complementaryIds: ['embroidered-leaf-scarf', 'embroidered-leaf-classic-dad-hat'],
   }),
@@ -1380,7 +1384,7 @@ export const PRODUCTS: Product[] = [
       'Knitted Leaf Pet Sweater by Budderfly Collection for small-to-medium dogs. See Etsy listing for exact sizes and colors before ordering. Take a look.',
     fabricSpec: 'Knitted pet sweater; see Etsy listing for fiber content',
     materialNote: 'Small-to-medium dogs only — large-dog sizes are not offered.',
-    colors: c('Forest Green'),
+    colors: [],
     images: [v2('v2_pet_sweater_1797919352849.jpg', 'Black man on a front porch beside a small-to-medium dog wearing the forest green Knitted Leaf Pet Sweater', 'center 35%')],
     complementaryIds: ['sherpa-fleece-throw-blanket', 'leaf-throw-pillow-wheat-sand'],
   }),

@@ -46,7 +46,7 @@ export function ProductDetailModal({
 
   if (!product) return null;
 
-  const activeColor = product.colors[selectedColorIndex] || product.colors[0];
+  const activeColor = product.colors[selectedColorIndex] ?? product.colors[0] ?? null;
   const activeImage = product.images[activeImageIndex] || product.images[0];
   const productEtsyUrl = getProductEtsyUrl(product);
   const priceLabel = formatProductPrice(product);
@@ -161,30 +161,38 @@ export function ProductDetailModal({
                   <span className="font-medium tracking-[0.1em] text-[#141414]/70 uppercase">
                     Colors
                   </span>
-                  <span className="font-medium text-[#141414]">{activeColor.name}</span>
+                  <span className="font-medium text-[#141414]">
+                    {activeColor ? activeColor.name : 'See Etsy listing'}
+                  </span>
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-2.5">
-                  {product.colors.map((color, idx) => (
-                    <button
-                      key={color.name}
-                      type="button"
-                      onClick={() => {
-                        setSelectedColorIndex(idx);
-                        if (product.images[idx]) {
-                          setActiveImageIndex(idx);
-                        }
-                      }}
-                      aria-label={`Preview color ${color.name}`}
-                      aria-pressed={idx === selectedColorIndex}
-                      className={`flex h-9 w-9 items-center justify-center border transition-all cursor-pointer ${
-                        idx === selectedColorIndex
-                          ? 'border-[#14281D] ring-1 ring-[#14281D] ring-offset-2 ring-offset-[#FAF8F4]'
-                          : 'border-[#141414]/25 hover:border-[#141414]'
-                      }`}
-                      style={{ backgroundColor: color.hex }}
-                    />
-                  ))}
-                </div>
+                {product.colors.length > 0 ? (
+                  <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                    {product.colors.map((color, idx) => (
+                      <button
+                        key={color.name}
+                        type="button"
+                        onClick={() => {
+                          setSelectedColorIndex(idx);
+                          if (product.images[idx]) {
+                            setActiveImageIndex(idx);
+                          }
+                        }}
+                        aria-label={`Preview color ${color.name}`}
+                        aria-pressed={idx === selectedColorIndex}
+                        className={`flex h-9 w-9 items-center justify-center border transition-all cursor-pointer ${
+                          idx === selectedColorIndex
+                            ? 'border-[#14281D] ring-1 ring-[#14281D] ring-offset-2 ring-offset-[#FAF8F4]'
+                            : 'border-[#141414]/25 hover:border-[#141414]'
+                        }`}
+                        style={{ backgroundColor: color.hex }}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-2.5 text-xs text-[#555]">
+                    Check the Etsy listing for current colors on this item.
+                  </p>
+                )}
               </div>
 
               {/* Sizes */}
@@ -198,7 +206,7 @@ export function ProductDetailModal({
                       type="button"
                       onClick={() => {
                         const tab: SizeGuideTab =
-                          product.category === 'hoodies-fleece'
+                          product.category === 'hoodies-fleece' || product.category === 'sanctuary'
                             ? 'fleece'
                             : product.category === 'headwear'
                               ? 'headwear'
