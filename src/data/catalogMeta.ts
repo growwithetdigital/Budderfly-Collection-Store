@@ -379,9 +379,9 @@ export const SEASONAL_CAROUSEL = [
     category: 'polo-staples' as const,
     season: 'spring-summer' as const,
     image: {
-      src: '/src/assets/images/editorial_polo_navy_1797943869677.jpg',
-      srcSm: '/src/assets/images/editorial_polo_navy_1797943869677.jpg',
-      alt: 'Black male model wearing navy Embroidered Leaf Polo with one small green leaf on the chest',
+      src: '/assets/optimized/polo-forest-lg.webp',
+      srcSm: '/assets/optimized/polo-forest-sm.webp',
+      alt: 'Black male model on a sunlit terrace wearing forest green Embroidered Leaf Polo and sand trousers',
       focalPosition: 'center 14%',
     },
   },

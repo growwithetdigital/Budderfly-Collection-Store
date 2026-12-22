@@ -1181,7 +1181,7 @@ export const PRODUCTS: Product[] = [
     fabricSpec: 'Wrapped vertical canvas print, 18″ × 24″, 0.75″ depth',
     materialNote: 'Made to order. Ready to hang.',
     colors: c('Ivory'),
-    images: [ext('https://images.printify.com/mockup/6b2a08cd9c2758e6e80ff53b/82232/53162/canvas-wall-art-18x24-botanical-leaf-study-stretched-canvas-ivory-estate-print-quiet-luxury-home-gift.jpg?camera_label=front', 'Canvas Wall Art 18x24 in 18″ x 24″ (Vertical) / 0.75'' — exact Budderfly Collection design as sold on Etsy')],
+    images: [ext('https://images.printify.com/mockup/6b2a08cd9c2758e6e80ff53b/82232/53162/canvas-wall-art-18x24-botanical-leaf-study-stretched-canvas-ivory-estate-print-quiet-luxury-home-gift.jpg?camera_label=front', 'Canvas Wall Art 18x24 in 18″ x 24″ (Vertical) / 0.75 in — exact Budderfly Collection design as sold on Etsy')],
     complementaryIds: ['leaf-throw-pillow-wheat-sand', 'oakmoss-and-amber-candle'],
   }),
   p({
@@ -1486,7 +1486,7 @@ export const PRODUCTS: Product[] = [
     fabricSpec: 'Printed scarf, 27″ × 71″ (not embroidered)',
     materialNote: 'Printed pattern — NOT embroidered. Size: 27″ × 71″.',
     colors: c('Mustard Gold'),
-    images: [ext('https://images.printify.com/mockup/6b297027c5a7945a4d01b482/100848/93994/leaf-monogram-scarf-mustard-gold-botanical-repeat-scarf-quiet-luxury-wrap-botanical-gift.jpg?camera_label=flat', 'Leaf Monogram Scarf in 27" × 71'' — exact Budderfly Collection design as sold on Etsy')],
+    images: [ext('https://images.printify.com/mockup/6b297027c5a7945a4d01b482/100848/93994/leaf-monogram-scarf-mustard-gold-botanical-repeat-scarf-quiet-luxury-wrap-botanical-gift.jpg?camera_label=flat', 'Leaf Monogram Scarf in 27" × 71 in — exact Budderfly Collection design as sold on Etsy')],
     complementaryIds: ['embroidered-leaf-scarf', 'classic-cuffed-beanie'],
   }),
   p({
