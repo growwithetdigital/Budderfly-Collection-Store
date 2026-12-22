@@ -37,15 +37,6 @@ export const CATEGORY_DEFINITIONS: {
       'Pullover hoodies, zip-ups, and heavyweight joggers from Budderfly Collection. Warm layers made to order on Etsy. Take a look.',
   },
   {
-    id: 'polo-staples',
-    label: 'Polo & Staples',
-    shortLabel: 'Polo & Staples',
-    path: '/polo-staples',
-    headline: 'Polo & Staples',
-    description:
-      'Our classic fit Embroidered Leaf Polo shirt with one small green leaf on the chest, worn by anybody. Simple, sharp, and built to wear. Take a look.',
-  },
-  {
     id: 'jackets-layers',
     label: 'Jackets & Layers',
     shortLabel: 'Jackets & Layers',
@@ -53,6 +44,15 @@ export const CATEGORY_DEFINITIONS: {
     headline: 'Jackets & Layers',
     description:
       'Sturdy cotton duck cloth work jacket and classic fit quarter-zip pullover, each finished with one small embroidered green leaf on the chest. Take a look.',
+  },
+  {
+    id: 'polo-staples',
+    label: 'Polo & Staples',
+    shortLabel: 'Polo & Staples',
+    path: '/polo-staples',
+    headline: 'Polo & Staples',
+    description:
+      'Our classic fit Embroidered Leaf Polo shirt with one small green leaf on the chest, worn by anybody. Simple, sharp, and built to wear. Take a look.',
   },
   {
     id: 'headwear',
@@ -354,6 +354,20 @@ export const SEASONAL_CAROUSEL = [
       src: '/assets/optimized/budderfly-cursive-hoodie-lg.webp',
       srcSm: '/assets/optimized/budderfly-cursive-hoodie-sm.webp',
       alt: 'Black male model leaning on a balcony railing wearing the charcoal Enjoy Budderfly script hoodie',
+      focalPosition: 'center 16%',
+    },
+  },
+  {
+    id: 'car-jackets',
+    kicker: 'Outerwear',
+    title: 'Jackets & Layers',
+    cta: 'Shop Jackets & Layers',
+    category: 'jackets-layers' as const,
+    season: 'fall-winter' as const,
+    image: {
+      src: '/src/assets/images/v2_duck_jacket_1797919290570.jpg',
+      srcSm: '/src/assets/images/v2_duck_jacket_1797919290570.jpg',
+      alt: 'Smiling Black man on a sunlit front porch wearing the duck brown Embroidered Leaf Duck Cloth Work Jacket with one small green leaf on the chest',
       focalPosition: 'center 16%',
     },
   },

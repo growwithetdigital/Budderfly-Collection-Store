@@ -181,19 +181,19 @@ export function Footer({
               <li>
                 <button
                   type="button"
-                  onClick={() => onOpenSection('polo-staples')}
+                  onClick={() => onOpenSection('jackets-layers')}
                   className="text-left hover:text-white cursor-pointer"
                 >
-                  Polo &amp; Staples
+                  Jackets &amp; Layers
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onOpenSection('jackets-layers')}
+                  onClick={() => onOpenSection('polo-staples')}
                   className="text-left hover:text-white cursor-pointer"
                 >
-                  Jackets &amp; Layers
+                  Polo &amp; Staples
                 </button>
               </li>
               <li>

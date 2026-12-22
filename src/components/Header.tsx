@@ -19,8 +19,8 @@ interface HeaderProps {
 const NAV_CATEGORIES: { id: CategoryFilter; label: string }[] = [
   { id: 'tees', label: 'Tees' },
   { id: 'hoodies-fleece', label: 'Hoodies & Fleece' },
-  { id: 'polo-staples', label: 'Polo & Staples' },
   { id: 'jackets-layers', label: 'Jackets & Layers' },
+  { id: 'polo-staples', label: 'Polo & Staples' },
   { id: 'headwear', label: 'Headwear' },
   { id: 'sanctuary', label: 'Sanctuary' },
   { id: 'home', label: 'Home' },

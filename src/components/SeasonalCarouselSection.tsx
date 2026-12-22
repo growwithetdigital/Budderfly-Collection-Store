@@ -32,7 +32,7 @@ export function SeasonalCarouselSection({
           className="font-serif text-xl font-normal tracking-[-0.01em] text-[#141414] sm:text-2xl"
           style={{ textWrap: 'balance' }}
         >
-          Tees, hoodies, knitwear, and headwear
+          Tees, hoodies, jackets, polos, and headwear
         </h2>
 
         <div
@@ -62,7 +62,7 @@ export function SeasonalCarouselSection({
       {/* Edge-to-Edge Full-Height Campaign Strip (Zero Prices Displayed) */}
       <div
         ref={railRef}
-        className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-10 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible"
+        className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-10 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible"
       >
         {SEASONAL_CAROUSEL.map((tile, idx) => (
           <motion.article
@@ -82,7 +82,7 @@ export function SeasonalCarouselSection({
               <ResilientImage
                 src={tile.image.src}
                 srcSm={tile.image.srcSm}
-                sizes="(max-width: 640px) 80vw, (max-width: 1024px) 44vw, 24vw"
+                sizes="(max-width: 640px) 80vw, (max-width: 1024px) 44vw, 20vw"
                 alt={tile.image.alt}
                 focalPosition={tile.image.focalPosition}
                 hoverZoom
@@ -95,11 +95,11 @@ export function SeasonalCarouselSection({
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
             />
 
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-7">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-5 xl:p-6">
               <p className="text-[10px] font-semibold tracking-[0.18em] text-white/85 uppercase">
                 {tile.kicker}
               </p>
-              <h3 className="mt-1 font-serif text-2xl leading-tight font-light text-white sm:text-[26px]">
+              <h3 className="mt-1 font-serif text-2xl leading-tight font-light text-white lg:text-[21px] xl:text-[24px]">
                 {tile.title}
               </h3>
 
