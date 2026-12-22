@@ -6,7 +6,7 @@ import type { CategoryFilter } from '../types/store';
 import { BotanicalMark } from './BotanicalMark';
 import { SocialLinks } from './SocialLinks';
 
-export type AppView = 'home' | 'collection' | 'discover' | 'gift-guide' | 'faq';
+export type AppView = 'home' | 'collection' | 'gift-guide' | 'faq';
 
 interface HeaderProps {
   activeView: AppView;
@@ -21,7 +21,6 @@ const NAV_CATEGORIES: { id: CategoryFilter; label: string }[] = [
   { id: 'hoodies-fleece', label: 'Hoodies & Fleece' },
   { id: 'polo-knitwear', label: 'Polo & Knitwear' },
   { id: 'headwear', label: 'Headwear' },
-  { id: 'jackets', label: 'Jackets' },
   { id: 'home', label: 'Home' },
   { id: 'accessories', label: 'Accessories' },
 ];
@@ -120,13 +119,6 @@ export function Header({
             >
               Gift Guide
             </button>
-            <button
-              type="button"
-              onClick={() => onSelectView('discover')}
-              className={navLinkClass(activeView === 'discover')}
-            >
-              About
-            </button>
           </nav>
 
           <div className="flex shrink-0 items-center xl:hidden">
@@ -185,16 +177,6 @@ export function Header({
                   className="flex min-h-[44px] w-full items-center justify-between text-left text-xs font-medium tracking-[0.14em] text-[#141414] uppercase"
                 >
                   <span>Elephant Chronicles</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onSelectView('discover');
-                  }}
-                  className="flex min-h-[44px] w-full items-center justify-between text-left text-xs font-medium tracking-[0.14em] text-[#141414] uppercase"
-                >
-                  <span>About &amp; Journal</span>
                 </button>
                 <button
                   type="button"

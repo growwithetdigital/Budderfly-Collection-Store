@@ -11,11 +11,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://budderfly-collection-store.vercel.app/faq</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -46,17 +41,22 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/jackets</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://budderfly-collection-store.vercel.app/home</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://budderfly-collection-store.vercel.app/accessories</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://budderfly-collection-store.vercel.app/sanctuary</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://budderfly-collection-store.vercel.app/elephant-shop</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -277,21 +277,6 @@
   </url>
   <url>
     <loc>https://budderfly-collection-store.vercel.app/headwear/budderfly-knit-beanie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/jackets/duck-cloth-work-jacket</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/jackets/sherpa-jacket</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/jackets/sherpa-vest</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

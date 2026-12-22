@@ -6,7 +6,6 @@ import { CategoryFilter } from '../types/store';
 interface HeroCampaignProps {
   onOpenSection: (category: CategoryFilter) => void;
   onOpenElephantWorld: () => void;
-  onOpenDiscover: () => void;
   onOpenGiftGuide: () => void;
   onJumpToNewsletter: () => void;
 }
@@ -14,7 +13,6 @@ interface HeroCampaignProps {
 export function HeroCampaign({
   onOpenSection,
   onOpenElephantWorld,
-  onOpenDiscover,
   onOpenGiftGuide,
   onJumpToNewsletter,
 }: HeroCampaignProps) {
@@ -690,13 +688,6 @@ export function HeroCampaign({
             </button>
             <button
               type="button"
-              onClick={() => onOpenSection('jackets')}
-              className="min-h-[36px] whitespace-nowrap border-b border-white/70 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
-            >
-              Jackets
-            </button>
-            <button
-              type="button"
               onClick={() => onOpenSection('home')}
               className="min-h-[36px] whitespace-nowrap border-b border-white/70 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
             >
@@ -715,13 +706,6 @@ export function HeroCampaign({
               className="min-h-[36px] whitespace-nowrap border-b border-white/55 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/85 uppercase transition-colors hover:border-white hover:text-white cursor-pointer"
             >
               Elephant Chronicles
-            </button>
-            <button
-              type="button"
-              onClick={onOpenDiscover}
-              className="min-h-[36px] whitespace-nowrap border-b border-white/55 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/85 uppercase transition-colors hover:border-white hover:text-white cursor-pointer"
-            >
-              About
             </button>
           </motion.div>
         </div>

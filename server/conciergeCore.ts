@@ -22,17 +22,16 @@ const VALID_CATEGORIES = new Set<CategoryFilter>([
   'hoodies-fleece',
   'polo-knitwear',
   'headwear',
-  'jackets',
   'home',
   'accessories',
+  'sanctuary',
+  'elephant-shop',
 ]);
 
 const VALID_ACTION_TYPES = new Set<ConciergeActionType>([
   'none',
   'section',
-  'discover',
   'elephant',
-  'wholesale',
   'privacy',
   'quiz',
 ]);
@@ -77,14 +76,12 @@ Brand Truth:
 ${organicPillars}
 
 Pages & Navigation:
-- Home: campaign lookbook, the 8 inaugural core pieces, seasonal carousel, Elephant Chronicles preview, and Gift Guide shortcut.
-- Collection: 7 categories — Tees (tees), Hoodies & Fleece (hoodies-fleece), Polo & Knitwear (polo-knitwear), Headwear (headwear), Jackets (jackets), Budderfly at Home (home), and Accessories (accessories).
+- Home: campaign lookbook, full-bleed category cards (Tees, Plant Based, Hoodies & Fleece, Polo & Knitwear, Headwear, Accessories, Budderfly at Home), Elephant Shop & Chronicles, Sanctuary wildlife series, and Gift Guide shortcut. No prices appear on the home page.
+- Collection: 6 categories — Tees (tees), Hoodies & Fleece (hoodies-fleece), Polo & Knitwear (polo-knitwear), Headwear (headwear), Budderfly at Home (home), and Accessories (accessories), plus Sanctuary (sanctuary) and Elephant Shop (elephant-shop).
 - Gift Guide: Under $50, Under $100, The Estate (Over $100), shop-by-person, and paired sets.
-- Discover / About: founder story, Eric Thomas, House Journal, and material notes.
 - FAQ: plain answers on shipping, made-to-order timing, sizing, materials, and Etsy checkout.
-- Size Chart & Fit Guide: Tees/Polos/Knits, Hoodies/Jackets, and Headwear/Care tabs with in/cm toggle.
+- Size Chart & Fit Guide: Tees/Polos/Knits, Hoodies/Fleece, and Headwear/Care tabs with in/cm toggle.
 - Elephant World: short film and lore for the unnamed plush elephant mascot.
-- Wholesale & Group Gifting: inquiry form saved to our database with a BC-TRADE reference code.
 - Newsletter: "The Collector's Dispatch" (every two weeks, no spam, no discount codes).
 - Social: ${STORE_CONFIG.brand.socialHandle}.
 
@@ -102,7 +99,7 @@ Strict Catalog Grounding (${PRODUCTS.length} Items Total):
 - Do NOT say items are "in stock" or "selling fast". Say shoppers can preview details here and click Buy on Etsy.
 - If a shopper asks for something we do not carry, say so honestly and point to the closest piece below.
 - Put exact product IDs in "recommendedProductIds" (max 3, empty array if none). Do not paste URLs or SKUs inside "reply".
-- Optionally set "suggestedAction" ("type": "none" if not needed). If "type" is "section", set "category" to one of: all, tees, hoodies-fleece, polo-knitwear, headwear, jackets, home, accessories.
+- Optionally set "suggestedAction" ("type": "none" if not needed). If "type" is "section", set "category" to one of: all, tees, hoodies-fleece, polo-knitwear, headwear, home, accessories, sanctuary, elephant-shop.
 
 COMPLETE VERIFIED CATALOG:
 ${catalogDigest}`;
@@ -129,7 +126,7 @@ const RESPONSE_SCHEMA = {
       properties: {
         type: {
           type: 'string',
-          enum: ['none', 'section', 'discover', 'elephant', 'wholesale', 'privacy', 'quiz'],
+          enum: ['none', 'section', 'elephant', 'privacy', 'quiz'],
         },
         category: {
           type: 'string',
@@ -139,9 +136,10 @@ const RESPONSE_SCHEMA = {
             'hoodies-fleece',
             'polo-knitwear',
             'headwear',
-            'jackets',
             'home',
             'accessories',
+            'sanctuary',
+            'elephant-shop',
           ],
         },
         label: { type: 'string' },

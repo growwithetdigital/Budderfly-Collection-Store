@@ -10,11 +10,9 @@ import { SocialLinks } from './SocialLinks';
 
 interface FooterProps {
   onOpenSection: (cat: CategoryFilter) => void;
-  onOpenDiscover: () => void;
   onOpenGiftGuide: () => void;
   onOpenFaq: () => void;
   onOpenElephantWorld: () => void;
-  onOpenPartnership: () => void;
   onOpenPrivacy: () => void;
   onOpenQuiz: () => void;
   onOpenSizeGuide: () => void;
@@ -22,11 +20,9 @@ interface FooterProps {
 
 export function Footer({
   onOpenSection,
-  onOpenDiscover,
   onOpenGiftGuide,
   onOpenFaq,
   onOpenElephantWorld,
-  onOpenPartnership,
   onOpenPrivacy,
   onOpenQuiz,
   onOpenSizeGuide,
@@ -125,7 +121,7 @@ export function Footer({
                   onClick={onOpenFaq}
                   className="text-left hover:text-white cursor-pointer"
                 >
-                  FAQ &amp; Shipping
+                  FAQ
                 </button>
               </li>
               <li>
@@ -155,7 +151,6 @@ export function Footer({
                   Style &amp; Gift Quiz
                 </button>
               </li>
-              <li>{SITE_CONFIG.announcementText}</li>
             </ul>
           </div>
 
@@ -204,15 +199,6 @@ export function Footer({
               <li>
                 <button
                   type="button"
-                  onClick={() => onOpenSection('jackets')}
-                  className="text-left hover:text-white cursor-pointer"
-                >
-                  Jackets
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
                   onClick={() => onOpenSection('home')}
                   className="text-left hover:text-white cursor-pointer"
                 >
@@ -240,28 +226,10 @@ export function Footer({
               <li>
                 <button
                   type="button"
-                  onClick={onOpenDiscover}
-                  className="text-left hover:text-white cursor-pointer"
-                >
-                  About &amp; House Journal
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
                   onClick={onOpenElephantWorld}
                   className="text-left hover:text-white cursor-pointer"
                 >
                   Elephant Chronicles
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenPartnership}
-                  className="text-left hover:text-white cursor-pointer"
-                >
-                  Wholesale &amp; Group Gifts
                 </button>
               </li>
               <li>
@@ -348,14 +316,6 @@ export function Footer({
                 className="underline underline-offset-4 transition-colors hover:text-white cursor-pointer"
               >
                 Privacy Policy
-              </button>{' '}
-              or contact our{' '}
-              <button
-                type="button"
-                onClick={onOpenPartnership}
-                className="underline underline-offset-4 transition-colors hover:text-white cursor-pointer"
-              >
-                wholesale desk
               </button>
               .
             </p>

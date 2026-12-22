@@ -26,9 +26,7 @@ interface ConciergeWidgetProps {
   hidden?: boolean;
   onSelectProduct: (product: Product) => void;
   onOpenSection: (category: CategoryFilter) => void;
-  onOpenDiscover: () => void;
   onOpenElephantWorld: () => void;
-  onOpenPartnership: () => void;
   onOpenPrivacy: () => void;
   onOpenQuiz: () => void;
 }
@@ -48,18 +46,15 @@ function defaultActionLabel(action: ConciergeSuggestedAction): string {
         'hoodies-fleece': 'Hoodies & Fleece',
         'polo-knitwear': 'Polo & Knitwear',
         headwear: 'Shop Headwear',
-        jackets: 'Shop Jackets',
         home: 'Budderfly at Home',
         accessories: 'Shop Accessories',
+        sanctuary: 'Sanctuary Series',
+        'elephant-shop': 'The Elephant Shop',
       };
       return action.category ? names[action.category] : 'Browse Collection';
     }
-    case 'discover':
-      return 'Read Discover';
     case 'elephant':
       return 'Enter Elephant World';
-    case 'wholesale':
-      return 'Wholesale & Corporate';
     case 'privacy':
       return 'Our Privacy Code';
     case 'quiz':
@@ -120,9 +115,7 @@ export function ConciergeWidget({
   hidden = false,
   onSelectProduct,
   onOpenSection,
-  onOpenDiscover,
   onOpenElephantWorld,
-  onOpenPartnership,
   onOpenPrivacy,
   onOpenQuiz,
 }: ConciergeWidgetProps) {
@@ -195,14 +188,8 @@ export function ConciergeWidget({
         case 'section':
           onOpenSection(action.category ?? 'all');
           break;
-        case 'discover':
-          onOpenDiscover();
-          break;
         case 'elephant':
           onOpenElephantWorld();
-          break;
-        case 'wholesale':
-          onOpenPartnership();
           break;
         case 'privacy':
           onOpenPrivacy();
@@ -216,9 +203,7 @@ export function ConciergeWidget({
     },
     [
       onOpenSection,
-      onOpenDiscover,
       onOpenElephantWorld,
-      onOpenPartnership,
       onOpenPrivacy,
       onOpenQuiz,
     ]

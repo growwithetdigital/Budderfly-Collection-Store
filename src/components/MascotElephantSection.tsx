@@ -33,9 +33,9 @@ export function MascotElephantSection({
           <div className="relative aspect-[4/3] w-full overflow-hidden sm:h-full">
             <button
               type="button"
-              onClick={() => onOpenSection('tees')}
-              aria-label="Open Elephant Shop tees and hoodies"
-              className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              onClick={() => onOpenSection('elephant-shop')}
+              aria-label="Open The Elephant Shop"
+              className="block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <ResilientImage
                 src={shopPanel.image.src}
@@ -74,35 +74,14 @@ export function MascotElephantSection({
               {shopPanel.subtitle}
             </p>
 
-            {/* Understated Category Links */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 sm:pointer-events-auto sm:mt-5 sm:gap-x-6">
+            {/* Understated Elephant Shop Trigger */}
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 sm:pointer-events-auto sm:mt-5">
               <button
                 type="button"
-                onClick={() => onOpenSection('tees')}
-                className="min-h-[36px] border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.16em] text-white uppercase transition-opacity hover:opacity-75 cursor-pointer"
+                onClick={() => onOpenSection('elephant-shop')}
+                className="min-h-[36px] cursor-pointer border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
               >
-                Tees
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenSection('hoodies-fleece')}
-                className="min-h-[36px] border-b border-white/75 pb-0.5 text-[10px] font-medium tracking-[0.16em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
-              >
-                Hoodies &amp; Fleece
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenSection('polo-knitwear')}
-                className="min-h-[36px] border-b border-white/75 pb-0.5 text-[10px] font-medium tracking-[0.16em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
-              >
-                Polo &amp; Knitwear
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenSection('headwear')}
-                className="min-h-[36px] border-b border-white/75 pb-0.5 text-[10px] font-medium tracking-[0.16em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
-              >
-                Headwear
+                Shop Elephant Pieces
               </button>
             </div>
           </div>

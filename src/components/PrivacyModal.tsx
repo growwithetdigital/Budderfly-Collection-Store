@@ -13,7 +13,7 @@ const PRIVACY_CHAPTERS = [
   {
     code: '01',
     title: 'What We Collect',
-    body: 'Budderfly Collection only collects what you choose to send — your email if you join The Collector’s Dispatch, questions sent to the concierge chat, or details submitted for wholesale and group gifts.',
+    body: 'Budderfly Collection only collects what you choose to send — your email if you join The Collector’s Dispatch or questions sent to the concierge chat.',
   },
   {
     code: '02',

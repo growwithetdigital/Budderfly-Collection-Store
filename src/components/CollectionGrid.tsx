@@ -29,6 +29,19 @@ interface CollectionGridProps {
   onReturnHome: () => void;
 }
 
+const SANCTUARY_IDS = new Set([
+  'elephant-sanctuary-hoodie',
+  'lion-sanctuary-hoodie',
+  'panther-sanctuary-hoodie',
+  'rhino-sanctuary-hoodie',
+  'chimp-sanctuary-hoodie',
+]);
+
+const ELEPHANT_SHOP_IDS = new Set([
+  'elephant-ambassador-tee',
+  'elephant-sanctuary-hoodie',
+]);
+
 export function CollectionGrid({
   products,
   activeCategory,
@@ -47,7 +60,14 @@ export function CollectionGrid({
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const list = products.filter((item) => {
-      const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+      const matchesCat =
+        activeCategory === 'all'
+          ? true
+          : activeCategory === 'sanctuary'
+            ? SANCTUARY_IDS.has(item.id)
+            : activeCategory === 'elephant-shop'
+              ? ELEPHANT_SHOP_IDS.has(item.id)
+              : item.category === activeCategory;
       const matchesQuery =
         !query ||
         item.name.toLowerCase().includes(query) ||

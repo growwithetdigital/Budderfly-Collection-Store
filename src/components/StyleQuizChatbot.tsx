@@ -46,7 +46,7 @@ function scoreProduct(product: Product, answers: QuizAnswers): number {
     }
     if (product.season === 'spring-summer' || product.season === 'year-round') score += 2;
   } else if (answers.feel === 'warm') {
-    if (product.category === 'hoodies-fleece' || product.category === 'jackets' || product.category === 'polo-knitwear') {
+    if (product.category === 'hoodies-fleece' || product.category === 'polo-knitwear') {
       score += 5;
     }
     if (product.season === 'fall-winter') score += 2;
@@ -84,7 +84,7 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
       ['embroidered-leaf-dad-hat', 'ceramic-mug', 'oakmoss-amber-candle'].includes(p.id)
     );
     return {
-      text: 'Easy gifts under $50 with no size stress: the Embroidered Leaf Dad Hat ($39.99), Oakmoss & Amber Candle ($44.99), or Ceramic Mug ($22.99). Orders $200 and up ship free in the U.S.',
+      text: 'Easy gifts under $50 with no size stress: the Embroidered Leaf Dad Hat ($39.99), Oakmoss & Amber Candle ($40.00), or Ceramic Mug ($22.99). Orders $200 and up ship free in the U.S.',
       recommendations: giftPicks,
     };
   }
@@ -96,16 +96,6 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
     return {
       text: 'Our polos and quarter-zips have a classic fit. The knitwear pieces are a soft 55/45 cotton-poly blend (not wool), with one small leaf mark.',
       recommendations: poloPicks,
-    };
-  }
-
-  if (q.includes('jacket') || q.includes('sherpa') || q.includes('duck')) {
-    const jacketPicks = PRODUCTS.filter((p) =>
-      ['duck-cloth-work-jacket', 'sherpa-jacket', 'sherpa-vest'].includes(p.id)
-    );
-    return {
-      text: 'Three outerwear layers in our Jackets lineup — the Duck Cloth Work Jacket, Sherpa Jacket, and Sherpa Vest. Classic fit, made to order.',
-      recommendations: jacketPicks,
     };
   }
 
@@ -430,11 +420,11 @@ export function StyleQuizChatbot({
                 <button
                   type="button"
                   onClick={() =>
-                    handleSelectOption({ feel: 'warm' }, 'Hoodies, knits, or jackets', 2)
+                    handleSelectOption({ feel: 'warm' }, 'Hoodies or knitwear', 2)
                   }
                   className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Warm Hoodies, Knits &amp; Jackets</span>
+                  <span>Warm Hoodies &amp; Knitwear</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
                 <button
@@ -527,7 +517,7 @@ export function StyleQuizChatbot({
                   onClick={() => handleSelectOption({ budget: 'over-100' }, 'Over $100', 4)}
                   className="flex cursor-pointer items-center justify-between border border-black/15 px-3.5 py-2.5 text-left text-xs font-medium text-[#141414] transition-colors hover:border-[#102017] hover:bg-[#F7F6F2]"
                 >
-                  <span>Over $100 (Jackets &amp; Cardigans)</span>
+                  <span>Over $100 (Cardigans)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#9A7B3E]" />
                 </button>
               </div>

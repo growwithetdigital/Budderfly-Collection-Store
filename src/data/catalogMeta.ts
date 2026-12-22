@@ -16,7 +16,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/',
     headline: 'Budderfly Collection',
     description:
-      'Browse tees, hoodies, polos, knitwear, headwear, jackets, home goods, and everyday accessories from Budderfly Collection. Checkout safely on Etsy. Take a look.',
+      'Browse tees, hoodies, polos, knitwear, headwear, home goods, and everyday accessories from Budderfly Collection. Checkout safely on Etsy. Take a look.',
   },
   {
     id: 'tees',
@@ -55,15 +55,6 @@ export const CATEGORY_DEFINITIONS: {
       'Dad hats, organic caps, beanies, bucket hats, snapbacks, and truckers with clean embroidered five-leaf stitching. Take a look.',
   },
   {
-    id: 'jackets',
-    label: 'Jackets',
-    shortLabel: 'Jackets',
-    path: '/jackets',
-    headline: 'Jackets',
-    description:
-      'Duck cloth work jackets, recycled sherpa jackets, and sherpa vests built for layering on cool mornings and evenings. Take a look.',
-  },
-  {
     id: 'home',
     label: 'Budderfly at Home',
     shortLabel: 'Home',
@@ -80,6 +71,24 @@ export const CATEGORY_DEFINITIONS: {
     headline: 'Accessories',
     description:
       'Canvas totes, journals, socks, scarves, quick-dry swim trunks, and a knitted pet sweater for small-to-medium dogs. Take a look.',
+  },
+  {
+    id: 'sanctuary',
+    label: 'Sanctuary',
+    shortLabel: 'Sanctuary',
+    path: '/sanctuary',
+    headline: 'The Sanctuary Series',
+    description:
+      'Wildlife designs only — Elephant, Lion, Panther, Rhino, and Chimp hoodies paired with our small green five-leaf mark. Take a look.',
+  },
+  {
+    id: 'elephant-shop',
+    label: 'Elephant Shop',
+    shortLabel: 'Elephant',
+    path: '/elephant-shop',
+    headline: 'The Elephant Shop',
+    description:
+      'Pieces featuring our gray-wash elephant icon — the Elephant Ambassador Tee and Elephant Sanctuary Hoodie. Take a look.',
   },
 ];
 
@@ -198,7 +207,7 @@ export const ELEPHANT_MASCOT_WORLD = {
       act: 'Chapter IV · Everyday Favorites',
       title: 'Simple Things Done Well',
       narration:
-        'Tees, hoodies, polos, knitwear, jackets, hats, and home goods—every piece carries the same plain idea: keep it clean and make it last.',
+        'Tees, hoodies, polos, knitwear, hats, and home goods—every piece carries the same plain idea: keep it clean and make it last.',
       image: '/assets/optimized/hero-lg.webp',
       imageSm: '/assets/optimized/hero-sm.webp',
       productId: 'embroidered-leaf-dad-hat',
@@ -317,59 +326,73 @@ export const WILDLIFE_COLLECTION = {
 
 export const SEASONAL_CAROUSEL = [
   {
-    id: 'car-jackets',
-    kicker: 'Outerwear',
-    title: 'Duck Cloth & Sherpa Jackets',
-    cta: 'Shop Jackets',
-    category: 'jackets' as const,
+    id: 'car-tees',
+    kicker: 'Plant Manager',
+    title: 'Tees',
+    cta: 'Shop Tees',
+    category: 'tees' as const,
+    season: 'spring-summer' as const,
+    image: {
+      src: '/assets/optimized/16_681fca70-lg.webp',
+      srcSm: '/assets/optimized/16_681fca70-sm.webp',
+      alt: 'Black male model wearing olive houndstooth blazer over cream Plant Manager Tee',
+      focalPosition: 'center 16%',
+    },
+  },
+  {
+    id: 'car-plant-based',
+    kicker: 'Signature Tee',
+    title: 'Plant Based',
+    cta: 'Shop Tees',
+    category: 'tees' as const,
+    season: 'spring-summer' as const,
+    image: {
+      src: '/assets/optimized/plant-based-tee-lg.webp',
+      srcSm: '/assets/optimized/plant-based-tee-sm.webp',
+      alt: 'Model seated in front of green ivy wearing white Plant Based Tee with small green leaf emblem',
+      focalPosition: 'center 22%',
+    },
+  },
+  {
+    id: 'car-hoodies',
+    kicker: 'Warm Layers',
+    title: 'Hoodies & Fleece',
+    cta: 'Shop Hoodies & Fleece',
+    category: 'hoodies-fleece' as const,
     season: 'fall-winter' as const,
     image: {
-      src: '/src/assets/images/v2_duck_jacket_1797919290570.jpg',
-      srcSm: '/src/assets/images/v2_duck_jacket_1797919290570.jpg',
-      alt: 'Black male model on a front porch wearing Duck Cloth Work Jacket with corduroy collar and small green leaf',
-      focalPosition: 'center 18%',
+      src: '/assets/optimized/budderfly-cursive-hoodie-lg.webp',
+      srcSm: '/assets/optimized/budderfly-cursive-hoodie-sm.webp',
+      alt: 'Black male model leaning on a balcony railing wearing the charcoal Budderfly script hoodie',
+      focalPosition: 'center 16%',
     },
   },
   {
     id: 'car-knitwear',
-    kicker: 'Polo & Knitwear',
-    title: 'Polos, Sweaters & Cardigans',
+    kicker: 'Classic Fit',
+    title: 'Polo & Knitwear',
     cta: 'Shop Polo & Knitwear',
     category: 'polo-knitwear' as const,
     season: 'spring-summer' as const,
     image: {
-      src: '/src/assets/images/v2_knitwear_estate_1797919294585.jpg',
-      srcSm: '/src/assets/images/v2_knitwear_estate_1797919294585.jpg',
-      alt: 'Black couple standing by a tennis court hedge wearing Knitted Leaf Sweater and Knitted Leaf Cardigan',
-      focalPosition: 'center 18%',
+      src: '/assets/optimized/polo-forest-lg.webp',
+      srcSm: '/assets/optimized/polo-forest-sm.webp',
+      alt: 'Black male model on a sunlit terrace wearing forest green Embroidered Leaf Polo and sand trousers',
+      focalPosition: 'center 14%',
     },
   },
   {
-    id: 'car-home',
-    kicker: 'Budderfly at Home',
-    title: 'Pillows, Candles & Kitchen',
-    cta: 'Shop Home',
-    category: 'home' as const,
+    id: 'car-headwear',
+    kicker: 'Beanie & Fleece',
+    title: 'Headwear',
+    cta: 'Shop Headwear',
+    category: 'headwear' as const,
     season: 'all' as const,
     image: {
-      src: '/src/assets/images/v2_home_living_1797919350921.jpg',
-      srcSm: '/src/assets/images/v2_home_living_1797919350921.jpg',
-      alt: 'Black couple in a sunlit living room with wheat lumbar pillow, sherpa throw, woven leaf tapestry, and soy candle',
-      focalPosition: 'center 25%',
-    },
-  },
-  {
-    id: 'car-accessories',
-    kicker: 'Accessories',
-    title: 'Totes, Scarves, Swim & Pets',
-    cta: 'Shop Accessories',
-    category: 'accessories' as const,
-    season: 'all' as const,
-    image: {
-      src: '/src/assets/images/v2_accessories_library_1797919351527.jpg',
-      srcSm: '/src/assets/images/v2_accessories_library_1797919351527.jpg',
-      alt: 'Black man and woman on stone library steps with Estate Canvas Tote, embroidered scarf, and hardcover journal',
-      focalPosition: 'center 20%',
+      src: '/assets/optimized/beanie-charcoal-model-lg.webp',
+      srcSm: '/assets/optimized/beanie-charcoal-model-sm.webp',
+      alt: 'Black male model wearing charcoal Organic Leaf Beanie with cream crewneck and sweatpants',
+      focalPosition: 'center 16%',
     },
   },
 ];
@@ -381,7 +404,7 @@ export const FOUNDER_PROFILE = {
     'I started Budderfly Collection because cannabis culture deserves better representation—clothes you feel good wearing around anybody, with one small leaf and nothing extra.',
   noteParagraphs: [
     'Budderfly Collection comes first, and my name comes second. I am Eric Thomas, based in Playa del Rey, California. I wanted a brand that looked grown up and felt natural—something rooted in real life instead of loud jokes or clichés.',
-    'Every tee, hoodie, polo, jacket, hat, and home item here is made to order and checked out safely on Etsy. We are still growing, so if you are one of our first ten genuine customers, thank you for showing up early and sharing it with a friend.',
+    'Every tee, hoodie, polo, hat, and home item here is made to order and checked out safely on Etsy. We are still growing, so if you are one of our first ten genuine customers, thank you for showing up early and sharing it with a friend.',
   ],
   image: {
     src: '/assets/optimized/founder-eric-lg.webp',
@@ -395,27 +418,27 @@ export const GIFT_GUIDE_SETS: GiftGuideSet[] = [
   {
     id: 'host-set',
     name: 'Host Set',
-    priceLabel: 'About $89',
+    priceLabel: 'About $88',
     description: 'Easy housewarming gift for the friend who always pours a drink and sets the table right.',
     items: [
-      { productId: 'oakmoss-amber-candle', label: 'Oakmoss & Amber Candle ($44.99)' },
+      { productId: 'oakmoss-amber-candle', label: 'Oakmoss & Amber Candle ($40.00)' },
       { productId: 'ceramic-mug', label: 'Ceramic Mug ($22.99)' },
       { productId: 'stoneware-coaster-set', label: 'Stoneware Coaster Set ($24.99)' },
     ],
-    image: '/src/assets/images/v2_home_living_1797919350921.jpg',
-    imageAlt: 'Sunlit living room coffee table featuring a soy candle, stoneware mug, and neutral pillows',
+    image: '/src/assets/images/budderfly_home_clean_1797933888706.jpg',
+    imageAlt: 'Sunlit living room coffee table featuring the frosted wooden-wick candle, wheat sand leaf pillow, and striped cream blanket',
   },
   {
     id: 'estate-set',
     name: 'Estate Set',
-    priceLabel: 'About $119',
+    priceLabel: 'About $125',
     description: 'A warm sofa refresh made for slow Sundays, good movies, and afternoon naps.',
     items: [
       { productId: 'sherpa-throw-blanket', label: 'Sherpa Throw Blanket ($74.99)' },
-      { productId: 'lumbar-pillow-wheat', label: 'Lumbar Pillow — Wheat ($44.99)' },
+      { productId: 'square-pillow-sand', label: 'Leaf Throw Pillow — Wheat Sand ($49.99)' },
     ],
-    image: '/src/assets/images/v2_home_living_1797919350921.jpg',
-    imageAlt: 'Cream sofa dressed with a wheat lumbar pillow and ivory sherpa throw blanket',
+    image: '/src/assets/images/budderfly_home_clean_1797933888706.jpg',
+    imageAlt: 'Cream linen sofa dressed with the wheat sand 18×18 leaf throw pillow and forest-and-gold striped cream blanket',
   },
   {
     id: 'greenhouse-set',
@@ -480,58 +503,5 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'What is The Collector’s Dispatch?',
     answer:
       'It is our short email note sent every two weeks with early access to new drops and brand updates. No spam and no discount codes.',
-  },
-];
-
-export const TRADE_FAQS = FAQ_ITEMS;
-
-export const ATELIER_LOOKBOOK = [
-  {
-    id: 'look-jackets',
-    title: '01. Duck Cloth & Sherpa',
-    caption: 'Work jackets with corduroy collars and recycled sherpa layers built for cool weather.',
-    productId: 'duck-cloth-work-jacket',
-    image: {
-      src: '/src/assets/images/v2_duck_jacket_1797919290570.jpg',
-      srcSm: '/src/assets/images/v2_duck_jacket_1797919290570.jpg',
-      alt: 'Black male model wearing Duck Cloth Work Jacket on a wooden porch',
-      focalPosition: 'center 16%',
-    },
-  },
-  {
-    id: 'look-knitwear',
-    title: '02. Knitwear & Polos',
-    caption: 'Classic cotton pique polos and cotton-poly knitted sweaters, cardigans, and vests.',
-    productId: 'knitted-leaf-sweater',
-    image: {
-      src: '/src/assets/images/v2_knitwear_estate_1797919294585.jpg',
-      srcSm: '/src/assets/images/v2_knitwear_estate_1797919294585.jpg',
-      alt: 'Black couple standing near a tennis court hedge wearing knitted leaf sweater and cardigan',
-      focalPosition: 'center 16%',
-    },
-  },
-  {
-    id: 'look-home',
-    title: '03. Budderfly at Home',
-    caption: 'Wheat pillows, sherpa throws, woven wall tapestries, soy candles, and kitchen pieces.',
-    productId: 'lumbar-pillow-wheat',
-    image: {
-      src: '/src/assets/images/v2_home_living_1797919350921.jpg',
-      srcSm: '/src/assets/images/v2_home_living_1797919350921.jpg',
-      alt: 'Black couple relaxing on a cream sofa with leaf lumbar pillow and sherpa throw blanket',
-      focalPosition: 'center 24%',
-    },
-  },
-  {
-    id: 'look-porch',
-    title: '04. Front Porch & Pets',
-    caption: 'Everyday essentials for you, the kitchen, the pool, and small-to-medium dogs.',
-    productId: 'knitted-leaf-pet-sweater',
-    image: {
-      src: '/src/assets/images/v2_pet_sweater_1797919352849.jpg',
-      srcSm: '/src/assets/images/v2_pet_sweater_1797919352849.jpg',
-      alt: 'Smiling Black man on a sunny porch beside a small-to-medium dog in a green knitted pet sweater',
-      focalPosition: 'center 20%',
-    },
   },
 ];

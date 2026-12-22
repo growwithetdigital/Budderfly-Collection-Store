@@ -11,7 +11,6 @@ interface ElephantWorldModalProps {
   onClose: () => void;
   onOpenProductById: (productId: string) => void;
   onOpenElephantShop: () => void;
-  onOpenPartnership: () => void;
 }
 
 export function ElephantWorldModal({
@@ -19,7 +18,6 @@ export function ElephantWorldModal({
   onClose,
   onOpenProductById,
   onOpenElephantShop,
-  onOpenPartnership,
 }: ElephantWorldModalProps) {
   const scenes = ELEPHANT_MASCOT_WORLD.filmScenes;
   const prefersReducedMotion = useReducedMotion();
@@ -257,7 +255,7 @@ export function ElephantWorldModal({
               From the Unnamed Gentleman&apos;s Library
             </p>
             <h3 className="mt-2 font-serif text-3xl font-light text-[#141414] sm:text-4xl">
-              House Journal &amp; Notes
+              Field Notes &amp; Lore
             </h3>
           </div>
 
@@ -314,11 +312,11 @@ export function ElephantWorldModal({
                   type="button"
                   onClick={() => {
                     onClose();
-                    onOpenPartnership();
+                    onOpenElephantShop();
                   }}
                   className="border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase hover:opacity-75"
                 >
-                  Corporate &amp; Boutique Partnerships
+                  Shop Elephant Collection
                 </button>
               </div>
             </div>

@@ -1,5 +1,4 @@
 import { motion } from 'motion/react';
-import { SITE_CONFIG } from '../config/siteConfig';
 import { ResilientImage } from './ResilientImage';
 
 interface SeasonalAndGiftGuideSectionProps {
@@ -54,8 +53,7 @@ export function SeasonalAndGiftGuideSection({
               Gift Guide
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-white/90 sm:text-sm">
-              Under $50, under $100, and ready-made sets for hosts, plant people, and good homes.{' '}
-              {SITE_CONFIG.giftGuideShippingLine}
+              Thoughtful picks and ready-made sets for hosts, plant people, and good homes.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-7 sm:pointer-events-auto">

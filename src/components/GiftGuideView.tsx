@@ -32,7 +32,7 @@ const PERSON_GROUPS: { id: GiftPersonGroup; label: string; note: string }[] = [
   {
     id: 'the-collector',
     label: 'The Collector',
-    note: 'Sanctuary hoodies, knitwear, jackets, and embroidered pieces.',
+    note: 'Sanctuary hoodies, knitwear, and embroidered pieces.',
   },
   {
     id: 'housewarming',

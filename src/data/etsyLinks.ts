@@ -65,10 +65,6 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'botanical-snapback-cap': '',
   'budderfly-knit-beanie': '',
 
-  // Jackets
-  'duck-cloth-work-jacket': '',
-  'sherpa-jacket': '',
-  'sherpa-vest': '',
 
   // Home ("Budderfly at Home")
   'lumbar-pillow-wheat': '',

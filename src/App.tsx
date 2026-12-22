@@ -5,12 +5,11 @@
 
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { CategoryBandsSection } from './components/CategoryBandsSection';
 import { CollectionGrid } from './components/CollectionGrid';
-import { DispatchPopup } from './components/DispatchPopup';
 import { Footer } from './components/Footer';
 import { Header, type AppView } from './components/Header';
 import { HeroCampaign } from './components/HeroCampaign';
-import { InauguralCoreSection } from './components/InauguralCoreSection';
 import { MascotElephantSection } from './components/MascotElephantSection';
 import { SeasonalAndGiftGuideSection } from './components/SeasonalAndGiftGuideSection';
 import { SeasonalCarouselSection } from './components/SeasonalCarouselSection';
@@ -36,17 +35,11 @@ import {
 const ProductDetailModal = lazy(() =>
   import('./components/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal }))
 );
-const DiscoverView = lazy(() =>
-  import('./components/DiscoverView').then((m) => ({ default: m.DiscoverView }))
-);
 const GiftGuideView = lazy(() =>
   import('./components/GiftGuideView').then((m) => ({ default: m.GiftGuideView }))
 );
 const FaqView = lazy(() =>
   import('./components/FaqView').then((m) => ({ default: m.FaqView }))
-);
-const PartnershipModal = lazy(() =>
-  import('./components/PartnershipModal').then((m) => ({ default: m.PartnershipModal }))
 );
 const StyleQuizChatbot = lazy(() =>
   import('./components/StyleQuizChatbot').then((m) => ({ default: m.StyleQuizChatbot }))
@@ -71,9 +64,10 @@ const CATEGORY_SLUGS = new Set<CategoryFilter>([
   'hoodies-fleece',
   'polo-knitwear',
   'headwear',
-  'jackets',
   'home',
   'accessories',
+  'sanctuary',
+  'elephant-shop',
 ]);
 
 interface ParsedRoute {
@@ -92,9 +86,6 @@ function parsePathname(pathname: string): ParsedRoute {
   }
   if (clean === '/faq') {
     return { view: 'faq', category: 'all', product: null };
-  }
-  if (clean === '/about' || clean === '/discover') {
-    return { view: 'discover', category: 'all', product: null };
   }
   if (clean === '/collection' || clean === '/shop') {
     return { view: 'collection', category: 'all', product: null };
@@ -127,7 +118,6 @@ function buildRoutePath(view: AppView, category: CategoryFilter, product: Produc
   if (product) return `/${product.category}/${product.slug}`;
   if (view === 'gift-guide') return '/gift-guide';
   if (view === 'faq') return '/faq';
-  if (view === 'discover') return '/about';
   if (view === 'collection') return category === 'all' ? '/collection' : `/${category}`;
   return '/';
 }
@@ -156,7 +146,6 @@ export default function App() {
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(initial.product);
-  const [isPartnershipOpen, setIsPartnershipOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
   const [isElephantWorldOpen, setIsElephantWorldOpen] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
@@ -228,17 +217,6 @@ export default function App() {
       return;
     }
 
-    if (activeView === 'discover') {
-      applySeoMeta({
-        title: 'About & House Journal | Budderfly Collection',
-        description:
-          'Meet Eric Thomas and read the story behind Budderfly Collection — a Black-owned fashion and home brand based in Playa del Rey, California. Take a look.',
-        path: '/about',
-        jsonLd: buildCategoryJsonLd('About', '/about'),
-      });
-      return;
-    }
-
     if (activeView === 'collection') {
       const catMeta = CATEGORY_DEFINITIONS.find((c) => c.id === activeCategory);
       const path = activeCategory === 'all' ? '/collection' : `/${activeCategory}`;
@@ -247,7 +225,7 @@ export default function App() {
         title: `${label} | Budderfly Collection`,
         description:
           catMeta?.description ??
-          'Browse tees, hoodies, polos, knitwear, headwear, jackets, home goods, and accessories from Budderfly Collection. Take a look.',
+          'Browse tees, hoodies, polos, knitwear, headwear, home goods, and accessories from Budderfly Collection. Take a look.',
         path,
         jsonLd: buildCategoryJsonLd(label, path),
       });
@@ -257,7 +235,7 @@ export default function App() {
     applySeoMeta({
       title: 'Budderfly Collection — Homegrown Couture',
       description:
-        'Black-owned fashion and home brand from Playa del Rey, CA. Everyday clothes, knitwear, jackets, and home goods with one small leaf. Take a look.',
+        'Black-owned fashion and home brand from Playa del Rey, CA. Everyday clothes, knitwear, headwear, and home goods with one small leaf. Take a look.',
       path: '/',
       jsonLd: buildHomeJsonLd(),
     });
@@ -341,31 +319,7 @@ export default function App() {
 
         <main>
           <AnimatePresence mode="wait">
-            {activeView === 'discover' ? (
-              <motion.div
-                key="discover-view"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <Suspense
-                  fallback={
-                    <div className="mx-auto max-w-[1440px] px-4 py-24 text-center font-serif text-xl font-light text-[#141414] sm:px-10">
-                      Loading About Budderfly Collection…
-                    </div>
-                  }
-                >
-                  <DiscoverView
-                    onReturnToShop={() => handleOpenSection('all')}
-                    onOpenProductById={handleOpenProductById}
-                    onOpenPartnership={() => setIsPartnershipOpen(true)}
-                    onOpenSizeGuide={() => handleOpenSizeGuide('tops')}
-                    onOpenFaq={() => handleSelectView('faq')}
-                  />
-                </Suspense>
-              </motion.div>
-            ) : activeView === 'gift-guide' ? (
+            {activeView === 'gift-guide' ? (
               <motion.div
                 key="gift-guide-view"
                 initial={{ opacity: 0, y: 8 }}
@@ -442,17 +396,13 @@ export default function App() {
                 <HeroCampaign
                   onOpenSection={handleOpenSection}
                   onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
-                  onOpenDiscover={() => handleSelectView('discover')}
                   onOpenGiftGuide={() => handleSelectView('gift-guide')}
                   onJumpToNewsletter={handleJumpToNewsletter}
                 />
 
-                <InauguralCoreSection
-                  onSelectProduct={handleSelectProduct}
-                  onOpenSection={handleOpenSection}
-                />
-
                 <SeasonalCarouselSection onSelectCollection={handleOpenSection} />
+
+                <CategoryBandsSection onOpenSection={handleOpenSection} />
 
                 <MascotElephantSection
                   onOpenSection={handleOpenSection}
@@ -472,17 +422,13 @@ export default function App() {
 
         <Footer
           onOpenSection={handleOpenSection}
-          onOpenDiscover={() => handleSelectView('discover')}
           onOpenGiftGuide={() => handleSelectView('gift-guide')}
           onOpenFaq={() => handleSelectView('faq')}
           onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
-          onOpenPartnership={() => setIsPartnershipOpen(true)}
           onOpenPrivacy={() => setIsPrivacyOpen(true)}
           onOpenQuiz={() => setIsQuizOpen(true)}
           onOpenSizeGuide={() => handleOpenSizeGuide('tops')}
         />
-
-        <DispatchPopup />
 
         <Suspense fallback={null}>
           {selectedProduct && (
@@ -494,13 +440,6 @@ export default function App() {
               onToggleWishlist={handleToggleWishlist}
               onSelectProduct={handleSelectProduct}
               onOpenSizeGuide={handleOpenSizeGuide}
-            />
-          )}
-
-          {isPartnershipOpen && (
-            <PartnershipModal
-              isOpen={isPartnershipOpen}
-              onClose={() => setIsPartnershipOpen(false)}
             />
           )}
 
@@ -520,8 +459,7 @@ export default function App() {
               isOpen={isElephantWorldOpen}
               onClose={() => setIsElephantWorldOpen(false)}
               onOpenProductById={handleOpenProductById}
-              onOpenElephantShop={() => handleOpenSection('tees')}
-              onOpenPartnership={() => setIsPartnershipOpen(true)}
+              onOpenElephantShop={() => handleOpenSection('elephant-shop')}
             />
           )}
 
@@ -543,7 +481,6 @@ export default function App() {
           <ConciergeWidget
             hidden={Boolean(
               selectedProduct ||
-                isPartnershipOpen ||
                 isQuizOpen ||
                 isElephantWorldOpen ||
                 isPrivacyOpen ||
@@ -551,9 +488,7 @@ export default function App() {
             )}
             onSelectProduct={handleSelectProduct}
             onOpenSection={handleOpenSection}
-            onOpenDiscover={() => handleSelectView('discover')}
             onOpenElephantWorld={() => setIsElephantWorldOpen(true)}
-            onOpenPartnership={() => setIsPartnershipOpen(true)}
             onOpenPrivacy={() => setIsPrivacyOpen(true)}
             onOpenQuiz={() => setIsQuizOpen(true)}
           />

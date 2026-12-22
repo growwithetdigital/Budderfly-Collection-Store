@@ -198,7 +198,7 @@ export function ProductDetailModal({
                       type="button"
                       onClick={() => {
                         const tab: SizeGuideTab =
-                          product.category === 'hoodies-fleece' || product.category === 'jackets'
+                          product.category === 'hoodies-fleece'
                             ? 'fleece'
                             : product.category === 'headwear'
                               ? 'headwear'

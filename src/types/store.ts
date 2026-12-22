@@ -4,11 +4,12 @@ export type CategoryFilter =
   | 'hoodies-fleece'
   | 'polo-knitwear'
   | 'headwear'
-  | 'jackets'
   | 'home'
-  | 'accessories';
+  | 'accessories'
+  | 'sanctuary'
+  | 'elephant-shop';
 
-export type ProductCategory = Exclude<CategoryFilter, 'all'>;
+export type ProductCategory = Exclude<CategoryFilter, 'all' | 'sanctuary' | 'elephant-shop'>;
 
 export type SeasonFilter = 'all' | 'spring-summer' | 'fall-winter';
 

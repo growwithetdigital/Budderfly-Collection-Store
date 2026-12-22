@@ -130,7 +130,7 @@ export function SizeGuideModal({
               {(
                 [
                   { id: 'tops', label: 'Tees, Polos & Knits' },
-                  { id: 'fleece', label: 'Hoodies & Jackets' },
+                  { id: 'fleece', label: 'Hoodies & Fleece' },
                   { id: 'headwear', label: 'Headwear & Care' },
                 ] as const
               ).map((tab) => {
@@ -246,7 +246,7 @@ export function SizeGuideModal({
 
                 <div className="border border-[#102017]/10 bg-white p-4">
                   <p className="font-semibold text-[#141414]">
-                    {activeTab === 'fleece' ? 'Hoodies, Fleece & Jackets Fit' : 'Tees, Polos & Knitwear Fit'}
+                    {activeTab === 'fleece' ? 'Hoodies & Fleece Fit' : 'Tees, Polos & Knitwear Fit'}
                   </p>
                   <p className="mt-1">
                     {activeTab === 'fleece'

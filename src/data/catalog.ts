@@ -1,6 +1,5 @@
 import type { GiftPersonGroup, Product, ProductCategory, ProductColor, ProductMedia } from '../types/store';
 import {
-  ATELIER_LOOKBOOK,
   BRAND_STORY,
   CATEGORY_DEFINITIONS,
   CRAFT_PILLARS,
@@ -11,12 +10,10 @@ import {
   HERO_CAMPAIGN_MEDIA,
   SEASONAL_CAROUSEL,
   STORE_BANNER_MEDIA,
-  TRADE_FAQS,
   WILDLIFE_COLLECTION,
 } from './catalogMeta';
 
 export {
-  ATELIER_LOOKBOOK,
   BRAND_STORY,
   CATEGORY_DEFINITIONS,
   CRAFT_PILLARS,
@@ -27,7 +24,6 @@ export {
   HERO_CAMPAIGN_MEDIA,
   SEASONAL_CAROUSEL,
   STORE_BANNER_MEDIA,
-  TRADE_FAQS,
   WILDLIFE_COLLECTION,
 };
 
@@ -50,7 +46,6 @@ const CATEGORY_LABEL_MAP: Record<ProductCategory, string> = {
   'hoodies-fleece': 'Hoodies & Fleece',
   'polo-knitwear': 'Polo & Knitwear',
   headwear: 'Headwear',
-  jackets: 'Jackets',
   home: 'Budderfly at Home',
   accessories: 'Accessories',
 };
@@ -144,7 +139,7 @@ export const PRODUCTS: Product[] = [
       opt('plant-manager-duo', 'Two male models wearing cream Plant Manager Tee with small green leaf emblem'),
       opt('plant-manager-duo-women', 'Two women wearing natural sand Plant Manager Tee'),
     ],
-    complementaryIds: ['embroidered-leaf-dad-hat', 'embroidered-leaf-polo', 'duck-cloth-work-jacket'],
+    complementaryIds: ['embroidered-leaf-dad-hat', 'embroidered-leaf-polo'],
     stylingNote: 'Wear under an open overshirt or blazer, or straight with chinos and sneakers.',
   }),
   p({
@@ -955,7 +950,7 @@ export const PRODUCTS: Product[] = [
       { name: 'Black', hex: '#141414' },
     ],
     images: [opt('autumn-hoodie', 'Black male model wearing Espresso Crest Hoodie under a charcoal wool coat', 'center 14%')],
-    complementaryIds: ['duck-cloth-work-jacket', 'budderfly-knit-beanie'],
+    complementaryIds: ['budderfly-knit-beanie', 'plant-manager-tee'],
   }),
   p({
     slug: 'classic-budderfly-hoodie',
@@ -1223,7 +1218,7 @@ export const PRODUCTS: Product[] = [
       opt('beanie-charcoal-model', 'Black male model wearing charcoal Organic Leaf Beanie with small green leaf', 'center 16%'),
       opt('beanie-white-model', 'Smiling Black woman wearing white Organic Leaf Beanie', 'center 15%'),
     ],
-    complementaryIds: ['duck-cloth-work-jacket', 'sherpa-jacket'],
+    complementaryIds: ['organic-hoodie-leaf-cuff', 'organic-leaf-tee'],
   }),
   p({
     slug: 'organic-bucket-hat',
@@ -1334,88 +1329,7 @@ export const PRODUCTS: Product[] = [
   }),
 
   // =========================================================
-  // 5. JACKETS (3)
-  // =========================================================
-  p({
-    slug: 'duck-cloth-work-jacket',
-    sku: 'BC-JK-045',
-    name: 'Duck Cloth Work Jacket',
-    subtitle: '100% Cotton Duck Cloth · Corduroy Collar',
-    category: 'jackets',
-    season: 'fall-winter',
-    seasonLabel: 'Outerwear',
-    toneFamily: 'sand-camel',
-    price: 129.99,
-    priceMax: 133.99,
-    tag: 'New',
-    giftGroups: ['the-collector', 'the-plant-manager'],
-    description:
-      'A classic brown duck cloth work jacket with a corduroy collar and one small green leaf on the chest. Tough enough for yard work and clean enough for town.',
-    seoDescription:
-      'Duck Cloth Work Jacket from Budderfly Collection. Sturdy 100% cotton duck cloth with corduroy collar and small green leaf emblem. Take a look.',
-    fabricSpec: '100% cotton duck cloth outer with corduroy collar',
-    materialNote: '100% cotton duck cloth. NOT organic cotton.',
-    colors: [
-      { name: 'Duck Brown', hex: '#8E6B47' },
-      { name: 'Black', hex: '#141414' },
-    ],
-    images: [v2('v2_duck_jacket_1797919290570.jpg', 'Black male model on a front porch wearing brown Duck Cloth Work Jacket with corduroy collar and small green leaf', 'center 18%')],
-    complementaryIds: ['plant-manager-tee', 'budderfly-knit-beanie'],
-    stylingNote: 'Throw it right over a white tee, hoodie, or knitted sweater.',
-  }),
-  p({
-    slug: 'sherpa-jacket',
-    sku: 'BC-JK-046',
-    name: 'Sherpa Jacket',
-    subtitle: '100% Recycled Polyester Sherpa',
-    category: 'jackets',
-    season: 'fall-winter',
-    seasonLabel: 'Outerwear',
-    toneFamily: 'sand-camel',
-    price: 149.99,
-    tag: 'New',
-    giftGroups: ['the-collector'],
-    description:
-      'Warm zip-up sherpa jacket made from 100% recycled polyester fleece with one small green leaf on the chest.',
-    seoDescription:
-      'Sherpa Jacket from Budderfly Collection. Cozy zip-up jacket made from 100% recycled polyester sherpa with a small green leaf mark. Take a look.',
-    fabricSpec: '100% recycled polyester sherpa fleece',
-    materialNote: '100% recycled synthetic polyester sherpa — not a natural fiber.',
-    colors: [
-      { name: 'Khaki Cream', hex: '#D8CEBA' },
-      { name: 'Forest Green', hex: '#1F3A2B' },
-    ],
-    images: [v2('v2_sherpa_jacket_1797919291552.jpg', 'Black woman with locs by a garden fence wearing khaki Sherpa Jacket with small green leaf on chest', 'center 16%')],
-    complementaryIds: ['heavyweight-jogger-pants', 'organic-leaf-beanie'],
-  }),
-  p({
-    slug: 'sherpa-vest',
-    sku: 'BC-JK-047',
-    name: 'Sherpa Vest',
-    subtitle: '100% Recycled Polyester Sherpa',
-    category: 'jackets',
-    season: 'fall-winter',
-    seasonLabel: 'Outerwear',
-    toneFamily: 'sand-camel',
-    price: 129.99,
-    tag: 'New',
-    giftGroups: ['the-collector', 'the-host'],
-    description:
-      'Easy layering sherpa vest made from 100% recycled polyester fleece. Pairs right over a hoodie, crewneck, or flannel.',
-    seoDescription:
-      'Sherpa Vest from Budderfly Collection. Warm zip-front vest made from 100% recycled polyester sherpa with a small green leaf mark. Take a look.',
-    fabricSpec: '100% recycled polyester sherpa fleece',
-    materialNote: '100% recycled synthetic polyester sherpa — not a natural fiber.',
-    colors: [
-      { name: 'Khaki Cream', hex: '#D8CEBA' },
-      { name: 'Black', hex: '#141414' },
-    ],
-    images: [v2('v2_sherpa_jacket_1797919291552.jpg', 'Khaki recycled sherpa outerwear styled outdoors by a garden fence', 'center 18%')],
-    complementaryIds: ['embroidered-leaf-quarter-zip', 'plant-manager-tee'],
-  }),
-
-  // =========================================================
-  // 6. HOME — "BUDDERFLY AT HOME" (12)
+  // 5. HOME — "BUDDERFLY AT HOME" (12)
   // =========================================================
   p({
     slug: 'lumbar-pillow-wheat',
@@ -1445,7 +1359,7 @@ export const PRODUCTS: Product[] = [
   p({
     slug: 'square-pillow-sand',
     sku: 'BC-HM-049',
-    name: 'Square Pillow — Sand (18×18)',
+    name: 'Leaf Throw Pillow — Wheat Sand (18×18)',
     subtitle: 'Budderfly at Home',
     category: 'home',
     season: 'year-round',
@@ -1457,13 +1371,13 @@ export const PRODUCTS: Product[] = [
     fitNote: 'Includes cover and insert.',
     giftGroups: ['housewarming', 'the-host'],
     description:
-      'A classic 18×18 sand-colored square pillow with our small green leaf centered cleanly on the front.',
+      'A classic 18×18 wheat sand square pillow centered with our green five-leaf butterfly mark. Made to sit easily on a sofa, bed, or reading chair.',
     seoDescription:
-      'Square Pillow in Sand (18×18) from Budderfly at Home. Clean neutral throw pillow finished with a small dark green leaf mark. Take a look.',
-    fabricSpec: 'Soft woven cover with removable insert',
+      'Leaf Throw Pillow in Wheat Sand (18×18) from Budderfly at Home. Clean neutral square cushion with our centered green leaf emblem. Take a look.',
+    fabricSpec: 'All-over print woven synthetic cover with removable insert',
     materialNote: 'Not organic. Made to order.',
-    colors: [{ name: 'Sand', hex: '#D9CAB2' }],
-    images: [v2('v2_home_living_1797919350921.jpg', 'Sand 18×18 square pillow on cream linen sofa with small green leaf', 'center 52%')],
+    colors: [{ name: 'Wheat Sand', hex: '#D9CAB2' }],
+    images: [v2('budderfly_home_clean_1797933888706.jpg', 'Wheat Sand 18×18 Leaf Throw Pillow with centered green five-leaf butterfly emblem on a cream linen sofa', '36% 42%')],
     complementaryIds: ['lumbar-pillow-wheat', 'sherpa-throw-blanket'],
   }),
   p({
@@ -1482,14 +1396,14 @@ export const PRODUCTS: Product[] = [
     fitNote: 'Soft sherpa backing for couches, reading chairs, and beds.',
     giftGroups: ['housewarming', 'the-collector'],
     description:
-      'Soft ivory throw blanket with a cozy sherpa back. Easy to drape over the sofa arm for cool nights in.',
+      'Soft cream throw blanket trimmed with dark forest green and mustard gold stripes along both ends, finished with the Budderfly Collection leaf mark in the corner.',
     seoDescription:
-      'Sherpa Throw Blanket from Budderfly at Home. Soft ivory 50×60 couch blanket with cozy sherpa backing for relaxed nights in. Take a look.',
+      'Cream Throw Blanket from Budderfly at Home with forest green and gold edge stripes and the Budderfly Collection green leaf logo. Take a look.',
     fabricSpec: 'Soft fleece front with synthetic sherpa backing',
-    materialNote: 'Synthetic sherpa backing (not natural fiber or wool). Made to order.',
-    colors: [{ name: 'Ivory Cream', hex: '#F2ECE1' }],
-    images: [v2('v2_home_living_1797919350921.jpg', 'Ivory Sherpa Throw Blanket draped over the arm of a cream linen sofa', 'center 55%')],
-    complementaryIds: ['lumbar-pillow-wheat', 'oakmoss-amber-candle'],
+    materialNote: 'Synthetic fleece/sherpa blend (not natural fiber or wool). Made to order.',
+    colors: [{ name: 'Cream / Forest & Gold', hex: '#F2ECE1' }],
+    images: [v2('budderfly_home_clean_1797933888706.jpg', 'Cream throw blanket with forest green and mustard gold stripes and Budderfly Collection leaf logo draped over a linen sofa', '78% 60%')],
+    complementaryIds: ['square-pillow-sand', 'oakmoss-amber-candle'],
   }),
   p({
     slug: 'woven-leaf-tapestry',
@@ -1546,25 +1460,25 @@ export const PRODUCTS: Product[] = [
     slug: 'oakmoss-amber-candle',
     sku: 'BC-HM-053',
     name: 'Oakmoss & Amber Candle',
-    subtitle: '9oz Soy Candle',
+    subtitle: '11oz Frosted Glass · Wooden Wick',
     category: 'home',
     season: 'year-round',
     seasonLabel: 'Home Scent',
-    toneFamily: 'espresso-onyx',
-    price: 44.99,
+    toneFamily: 'sand-camel',
+    price: 40.00,
     tag: 'Host Gift',
-    sizes: ['9 oz'],
-    fitLabel: '9 oz glass jar candle',
-    fitNote: 'Trim wick to 1/4 inch before each burn.',
+    sizes: ['11 oz'],
+    fitLabel: '11 oz frosted glass jar with wooden lid',
+    fitNote: 'Keep wooden wick trimmed to about 1/8–1/4 inch before lighting.',
     giftGroups: ['the-host', 'housewarming', 'for-anybody'],
     description:
-      'A warm, grounded 9oz soy candle blended with woody oakmoss and soft amber notes. Clean look for any coffee table or bathroom shelf.',
+      'A warm, grounded 11oz wooden-wick candle poured in a frosted white glass jar with a natural wood lid and our clean green leaf label.',
     seoDescription:
-      'Oakmoss & Amber Candle from Budderfly at Home. 9oz soy wax candle with warm woodsy amber notes in a clean minimal glass jar. Take a look.',
-    fabricSpec: '9 oz soy wax blend candle with cotton wick',
-    materialNote: 'Soy wax candle with oakmoss and amber fragrance.',
-    colors: [{ name: 'Amber Jar', hex: '#8A5B32' }],
-    images: [v2('v2_home_living_1797919350921.jpg', '9oz Oakmoss and Amber soy candle resting on an oak coffee table', 'center 78%')],
+      'Oakmoss & Amber Candle from Budderfly at Home. 11oz frosted glass wooden-wick candle with natural wood lid and green leaf label. Take a look.',
+    fabricSpec: '11 oz wax blend candle in frosted glass jar with flat wooden wick and wood lid',
+    materialNote: 'Frosted white glass jar, natural wood lid, flat crackling wooden wick.',
+    colors: [{ name: 'Frosted White / Wood Lid', hex: '#F3F1EC' }],
+    images: [v2('budderfly_home_clean_1797933888706.jpg', '11oz frosted white glass Oakmoss and Amber wooden-wick candle with natural wood lid resting on an oak coffee table', '52% 76%')],
     complementaryIds: ['ceramic-mug', 'stoneware-coaster-set'],
   }),
   p({
@@ -1872,7 +1786,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Printed pattern — NOT embroidered. (See Embroidered Leaf Scarf for stitched finish.)',
     colors: [{ name: 'Mustard Gold', hex: '#C29638' }],
     images: [v2('v2_accessories_library_1797919351527.jpg', 'Mustard gold Leaf Monogram Scarf draped beside Black couple on library steps', 'center 58%')],
-    complementaryIds: ['embroidered-leaf-scarf', 'duck-cloth-work-jacket'],
+    complementaryIds: ['embroidered-leaf-scarf', 'budderfly-knit-beanie'],
   }),
   p({
     slug: 'embroidered-leaf-scarf',
@@ -1896,7 +1810,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'True embroidery — stitched white five-leaf mark near the fringe.',
     colors: [{ name: 'Forest Green', hex: '#1F3A2B' }],
     images: [v2('v2_accessories_library_1797919351527.jpg', 'Black man wearing forest green Embroidered Leaf Scarf with small white leaf at the end', 'center 42%')],
-    complementaryIds: ['duck-cloth-work-jacket', 'knitted-leaf-sweater'],
+    complementaryIds: ['knitted-leaf-sweater', 'budderfly-knit-beanie'],
   }),
   p({
     slug: 'leaf-monogram-swim-trunks',

@@ -3,9 +3,7 @@ import { CategoryFilter } from './store';
 export type ConciergeActionType =
   | 'none'
   | 'section'
-  | 'discover'
   | 'elephant'
-  | 'wholesale'
   | 'privacy'
   | 'quiz';
 
