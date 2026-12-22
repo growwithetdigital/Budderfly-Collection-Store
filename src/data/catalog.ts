@@ -119,6 +119,13 @@ const HEX: Record<string, string> = {
   'Pale Pink': '#EFD2D7',
   'Steel Grey': '#6D7278',
   Stone: '#D9D2C5',
+  'White/Light Stone': '#F4F0E6',
+  'Black/Light Stone': '#1B1B1B',
+  'Navy/Light Stone': '#1D2B44',
+  'Steel Grey/Light Stone': '#6D7278',
+  'Light Blue/Light Stone': '#A8C4DC',
+  'Burgundy/Light Stone': '#6E2434',
+  'Purple/Light Stone': '#59486B',
   'Cool Grey': '#9EA2A5',
   Charcoal: '#2F2F2E',
   'Charcoal Grey': '#4A4C4E',
@@ -165,6 +172,7 @@ const TEE_SIZES_S_3XL = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
 const SIZES_XS_3XL = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
 const SIZES_XS_4XL = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
 const SIZES_XS_5XL = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
+const SIZES_XS_6XL = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'];
 
 type ProductInput = Omit<
   Product,
@@ -1123,6 +1131,46 @@ export const PRODUCTS: Product[] = [
     },
     complementaryIds: ['embroidered-leaf-classic-dad-hat', 'embroidered-leaf-quarter-zip-pullover'],
     stylingNote: 'Tuck into pleated chinos or wear untucked over dark denim.',
+  }),
+
+  p({
+    slug: 'embroidered-leaf-button-down-shirt',
+    sku: 'BC-PS-029',
+    name: 'Embroidered Leaf Button-Down Shirt',
+    subtitle: 'Long Sleeve · Core Piece',
+    category: 'polo-staples',
+    season: 'year-round',
+    seasonLabel: 'Polo & Staples',
+    toneFamily: 'sand-camel',
+    price: 75,
+    tag: 'Core Piece',
+    fitLabel: MENS_CLASSIC_FIT,
+    fitNote: 'Classic fit, worn by anybody. Between sizes? Size up for a relaxed fit.',
+    giftGroups: ['the-plant-manager', 'the-host', 'for-anybody'],
+    description:
+      'A clean long sleeve button-down with one small embroidered leaf just above the chest pocket. Real thread, not a print.',
+    seoDescription:
+      'Embroidered Leaf Button-Down Shirt by Budderfly Collection. Classic long sleeve shirt with one small stitched green leaf above the pocket. Made to order on Etsy. Take a look.',
+    fabricSpec: 'Embroidered green leaf above the left chest pocket; 55% cotton / 45% polyester easy-care fabric',
+    materialNote: 'Embroidered chest leaf. Offered in Stone, White/Light Stone, Navy/Light Stone, Black/Light Stone, Light Blue/Light Stone, Steel Grey/Light Stone, Burgundy/Light Stone, and Purple/Light Stone. Most colors run XS through 6XL; Stone runs S through 3XL.',
+    colors: c('Stone', 'White/Light Stone', 'Navy/Light Stone', 'Black/Light Stone', 'Light Blue/Light Stone', 'Steel Grey/Light Stone', 'Burgundy/Light Stone', 'Purple/Light Stone'),
+    sizes: SIZES_XS_6XL,
+    images: [
+      ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121477/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Stone — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121481/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in White/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+    ],
+    colorImages: {
+      'Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121477/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Stone — exact Budderfly Collection design as sold on Etsy'),
+      'White/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121481/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in White/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+      'Navy/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121472/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Navy/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+      'Black/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121465/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Black/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+      'Light Blue/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121470/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Light Blue/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+      'Steel Grey/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121476/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Steel Grey/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+      'Burgundy/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121466/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Burgundy/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+      'Purple/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121473/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Purple/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+    },
+    complementaryIds: ['embroidered-leaf-polo', 'embroidered-leaf-quarter-zip-pullover', 'embroidered-leaf-classic-dad-hat'],
+    stylingNote: 'Button it up with chinos, or leave it open over a tee.',
   }),
 
   // =========================================================

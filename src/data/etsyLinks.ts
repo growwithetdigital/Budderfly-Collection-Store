@@ -62,6 +62,8 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
   // Polo & Staples (1)
   'embroidered-leaf-polo':
     'https://www.etsy.com/listing/4646151280/embroidered-leaf-polo-botanical-crest',
+  'embroidered-leaf-button-down-shirt':
+    'https://www.etsy.com/listing/4646588155/embroidered-leaf-button-down-shirt-mens',
 
   // Jackets & Layers (2)
   'embroidered-leaf-duck-cloth-work-jacket':
@@ -155,6 +157,7 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'organic-cotton-hoodie': '',
   'organic-zip-hoodie': '',
   'embroidered-leaf-polo': '',
+  'embroidered-leaf-button-down-shirt': '',
   'embroidered-leaf-duck-cloth-work-jacket': '',
   'embroidered-leaf-quarter-zip-pullover': '',
   'classic-cuffed-beanie': '',
