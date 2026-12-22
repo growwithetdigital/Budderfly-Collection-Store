@@ -105,7 +105,8 @@ export function CategoryBandsSection({ onOpenSection }: CategoryBandsSectionProp
               Budderfly at Home
             </h2>
             <p className="mt-2 max-w-md text-xs leading-relaxed text-white/85 sm:text-sm">
-              Pillows, striped throws, and wooden-wick candles made for calm rooms.
+              We started with clothes. Then we looked around the house. Same leaf, same care, for
+              the rooms you live in.
             </p>
             <div className="mt-4 sm:pointer-events-auto sm:mt-5">
               <button

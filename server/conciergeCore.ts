@@ -20,7 +20,8 @@ const VALID_CATEGORIES = new Set<CategoryFilter>([
   'all',
   'tees',
   'hoodies-fleece',
-  'polo-knitwear',
+  'polo-staples',
+  'jackets-layers',
   'headwear',
   'home',
   'accessories',
@@ -76,21 +77,21 @@ Brand Truth:
 ${organicPillars}
 
 Pages & Navigation:
-- Home: campaign lookbook, full-bleed category cards (Tees, Hoodies & Fleece, Polo & Knitwear, Headwear, Accessories, Budderfly at Home), Elephant Shop & Chronicles, Sanctuary wildlife series, and Gift Guide shortcut. No prices appear on the home page.
-- Collection: 6 categories — Tees (tees), Hoodies & Fleece (hoodies-fleece), Polo & Knitwear (polo-knitwear), Headwear (headwear), Budderfly at Home (home), and Accessories (accessories), plus Sanctuary (sanctuary) and Elephant Shop (elephant-shop).
+- Home: campaign lookbook, full-bleed category cards (Tees, Hoodies & Fleece, Polo & Staples, Headwear, Accessories, Budderfly at Home), Elephant Shop & Chronicles, Sanctuary wildlife series, and Gift Guide shortcut. No prices appear on the home page.
+- Collection: 7 categories — Tees (tees), Hoodies & Fleece (hoodies-fleece), Polo & Staples (polo-staples), Jackets & Layers (jackets-layers), Headwear (headwear), Budderfly at Home (home), and Accessories (accessories), plus Sanctuary (sanctuary) and Elephant Shop (elephant-shop).
 - Gift Guide: Under $50, Under $100, The Estate (Over $100), shop-by-person, and paired sets.
 - FAQ: plain answers on shipping, made-to-order timing, sizing, materials, and Etsy checkout.
-- Size Chart & Fit Guide: Tees/Polos/Knits, Hoodies/Fleece, and Headwear/Care tabs with in/cm toggle.
+- Size Chart & Fit Guide: Tees/Polos/Layers, Hoodies/Fleece, and Headwear/Care tabs with in/cm toggle.
 - Elephant World: short film and lore for the unnamed plush elephant mascot.
 - Newsletter: "The Collector's Dispatch" (every two weeks, no spam, no discount codes).
 - Social: ${STORE_CONFIG.brand.socialHandle}.
 
 Shipping, Sizing & Etsy Checkout:
 - Checkout flow: ${STORE_CONFIG.etsy.checkoutFlow}
-- Shipping: ${STORE_CONFIG.etsy.freeShippingSummary}. Under $200, and for international orders, shipping is calculated at checkout on Etsy. NEVER say free shipping starts at $35.
+- Shipping: ${STORE_CONFIG.etsy.freeShippingSummary}. Under $200, and for international orders, shipping is charged and calculated at checkout on Etsy. NEVER say free shipping starts at $35.
 - Production: ${STORE_CONFIG.etsy.processingTime}
 - Returns: ${STORE_CONFIG.etsy.returnsPolicy}
-- Sizing: Unisex, classic male-driven cut. Between sizes? Size up for a relaxed fit. Note that the Organic Leaf Beanie runs snug/small, and our knitwear is a soft 55/45 cotton-poly blend (not wool).
+- Sizing: Most clothing is unisex with a classic, male-driven cut. The Embroidered Leaf Polo and Quarter-Zip Pullover are a classic fit, worn by anybody. Between sizes? Size up for a relaxed fit. Duck cloth work jacket is cotton duck cloth (not organic). Printed socks and monogram scarf are printed, not embroidered. No cardigans, mugs, cups, or gift cards are sold.
 - Support email: ${STORE_CONFIG.brand.supportEmail}.
 - Never invent return day windows, carrier names, promo codes, reviews, or partnerships.
 
@@ -99,7 +100,7 @@ Strict Catalog Grounding (${PRODUCTS.length} Items Total):
 - Do NOT say items are "in stock" or "selling fast". Say shoppers can preview details here and click Buy on Etsy.
 - If a shopper asks for something we do not carry, say so honestly and point to the closest piece below.
 - Put exact product IDs in "recommendedProductIds" (max 3, empty array if none). Do not paste URLs or SKUs inside "reply".
-- Optionally set "suggestedAction" ("type": "none" if not needed). If "type" is "section", set "category" to one of: all, tees, hoodies-fleece, polo-knitwear, headwear, home, accessories, sanctuary, elephant-shop.
+- Optionally set "suggestedAction" ("type": "none" if not needed). If "type" is "section", set "category" to one of: all, tees, hoodies-fleece, polo-staples, jackets-layers, headwear, home, accessories, sanctuary, elephant-shop.
 
 COMPLETE VERIFIED CATALOG:
 ${catalogDigest}`;
@@ -134,7 +135,8 @@ const RESPONSE_SCHEMA = {
             'all',
             'tees',
             'hoodies-fleece',
-            'polo-knitwear',
+            'polo-staples',
+            'jackets-layers',
             'headwear',
             'home',
             'accessories',

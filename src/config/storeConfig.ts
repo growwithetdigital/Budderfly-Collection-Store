@@ -22,24 +22,24 @@ export const STORE_CONFIG = {
     freeShippingThresholdUsd: SITE_CONFIG.freeShippingThresholdUsd,
     freeShippingSummary: SITE_CONFIG.announcementText,
     checkoutFlow:
-      'Look through sizes, colors, and fabric details right here. When you are ready, click Buy on Etsy on any piece to finish checkout safely on Etsy in a new tab.',
+      'Look through sizes, colors, and fabric details right here. When you are ready, click Buy on Etsy on any piece to go straight to its Etsy listing and finish checkout safely in a new tab.',
     processingTime:
       'Everything is made to order. Each Etsy listing shows its own production and shipping window before you pay.',
     returnsPolicy:
       'Because items are made to order, returns and exchanges follow the shop policy shown on Etsy. Message us on Etsy or email concierge@budderflycollection.com if something arrives damaged or wrong.',
     internationalShipping:
-      'U.S. orders $200 and up ship free. Under $200, and for international orders, shipping is calculated at checkout on Etsy.',
+      'U.S. orders $200 and up ship free. Under $200, and for international orders, shipping is charged and calculated at checkout on Etsy.',
   },
   philosophy: {
-    core: 'Budderfly Collection — Homegrown Couture. A Black-owned fashion and home brand from Playa del Rey, California. Cannabis culture deserves better representation. Changing perceptions without announcing that we are changing perceptions.',
+    core: 'Budderfly Collection — Homegrown Couture. A Black-owned fashion and home brand from Los Angeles, California. Cannabis culture deserves better representation. Changing perceptions without announcing that we are changing perceptions.',
     houseLine: SITE_CONFIG.houseLine,
     consciousLeaf:
       'One small green leaf on well-made clothes and home goods. Nothing loud. Made for people who take care of what they grow.',
     organicCotton: [
       'Breathable: natural cotton fibers let air move through cleanly all day.',
-      'Comfortable: soft combed organic cotton feels good right out of the wash.',
+      'Comfortable: soft organic cotton feels good right out of the wash.',
       'Durable: well-knit cotton holds its collar and shape across years of wear.',
-      'Lower-impact farming: grown without synthetic pesticides, with healthier soil and water.',
+      'Lower-impact farming: grown without synthetic pesticides.',
     ],
   },
   concierge: {

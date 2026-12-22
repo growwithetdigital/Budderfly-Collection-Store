@@ -41,12 +41,16 @@ function scoreProduct(product: Product, answers: QuizAnswers): number {
     if (product.category === 'home') score += 6;
     else if (product.category === 'accessories') score += 2;
   } else if (answers.feel === 'light') {
-    if (product.category === 'tees' || product.category === 'headwear' || product.category === 'polo-knitwear') {
+    if (
+      product.category === 'tees' ||
+      product.category === 'headwear' ||
+      product.category === 'polo-staples'
+    ) {
       score += 4;
     }
     if (product.season === 'spring-summer' || product.season === 'year-round') score += 2;
   } else if (answers.feel === 'warm') {
-    if (product.category === 'hoodies-fleece' || product.category === 'polo-knitwear') {
+    if (product.category === 'hoodies-fleece' || product.category === 'jackets-layers') {
       score += 5;
     }
     if (product.season === 'fall-winter') score += 2;
@@ -81,40 +85,44 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
 
   if (q.includes('gift') || q.includes('present') || q.includes('group') || q.includes('host')) {
     const giftPicks = PRODUCTS.filter((p) =>
-      ['embroidered-leaf-dad-hat', 'ceramic-mug', 'oakmoss-amber-candle'].includes(p.id)
+      ['embroidered-leaf-classic-dad-hat', 'tea-towel', 'oakmoss-and-amber-candle'].includes(p.id)
     );
     return {
-      text: 'Easy gifts under $50 with no size stress: the Embroidered Leaf Dad Hat ($39.99), Oakmoss & Amber Candle ($40.00), or Ceramic Mug ($22.99). Orders $200 and up ship free in the U.S.',
+      text: 'Easy gifts under $50 with no size stress: the Embroidered Leaf Classic Dad Hat ($40), Oakmoss and Amber Candle ($40), or Tea Towel ($25). Orders $200 and up ship free in the U.S.',
       recommendations: giftPicks,
     };
   }
 
-  if (q.includes('polo') || q.includes('knit') || q.includes('sweater') || q.includes('quarter')) {
-    const poloPicks = PRODUCTS.filter((p) =>
-      ['embroidered-leaf-polo', 'embroidered-leaf-quarter-zip', 'knitted-leaf-sweater'].includes(p.id)
+  if (q.includes('polo') || q.includes('jacket') || q.includes('quarter')) {
+    const layerPicks = PRODUCTS.filter((p) =>
+      [
+        'embroidered-leaf-polo',
+        'embroidered-leaf-quarter-zip-pullover',
+        'embroidered-leaf-duck-cloth-work-jacket',
+      ].includes(p.id)
     );
     return {
-      text: 'Our polos and quarter-zips have a classic fit. The knitwear pieces are a soft 55/45 cotton-poly blend (not wool), with one small leaf mark.',
-      recommendations: poloPicks,
+      text: 'Our Embroidered Leaf Polo ($65) and Quarter-Zip Pullover ($85) are a classic fit, worn by anybody. The Duck Cloth Work Jacket ($150) is cotton duck cloth, not organic.',
+      recommendations: layerPicks,
     };
   }
 
-  if (q.includes('home') || q.includes('pillow') || q.includes('candle') || q.includes('mug') || q.includes('apron')) {
+  if (q.includes('home') || q.includes('pillow') || q.includes('candle') || q.includes('apron')) {
     const homePicks = PRODUCTS.filter((p) =>
-      ['lumbar-pillow-wheat', 'sherpa-throw-blanket', 'organic-apron'].includes(p.id)
+      ['lumbar-pillow', 'sherpa-fleece-throw-blanket', 'organic-cotton-apron'].includes(p.id)
     );
     return {
-      text: 'Budderfly at Home covers pillows, a sherpa throw, candles, kitchen towels, aprons, mugs, coasters, and wall art.',
+      text: 'Budderfly at Home covers leaf pillows, the 50x60 sherpa fleece throw blanket, Oakmoss and Amber Candle, canvas wall art, cotton tea towel, and organic cotton apron.',
       recommendations: homePicks,
     };
   }
 
   if (q.includes('hoodie') || q.includes('fleece') || q.includes('beanie')) {
     const coldPicks = PRODUCTS.filter((p) =>
-      ['organic-hoodie-leaf-cuff', 'organic-cotton-mineral-dye-hoodie', 'espresso-crest-hoodie'].includes(p.id)
+      ['love-botanical-hoodie', 'organic-cotton-hoodie', 'surreal-smoke-hoodie'].includes(p.id)
     );
     return {
-      text: 'We carry classic cotton-poly fleece hoodies alongside our Organic Leaf Cuff and Mineral Dye organic options. Between sizes? Size up for a relaxed fit.',
+      text: 'We carry core pullover hoodies ($65), our Organic Cotton Hoodie ($75), the Organic Zip Hoodie ($90), and Sanctuary wildlife hoodies ($65). Between sizes? Size up for a relaxed fit.',
       recommendations: coldPicks,
     };
   }
@@ -122,14 +130,14 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
   if (q.includes('organic')) {
     const organicPicks = PRODUCTS.filter((p) => p.isOrganic).slice(0, 3);
     return {
-      text: 'We clearly mark which pieces are organic right on every listing — including the Organic Leaf Tee, Organic Hoodie, Organic Dad Hat, Organic Bucket Hat, and Organic Apron.',
+      text: 'We only label pieces organic when the product itself is organic cotton — including the Organic Cotton T-Shirt, Organic Cotton Hoodie, Organic Zip Hoodie, Embroidered Leaf Bucket Hat, and Organic Cotton Apron.',
       recommendations: organicPicks,
     };
   }
 
   if (q.includes('size') || q.includes('fit')) {
     return {
-      text: 'Unisex, classic male-driven cut across tees, hoodies, and outerwear. Between sizes? Size up for a relaxed fit. Note: the Organic Leaf Beanie runs small.',
+      text: 'Most clothing is unisex with a classic, male-driven cut. The polo and quarter-zip are a classic fit, worn by anybody. Between sizes? Size up for a relaxed fit.',
     };
   }
 

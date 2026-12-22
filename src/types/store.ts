@@ -2,7 +2,8 @@ export type CategoryFilter =
   | 'all'
   | 'tees'
   | 'hoodies-fleece'
-  | 'polo-knitwear'
+  | 'polo-staples'
+  | 'jackets-layers'
   | 'headwear'
   | 'home'
   | 'accessories'
@@ -65,6 +66,7 @@ export interface Product {
   complementaryIds: string[];
   stylingNote: string;
   giftGroups?: GiftPersonGroup[];
+  etsyUrl: string;
   etsyShareSaveUrl: string;
 }
 
@@ -87,10 +89,6 @@ export interface FaqItem {
   answer: string;
 }
 
-export function formatProductPrice(product: Pick<Product, 'price' | 'priceMax'>): string {
-  const fmt = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);
-  if (product.priceMax && product.priceMax > product.price) {
-    return `${fmt(product.price)}–${fmt(product.priceMax)}`;
-  }
-  return fmt(product.price);
+export function formatProductPrice(product: Pick<Product, 'price'>): string {
+  return Number.isInteger(product.price) ? `$${product.price}` : `$${product.price.toFixed(2)}`;
 }

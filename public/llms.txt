@@ -1,6 +1,6 @@
 # Budderfly Collection — Homegrown Couture
 
-> Budderfly Collection is a Black-owned fashion and home brand founded in 2020 by Eric Thomas. Based in Playa del Rey, California (service area only). Everything is made to order, and checkout happens securely on Etsy.
+> Budderfly Collection is a Black-owned fashion and home brand founded in 2020 by Eric Thomas. Based in Los Angeles, California (service area only). Everything is made to order, and checkout happens securely on Etsy.
 
 "Rooted in nature. Inspired by sustainability. Committed to a better relationship with our planet."
 
@@ -8,22 +8,24 @@
 - **Name:** Budderfly Collection
 - **Tagline:** Homegrown Couture
 - **Founder:** Eric Thomas
-- **Location:** Playa del Rey, California (service area only — no public street address)
-- **Shipping:** Free U.S. shipping on orders $200+. Under $200, and for international orders, shipping is calculated at checkout on Etsy.
-- **Checkout:** Browse colors, sizes, and exact materials here, then click **Buy on Etsy** to complete checkout securely on Etsy.
-- **Sizing:** Unisex, classic male-driven cut. Between sizes? Size up for a relaxed fit. The Organic Leaf Beanie runs snug/small. Knitwear is a 55/45 cotton-poly blend, not wool.
+- **Location:** Los Angeles, California (no public street address)
+- **Shipping:** Free U.S. shipping on orders $200+. Under $200, and for international orders, shipping is charged and calculated at checkout on Etsy.
+- **Checkout:** Browse colors, sizes, and exact materials here, then click **Buy on Etsy** on any piece to go straight to its Etsy listing.
+- **Sizing:** Most clothing is unisex with a classic, male-driven cut. Men's-cut pieces (Embroidered Leaf Polo and Quarter-Zip Pullover) use a classic fit, worn by anybody. Between sizes? Size up for a relaxed fit.
+- **Materials:** Honest labeling only. Duck cloth work jacket is cotton duck cloth, not organic. Printed socks and monogram scarf are printed, not embroidered.
 - **Newsletter:** The Collector’s Dispatch — sent every two weeks with early access to new drops. No spam, no discount codes.
 - **Social:** @budderflycollection_ (Instagram, TikTok, YouTube, X, Pinterest, Facebook)
 
-## Categories (65 Pieces Total)
-- **Tees** (`/tees`) — 16 everyday cotton, embroidered, and organic leaf tees ($39.13–$51.99)
-- **Hoodies & Fleece** (`/hoodies-fleece`) — 16 hoodies, crewnecks, zip-ups, and organic joggers ($53.66–$99.99)
-- **Polo & Knitwear** (`/polo-knitwear`) — 5 polos, quarter-zips, sweaters, cardigans, and vests ($69.99–$119.99)
-- **Headwear** (`/headwear`) — 7 dad hats, organic caps, beanies, bucket hats, snapbacks, and truckers ($39.99–$49.99)
-- **Budderfly at Home** (`/home`) — 12 pillows, throws, tapestries, framed art, candles, aprons, tea towels, mugs, and coasters ($22.99–$74.99)
-- **Accessories** (`/accessories`) — 9 totes, journals, socks, scarves, swim trunks, and a knitted pet sweater ($24.99–$79.99)
-- **Sanctuary** (`/sanctuary`) — 5 wildlife hoodie designs (Elephant, Lion, Panther, Rhino, Chimp)
-- **Elephant Shop** (`/elephant-shop`) — Elephant Ambassador Tee and Elephant Sanctuary Hoodie
+## Categories (50 Live Etsy Pieces)
+- **Tees** (`/tees`) — 16 everyday botanical tees ($35–$55)
+- **Hoodies & Fleece** (`/hoodies-fleece`) — 11 hoodies, pullovers, joggers, and Sanctuary wildlife hoodies ($65–$90)
+- **Polo & Staples** (`/polo-staples`) — 1 classic fit Embroidered Leaf Polo ($65)
+- **Jackets & Layers** (`/jackets-layers`) — 2 pieces: Duck Cloth Work Jacket ($150) and Quarter-Zip Pullover ($85)
+- **Headwear** (`/headwear`) — 7 dad hats, beanie, bucket hat, corduroy hat, trucker caps, and two-tone snapback ($30–$40)
+- **Budderfly at Home** (`/home`) — 7 pieces: canvas wall art, wheat sand pillows, candle, sherpa fleece throw, tea towel, and organic cotton apron ($25–$60)
+- **Accessories** (`/accessories`) — 6 pieces: scarves, printed and embroidered crew socks, and small-to-medium dog sweater ($20–$70)
+- **Sanctuary** (`/sanctuary`) — 5 gray-wash wildlife hoodies (Elephant, Lion, Panther, Rhino, Chimp) ($65)
+- **Elephant Shop** (`/elephant-shop`) — Surreal Smoke elephant hoodie ($65)
 
 ## Key Pages
 - `/` — Home, Hero Campaign, and full-bleed category cards (no prices on the home page)

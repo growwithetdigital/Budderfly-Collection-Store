@@ -1,104 +1,193 @@
 import { SITE_CONFIG, buildEtsyUrl } from '../config/siteConfig';
 
 /**
- * Configurable Per-Product Etsy Share & Save URLs
- * -----------------------------------------------
- * Leave entries empty ('') to link every "Buy on Etsy" button to
- * SITE_CONFIG.etsyStoreUrl ('REPLACE_ME_ETSY_STORE_URL').
- * When you're ready to link an individual listing, paste its Etsy
- * Share & Save URL next to its slug below.
- * UTM parameters are attached automatically by buildEtsyUrl().
+ * Direct Etsy Listing URLs + Per-Product Share & Save Config
+ * ----------------------------------------------------------
+ * Every live product links straight to its exact Etsy listing URL (`ETSY_PRODUCT_URLS`).
+ * When Eric pastes a Share & Save deep link from the Etsy dashboard into
+ * `ETSY_SHARE_SAVE_URLS` (or onto `product.etsyShareSaveUrl`), that link is used
+ * automatically instead of `etsyUrl`.
+ * UTM parameters are attached cleanly by buildEtsyUrl().
  */
 
 export const ETSY_SHOP_URL = SITE_CONFIG.etsyStoreUrl;
 
+export const ETSY_PRODUCT_URLS: Record<string, string> = {
+  // Tees (16)
+  'botanical-evening-tee':
+    'https://www.etsy.com/listing/4646158359/botanical-evening-tee-minimalist',
+  'botanical-morning-tee':
+    'https://www.etsy.com/listing/4646158281/botanical-morning-tee-minimalist',
+  'cultivate-botanical-tee':
+    'https://www.etsy.com/listing/4646158563/cultivate-botanical-tee-minimalist',
+  'embroidered-leaf-tee':
+    'https://www.etsy.com/listing/4646148504/embroidered-leaf-tee-minimalist',
+  'enjoy-budderfly-script-tee':
+    'https://www.etsy.com/listing/4646150444/enjoy-budderfly-script-tee-vintage',
+  'golden-hour-botanical-tee':
+    'https://www.etsy.com/listing/4646149952/golden-hour-botanical-tee-roman-numeral',
+  'grow-botanical-tee':
+    'https://www.etsy.com/listing/4646158491/grow-botanical-tee-minimalist-typography',
+  'hi-botanical-tee':
+    'https://www.etsy.com/listing/4646149728/hi-botanical-tee-minimalist-typography',
+  'love-botanical-tee':
+    'https://www.etsy.com/listing/4646149410/love-botanical-tee-leaf-letter-graphic',
+  'organic-cotton-t-shirt':
+    'https://www.etsy.com/listing/4646150766/organic-cotton-t-shirt-mineral-dye',
+  'plant-based-tee':
+    'https://www.etsy.com/listing/4646158111/plant-based-tee-botanical-leaf-graphic',
+  'plant-manager-tee':
+    'https://www.etsy.com/listing/4646157947/plant-manager-tee-botanical-typography',
+  'plant-wellness-tee':
+    'https://www.etsy.com/listing/4646158173/plant-wellness-tee-minimalist-botanical',
+  'recycle-botanical-tee':
+    'https://www.etsy.com/listing/4646149534/recycle-botanical-tee-eco-leaf-graphic',
+  'retro-wave-botanical-tee':
+    'https://www.etsy.com/listing/4646150400/retro-wave-botanical-tee-garment-dyed',
+  'support-your-local-farmers-tee':
+    'https://www.etsy.com/listing/4646159035/support-your-local-farmers-tee-botanical',
+
+  // Hoodies & Fleece (6)
+  'enjoy-budderfly-hoodie':
+    'https://www.etsy.com/listing/4646158853/enjoy-budderfly-hoodie-vintage-script',
+  'golden-hour-pullover':
+    'https://www.etsy.com/listing/4646148678/golden-hour-pullover-heavyweight-fleece',
+  'heavyweight-jogger-pants': 'https://www.etsy.com/listing/4646157439',
+  'love-botanical-hoodie':
+    'https://www.etsy.com/listing/4646149318/love-botanical-hoodie-leaf-letter',
+  'organic-cotton-hoodie':
+    'https://www.etsy.com/listing/4646159633/organic-cotton-cannabis-hoodie-mineral',
+  'organic-zip-hoodie': 'https://www.etsy.com/listing/4646148024',
+
+  // Polo & Staples (1)
+  'embroidered-leaf-polo':
+    'https://www.etsy.com/listing/4646151280/embroidered-leaf-polo-botanical-crest',
+
+  // Jackets & Layers (2)
+  'embroidered-leaf-duck-cloth-work-jacket':
+    'https://www.etsy.com/listing/4646156339/embroidered-leaf-duck-cloth-work-jacket',
+  'embroidered-leaf-quarter-zip-pullover':
+    'https://www.etsy.com/listing/4646157075/embroidered-leaf-quarter-zip-pullover',
+
+  // Headwear (7)
+  'classic-cuffed-beanie':
+    'https://www.etsy.com/listing/4646151364/classic-cuffed-beanie-embroidered',
+  'embroidered-leaf-bucket-hat': 'https://www.etsy.com/listing/4646157925',
+  'embroidered-leaf-classic-dad-hat':
+    'https://www.etsy.com/listing/4646150838/embroidered-leaf-classic-dad-hat',
+  'embroidered-leaf-corduroy-hat': 'https://www.etsy.com/listing/4646149172',
+  'plant-based-trucker-cap':
+    'https://www.etsy.com/listing/4646159489/plant-based-trucker-cap-organic-cannabis',
+  'plant-manager-trucker-cap':
+    'https://www.etsy.com/listing/4646150588/plant-manager-trucker-cap-organic',
+  'two-tone-baseball-cap':
+    'https://www.etsy.com/listing/4646159981/two-tone-baseball-cap-vintage-snapback',
+
+  // Sanctuary / Elephant Shop (5)
+  'surreal-smoke-chimp-hoodie':
+    'https://www.etsy.com/listing/4646150176/surreal-smoke-chimp-hoodie-botanical-ape',
+  'surreal-smoke-hoodie':
+    'https://www.etsy.com/listing/4646157749/surreal-smoke-hoodie-botanical-elephant',
+  'surreal-smoke-lion-hoodie':
+    'https://www.etsy.com/listing/4646158795/surreal-smoke-lion-hoodie-botanical-lion',
+  'surreal-smoke-panther-hoodie':
+    'https://www.etsy.com/listing/4646150222/surreal-smoke-panther-hoodie-botanical',
+  'surreal-smoke-rhino-hoodie':
+    'https://www.etsy.com/listing/4646150258/surreal-smoke-rhino-hoodie-botanical',
+
+  // Home (7)
+  'canvas-wall-art-18x24':
+    'https://www.etsy.com/listing/4646148128/canvas-wall-art-18x24-botanical-leaf',
+  'leaf-throw-pillow-wheat-sand': 'https://www.etsy.com/listing/4646147548',
+  'lumbar-pillow':
+    'https://www.etsy.com/listing/4646148408/lumbar-pillow-wheat-sand-single-leaf',
+  'oakmoss-and-amber-candle':
+    'https://www.etsy.com/listing/4646156447/oakmoss-and-amber-candle-frosted-glass',
+  'sherpa-fleece-throw-blanket':
+    'https://www.etsy.com/listing/4646156779/sherpa-fleece-throw-blanket-50x60-ivory',
+  'tea-towel':
+    'https://www.etsy.com/listing/4646148218/tea-towel-support-your-local-farmers',
+  'organic-cotton-apron': 'https://www.etsy.com/listing/4646148876',
+
+  // Accessories (6)
+  'embroidered-leaf-scarf':
+    'https://www.etsy.com/listing/4646148800/embroidered-leaf-scarf-heritage-prep',
+  'embroidered-leaf-socks': 'https://www.etsy.com/listing/4646156599',
+  'knitted-leaf-pet-sweater': 'https://www.etsy.com/listing/4646157169',
+  'leaf-logo-crew-socks':
+    'https://www.etsy.com/listing/4646148912/leaf-logo-crew-socks-cream-botanical',
+  'leaf-monogram-crew-socks':
+    'https://www.etsy.com/listing/4646157475/leaf-monogram-crew-socks-forest-all-over',
+  'leaf-monogram-scarf':
+    'https://www.etsy.com/listing/4646157557/leaf-monogram-scarf-mustard-gold',
+};
+
+/**
+ * Leave empty ('') until Eric pastes Share & Save links from the Etsy dashboard.
+ */
 export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
-  // Tees
-  'plant-manager-tee': '',
-  'support-your-local-farmers-tee': '',
-  'plant-based-tee': '',
-  'love-botanical-tee': '',
-  'homegrown-couture-crest-tee': '',
-  'morning-tee': '',
-  'evening-tee': '',
-  'elephant-ambassador-tee': '',
-  'retro-wave-tee': '',
+  'botanical-evening-tee': '',
+  'botanical-morning-tee': '',
+  'cultivate-botanical-tee': '',
   'embroidered-leaf-tee': '',
-  'organic-leaf-tee': '',
-  'organic-cotton-mineral-dye-tee': '',
-  'budderfly-graphic-tee': '',
-  'leaf-script-tee': '',
-  'classic-budderfly-tee': '',
-  'botanical-crest-tee': '',
-
-  // Hoodies & Fleece
-  'elephant-sanctuary-hoodie': '',
-  'love-botanical-hoodie': '',
-  'lion-sanctuary-hoodie': '',
-  'panther-sanctuary-hoodie': '',
-  'rhino-sanctuary-hoodie': '',
-  'chimp-sanctuary-hoodie': '',
-  'organic-cotton-mineral-dye-hoodie': '',
-  'organic-sweatshirt-leaf-cuff': '',
-  'organic-hoodie-leaf-cuff': '',
-  'organic-zip-thru-hoodie': '',
+  'enjoy-budderfly-script-tee': '',
+  'golden-hour-botanical-tee': '',
+  'grow-botanical-tee': '',
+  'hi-botanical-tee': '',
+  'love-botanical-tee': '',
+  'organic-cotton-t-shirt': '',
+  'plant-based-tee': '',
+  'plant-manager-tee': '',
+  'plant-wellness-tee': '',
+  'recycle-botanical-tee': '',
+  'retro-wave-botanical-tee': '',
+  'support-your-local-farmers-tee': '',
+  'enjoy-budderfly-hoodie': '',
+  'golden-hour-pullover': '',
   'heavyweight-jogger-pants': '',
-  'budderfly-cursive-hoodie': '',
-  'leaf-monogram-crewneck': '',
-  'botanical-dial-pullover': '',
-  'espresso-crest-hoodie': '',
-  'classic-budderfly-hoodie': '',
-
-  // Polo & Knitwear
+  'love-botanical-hoodie': '',
+  'organic-cotton-hoodie': '',
+  'organic-zip-hoodie': '',
   'embroidered-leaf-polo': '',
-  'embroidered-leaf-quarter-zip': '',
-  'knitted-leaf-sweater': '',
-  'knitted-leaf-cardigan': '',
-  'knitted-leaf-sweater-vest': '',
-
-  // Headwear
-  'embroidered-leaf-dad-hat': '',
-  'organic-leaf-dad-hat': '',
-  'organic-leaf-beanie': '',
-  'organic-bucket-hat': '',
-  'plant-based-trucker-hat': '',
-  'botanical-snapback-cap': '',
-  'budderfly-knit-beanie': '',
-
-
-  // Home ("Budderfly at Home")
-  'lumbar-pillow-wheat': '',
-  'square-pillow-sand': '',
-  'sherpa-throw-blanket': '',
-  'woven-leaf-tapestry': '',
-  'framed-poster-12x16': '',
-  'oakmoss-amber-candle': '',
-  'botanical-soy-candle': '',
-  'embroidered-apron': '',
-  'organic-apron': '',
-  'farmers-tea-towel': '',
-  'ceramic-mug': '',
-  'stoneware-coaster-set': '',
-
-  // Accessories
-  'estate-canvas-tote': '',
-  'hardcover-journal': '',
-  'leaf-logo-crew-socks-cream': '',
-  'leaf-monogram-crew-socks-forest': '',
-  'embroidered-leaf-socks': '',
-  'leaf-monogram-scarf': '',
+  'embroidered-leaf-duck-cloth-work-jacket': '',
+  'embroidered-leaf-quarter-zip-pullover': '',
+  'classic-cuffed-beanie': '',
+  'embroidered-leaf-bucket-hat': '',
+  'embroidered-leaf-classic-dad-hat': '',
+  'embroidered-leaf-corduroy-hat': '',
+  'plant-based-trucker-cap': '',
+  'plant-manager-trucker-cap': '',
+  'two-tone-baseball-cap': '',
+  'surreal-smoke-chimp-hoodie': '',
+  'surreal-smoke-hoodie': '',
+  'surreal-smoke-lion-hoodie': '',
+  'surreal-smoke-panther-hoodie': '',
+  'surreal-smoke-rhino-hoodie': '',
+  'canvas-wall-art-18x24': '',
+  'leaf-throw-pillow-wheat-sand': '',
+  'lumbar-pillow': '',
+  'oakmoss-and-amber-candle': '',
+  'sherpa-fleece-throw-blanket': '',
+  'tea-towel': '',
+  'organic-cotton-apron': '',
   'embroidered-leaf-scarf': '',
-  'leaf-monogram-swim-trunks': '',
+  'embroidered-leaf-socks': '',
   'knitted-leaf-pet-sweater': '',
+  'leaf-logo-crew-socks': '',
+  'leaf-monogram-crew-socks': '',
+  'leaf-monogram-scarf': '',
 };
 
 export function getProductEtsyUrl(product: {
   id: string;
   slug?: string;
+  etsyUrl?: string;
   etsyShareSaveUrl?: string;
 }): string {
   const key = product.slug || product.id;
-  const direct = product.etsyShareSaveUrl?.trim();
-  const mapped = ETSY_SHARE_SAVE_URLS[key]?.trim();
-  return buildEtsyUrl(key, direct || mapped || undefined);
+  const shareSave =
+    product.etsyShareSaveUrl?.trim() || ETSY_SHARE_SAVE_URLS[key]?.trim();
+  const directListing =
+    product.etsyUrl?.trim() || ETSY_PRODUCT_URLS[key]?.trim();
+  return buildEtsyUrl(key, shareSave || directListing || undefined);
 }

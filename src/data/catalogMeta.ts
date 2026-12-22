@@ -16,7 +16,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/',
     headline: 'Budderfly Collection',
     description:
-      'Browse tees, hoodies, polos, knitwear, headwear, home goods, and everyday accessories from Budderfly Collection. Checkout safely on Etsy. Take a look.',
+      'Browse all 50 live pieces from Budderfly Collection — tees, hoodies, polos, jackets, headwear, home goods, and accessories. Order directly on Etsy.',
   },
   {
     id: 'tees',
@@ -25,7 +25,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/tees',
     headline: 'Tees',
     description:
-      'Soft everyday cotton tees with small green five-leaf details and clean prints. Made to order and shipped from the U.S. Take a look.',
+      'Sixteen everyday botanical clothing tees with clean type and our small green leaf. Made to order in real sizes, ready to ship through Etsy. Take a look.',
   },
   {
     id: 'hoodies-fleece',
@@ -34,16 +34,25 @@ export const CATEGORY_DEFINITIONS: {
     path: '/hoodies-fleece',
     headline: 'Hoodies & Fleece',
     description:
-      'Warm hoodies, crewnecks, zip-ups, and organic joggers built for cooler days. Honest fabrics and plain sizing. Take a look.',
+      'Pullover hoodies, zip-ups, joggers, and our Sanctuary elephant hoodie series from Budderfly Collection. Warm layers made to order on Etsy. Take a look.',
   },
   {
-    id: 'polo-knitwear',
-    label: 'Polo & Knitwear',
-    shortLabel: 'Polo & Knitwear',
-    path: '/polo-knitwear',
-    headline: 'Polo & Knitwear',
+    id: 'polo-staples',
+    label: 'Polo & Staples',
+    shortLabel: 'Polo & Staples',
+    path: '/polo-staples',
+    headline: 'Polo & Staples',
     description:
-      'Classic cotton pique polos, quarter-zips, knitted sweaters, cardigans, and sweater vests with a small embroidered leaf. Take a look.',
+      'Our classic fit Embroidered Leaf Polo shirt with one small green leaf on the chest, worn by anybody. Simple, sharp, and built to wear. Take a look.',
+  },
+  {
+    id: 'jackets-layers',
+    label: 'Jackets & Layers',
+    shortLabel: 'Jackets & Layers',
+    path: '/jackets-layers',
+    headline: 'Jackets & Layers',
+    description:
+      'Sturdy cotton duck cloth work jacket and classic fit quarter-zip pullover, each finished with one small embroidered green leaf on the chest. Take a look.',
   },
   {
     id: 'headwear',
@@ -52,7 +61,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/headwear',
     headline: 'Headwear',
     description:
-      'Dad hats, organic caps, beanies, bucket hats, snapbacks, and truckers with clean embroidered five-leaf stitching. Take a look.',
+      'Embroidered dad hat, bucket hat, corduroy cap, cuffed beanie, trucker caps, and two-tone snapback from Budderfly Collection. Made to order on Etsy.',
   },
   {
     id: 'home',
@@ -61,7 +70,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/home',
     headline: 'Budderfly at Home',
     description:
-      'Pillows, throws, tapestries, soy candles, framed prints, aprons, mugs, and coasters for calm, welcoming living spaces. Take a look.',
+      'Leaf pillow, lumbar cushion, sherpa throw blanket, oakmoss candle, canvas wall art, tea towel, and organic apron for calm, lived-in rooms. Take a look.',
   },
   {
     id: 'accessories',
@@ -70,7 +79,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/accessories',
     headline: 'Accessories',
     description:
-      'Canvas totes, journals, socks, scarves, quick-dry swim trunks, and a knitted pet sweater for small-to-medium dogs. Take a look.',
+      'Printed and embroidered crew socks, leaf scarves, and a knitted pet sweater for small-to-medium dogs from Budderfly Collection. Great plant lover gifts.',
   },
   {
     id: 'sanctuary',
@@ -79,7 +88,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/sanctuary',
     headline: 'The Sanctuary Series',
     description:
-      'Wildlife designs only — Elephant, Lion, Panther, Rhino, and Chimp hoodies paired with our small green five-leaf mark. Take a look.',
+      'Original gray-wash elephant, lion, panther, rhino, and chimp hoodies paired with one small green leaf. Made to order through Etsy. Take a look.',
   },
   {
     id: 'elephant-shop',
@@ -88,7 +97,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/elephant-shop',
     headline: 'The Elephant Shop',
     description:
-      'Pieces featuring our gray-wash elephant icon — the Elephant Ambassador Tee and Elephant Sanctuary Hoodie. Take a look.',
+      'Home to the Surreal Smoke elephant hoodie — our gray-wash elephant artwork with one small green leaf by the trunk. Made to order on Etsy. Take a look.',
   },
 ];
 
@@ -101,14 +110,14 @@ export const HERO_CAMPAIGN_MEDIA = {
 export const STORE_BANNER_MEDIA = {
   src: '/assets/optimized/hero-lg.webp',
   srcSm: '/assets/optimized/hero-sm.webp',
-  alt: 'Budderfly Collection showroom wall with framed portraits, trailing green ivy, and cotton garments hanging on a brass rack',
+  alt: 'Budderfly Collection showroom wall with framed leaf prints, trailing green ivy, and cotton garments hanging on a brass rack',
 };
 
 export const BRAND_STORY = {
   headline: 'Budderfly Collection — Homegrown Couture',
   eyebrow: 'About the Brand',
   paragraphs: [
-    'Budderfly Collection is a Black-owned fashion and home brand based in Playa del Rey, California. Founded by Eric Thomas, we make clothes and home goods with one small green leaf on them. Nothing loud. Just good pieces you actually want to wear and keep around the house.',
+    'Budderfly Collection is a Black-owned fashion and home brand based in Los Angeles, California. Founded by Eric Thomas, we make clothes and home goods with one small green leaf on them. Nothing loud. Just good pieces you actually want to wear and keep around the house.',
     'Cannabis culture deserves better representation. We are about changing perceptions without announcing that we are changing perceptions. We are not promoting consumption. We are celebrating a lifestyle, a mindset, and a connection to the natural world.',
     'We are starting small and building this the right way. If you are one of our first ten genuine customers, thank you for riding with us from the start. We tell you plainly what every piece is made of, and every order goes through Etsy for safe checkout.',
     SITE_CONFIG.houseLine,
@@ -126,7 +135,7 @@ export const CRAFT_PILLARS = [
     index: '02',
     title: 'Honest Materials',
     description:
-      'If a piece is organic cotton, we say so. If it is cotton-poly or recycled polyester sherpa, we tell you plainly.',
+      'Duck cloth is called duck cloth. Printed socks are called printed. Embroidered pieces are called embroidered.',
   },
   {
     index: '03',
@@ -140,11 +149,11 @@ export const ELEPHANT_MASCOT_WORLD = {
   shopPanel: {
     eyebrow: 'Budderfly Collection',
     title: 'The Elephant Shop',
-    subtitle: 'Easy cotton tees and hoodies alongside our gray-wash elephant icon',
+    subtitle: 'Gray-wash elephant artwork with one small green leaf by the trunk',
     image: {
       src: '/assets/optimized/elephant-shop-lg.webp',
       srcSm: '/assets/optimized/elephant-shop-sm.webp',
-      alt: 'Gray-wash plush Budderfly elephant mascot wearing tortoiseshell glasses, white shirt, plaid blazer, khaki chinos, and a green leaf scarf',
+      alt: 'Gray-wash plush Budderfly Collection elephant mascot wearing tortoiseshell glasses, white shirt, plaid blazer, khaki chinos, and a green leaf scarf',
       focalPosition: 'center 25%',
     },
   },
@@ -155,7 +164,7 @@ export const ELEPHANT_MASCOT_WORLD = {
     image: {
       src: '/assets/optimized/elephant-chronicles-lg.webp',
       srcSm: '/assets/optimized/elephant-chronicles-sm.webp',
-      alt: 'Gray-wash plush Budderfly elephant mascot standing on a misty wooden pier in aviator glasses, tweed blazer, khaki trousers, and green leaf scarf',
+      alt: 'Gray-wash plush Budderfly Collection elephant mascot standing on a misty wooden pier in aviator glasses, tweed blazer, khaki trousers, and green leaf scarf',
       focalPosition: 'center 22%',
     },
   },
@@ -197,20 +206,20 @@ export const ELEPHANT_MASCOT_WORLD = {
       act: 'Chapter III · Out in the Open',
       title: 'Inspired by Nature',
       narration:
-        'Our Sanctuary hoodies feature clean animal drawings alongside the small green leaf—inspired by real wildlife and made to wear year after year.',
+        'Our Sanctuary hoodies feature gray-wash animal artwork alongside one small green leaf—inspired by real wildlife and made to wear year after year.',
       image: '/assets/optimized/sanctuary-habitat-lg.webp',
       imageSm: '/assets/optimized/sanctuary-habitat-sm.webp',
-      productId: 'elephant-sanctuary-hoodie',
+      productId: 'surreal-smoke-hoodie',
     },
     {
       id: 'scene-showroom',
       act: 'Chapter IV · Everyday Favorites',
       title: 'Simple Things Done Well',
       narration:
-        'Tees, hoodies, polos, knitwear, hats, and home goods—every piece carries the same plain idea: keep it clean and make it last.',
+        'Tees, hoodies, polos, jackets, hats, and home goods—every piece carries the same plain idea: keep it clean and make it last.',
       image: '/assets/optimized/hero-lg.webp',
       imageSm: '/assets/optimized/hero-sm.webp',
-      productId: 'embroidered-leaf-dad-hat',
+      productId: 'embroidered-leaf-classic-dad-hat',
     },
   ],
   journalPosts: [
@@ -240,7 +249,7 @@ export const ELEPHANT_MASCOT_WORLD = {
       title: 'How We Label What You Are Buying',
       readTime: 'Materials Guide',
       body: [
-        'When a tee, hoodie, hat, or apron is organic cotton, we mark it clearly. When knitwear is a 55% cotton / 45% polyester blend or sherpa is 100% recycled polyester, we tell you right up front.',
+        'When a piece is organic cotton, we say so plainly. Our duck cloth work jacket is cotton duck cloth, not organic. Our printed socks and scarf are called printed, and our embroidered pieces are called embroidered.',
         'No gimmicks, no hidden fine print—just clear labels so you know what arrives at your door.',
       ],
     },
@@ -251,9 +260,9 @@ export const WILDLIFE_COLLECTION = {
   eyebrow: 'Original Artwork · Sanctuary Hoodies',
   headline: 'The Sanctuary Hoodie Series',
   subtitle:
-    'Elephant, Lion, Panther, Rhino, and Chimp hoodies featuring clean artwork paired with our small green five-leaf logo.',
+    'Elephant, Lion, Panther, Rhino, and Chimp hoodies featuring gray-wash wildlife artwork paired with one small green leaf.',
   sanctuaryEcoNote:
-    'Inspired by wildlife and the places worth protecting. Every hoodie is made to order so nothing sits unsold in a warehouse.',
+    'Inspired by real wildlife and made to order through Etsy so nothing sits unsold in a warehouse.',
   bannerImage: {
     src: '/assets/optimized/sanctuary-habitat-lg.webp',
     srcSm: '/assets/optimized/sanctuary-habitat-sm.webp',
@@ -262,61 +271,56 @@ export const WILDLIFE_COLLECTION = {
   guardians: [
     {
       id: 'elephant',
-      title: 'Elephant Sanctuary Hoodie',
-      fabricLabel: 'Made to order · Classic fit',
-      subtitle: 'Our gray-wash elephant artwork paired with a small green leaf.',
-      productId: 'elephant-sanctuary-hoodie',
-      alternateProductId: 'elephant-ambassador-tee',
-      primaryToggleLabel: 'Show Hoodie',
-      alternateToggleLabel: 'Show Tee',
+      title: 'Surreal Smoke Hoodie',
+      fabricLabel: 'Made to order · Black or White',
+      subtitle: 'Gray-wash elephant, one green leaf by the trunk. Quiet, strong, and ours.',
+      productId: 'surreal-smoke-hoodie',
+      alternateProductId: undefined,
+      primaryToggleLabel: '',
+      alternateToggleLabel: '',
       primaryImage: {
         src: '/assets/optimized/sanctuary-elephant-black-hoodie-lg.webp',
         srcSm: '/assets/optimized/sanctuary-elephant-black-hoodie-sm.webp',
-        alt: 'Black female model wearing black Elephant Sanctuary Hoodie with gray elephant artwork',
+        alt: 'Black female model wearing black Surreal Smoke Hoodie with gray-wash elephant artwork and one green leaf',
         focalPosition: 'center 14%',
       },
-      alternateImage: {
-        src: '/assets/optimized/sanctuary-elephant-white-tee-lg.webp',
-        srcSm: '/assets/optimized/sanctuary-elephant-white-tee-sm.webp',
-        alt: 'Black male model wearing white Elephant Ambassador Tee with khaki trousers',
-        focalPosition: 'center 14%',
-      },
+      alternateImage: undefined,
     },
     {
       id: 'panther',
-      title: 'Panther Sanctuary Hoodie',
-      fabricLabel: 'Made to order · Classic fit',
-      subtitle: 'Clean black panther artwork in chalk white or black.',
-      productId: 'panther-sanctuary-hoodie',
-      alternateProductId: 'panther-sanctuary-hoodie',
+      title: 'Surreal Smoke Panther Hoodie',
+      fabricLabel: 'Made to order · Black or White',
+      subtitle: 'Sanctuary artwork in gray wash with the green leaf. Made to order, worn plainly.',
+      productId: 'surreal-smoke-panther-hoodie',
+      alternateProductId: 'surreal-smoke-panther-hoodie',
       primaryToggleLabel: 'White Hoodie',
       alternateToggleLabel: 'Black Hoodie',
       primaryImage: {
         src: '/assets/optimized/panther-cream-model-lg.webp',
         srcSm: '/assets/optimized/panther-cream-model-sm.webp',
-        alt: 'Black female model wearing chalk white Panther Sanctuary Hoodie',
+        alt: 'Black female model wearing white Surreal Smoke Panther Hoodie with gray-wash panther artwork',
         focalPosition: 'center 16%',
       },
       alternateImage: {
         src: '/assets/optimized/22_f3482366-lg.webp',
         srcSm: '/assets/optimized/22_f3482366-sm.webp',
-        alt: 'Black female model wearing black Panther Sanctuary Hoodie',
+        alt: 'Black female model wearing black Surreal Smoke Panther Hoodie with gray-wash panther artwork',
         focalPosition: 'center 16%',
       },
     },
     {
       id: 'chimp',
-      title: 'Chimp Sanctuary Hoodie',
-      fabricLabel: 'Made to order · Classic fit',
-      subtitle: 'Original charcoal chimpanzee drawing paired with our five-leaf mark.',
-      productId: 'chimp-sanctuary-hoodie',
+      title: 'Surreal Smoke Chimp Hoodie',
+      fabricLabel: 'Made to order · Black or White',
+      subtitle: 'Sanctuary artwork in gray wash with the green leaf. Made to order, worn plainly.',
+      productId: 'surreal-smoke-chimp-hoodie',
       alternateProductId: undefined,
       primaryToggleLabel: '',
       alternateToggleLabel: '',
       primaryImage: {
         src: '/assets/optimized/sanctuary-chimp-black-tee-lg.webp',
         srcSm: '/assets/optimized/sanctuary-chimp-black-tee-sm.webp',
-        alt: 'Black male model wearing black Chimp Sanctuary graphic top with charcoal trousers',
+        alt: 'Black male model wearing black Surreal Smoke Chimp graphic top with charcoal trousers',
         focalPosition: 'center 14%',
       },
       alternateImage: undefined,
@@ -349,22 +353,22 @@ export const SEASONAL_CAROUSEL = [
     image: {
       src: '/assets/optimized/budderfly-cursive-hoodie-lg.webp',
       srcSm: '/assets/optimized/budderfly-cursive-hoodie-sm.webp',
-      alt: 'Black male model leaning on a balcony railing wearing the charcoal Budderfly script hoodie',
+      alt: 'Black male model leaning on a balcony railing wearing the charcoal Enjoy Budderfly script hoodie',
       focalPosition: 'center 16%',
     },
   },
   {
-    id: 'car-knitwear',
+    id: 'car-polo',
     kicker: 'Classic Fit',
-    title: 'Polo & Knitwear',
-    cta: 'Shop Polo & Knitwear',
-    category: 'polo-knitwear' as const,
+    title: 'Polo & Staples',
+    cta: 'Shop Polo & Staples',
+    category: 'polo-staples' as const,
     season: 'spring-summer' as const,
     image: {
-      src: '/assets/optimized/polo-forest-lg.webp',
-      srcSm: '/assets/optimized/polo-forest-sm.webp',
-      alt: 'Black male model on a sunlit terrace wearing forest green Embroidered Leaf Polo and sand trousers',
-      focalPosition: 'center 14%',
+      src: '/assets/optimized/polo-navy-model-lg.webp',
+      srcSm: '/assets/optimized/polo-navy-model-sm.webp',
+      alt: 'Smiling Black male model wearing navy Embroidered Leaf Polo with one small green leaf on the chest',
+      focalPosition: 'center 12%',
     },
   },
   {
@@ -377,7 +381,7 @@ export const SEASONAL_CAROUSEL = [
     image: {
       src: '/assets/optimized/beanie-charcoal-model-lg.webp',
       srcSm: '/assets/optimized/beanie-charcoal-model-sm.webp',
-      alt: 'Black male model wearing charcoal Organic Leaf Beanie with cream crewneck and sweatpants',
+      alt: 'Black male model wearing dark grey Classic Cuffed Beanie with cream crewneck and sweatpants',
       focalPosition: 'center 16%',
     },
   },
@@ -389,8 +393,8 @@ export const FOUNDER_PROFILE = {
   quote:
     'I started Budderfly Collection because cannabis culture deserves better representation—clothes you feel good wearing around anybody, with one small leaf and nothing extra.',
   noteParagraphs: [
-    'Budderfly Collection comes first, and my name comes second. I am Eric Thomas, based in Playa del Rey, California. I wanted a brand that looked grown up and felt natural—something rooted in real life instead of loud jokes or clichés.',
-    'Every tee, hoodie, polo, hat, and home item here is made to order and checked out safely on Etsy. We are still growing, so if you are one of our first ten genuine customers, thank you for showing up early and sharing it with a friend.',
+    'Budderfly Collection comes first, and my name comes second. I am Eric Thomas, based in Los Angeles, California. I wanted a brand that looked grown up and felt natural—something rooted in real life instead of loud jokes or clichés.',
+    'Every tee, hoodie, polo, jacket, hat, and home item here is made to order and checked out safely on Etsy. We are still growing, so if you are one of our first ten genuine customers, thank you for showing up early and sharing it with a friend.',
   ],
   image: {
     src: '/assets/optimized/founder-eric-lg.webp',
@@ -404,40 +408,40 @@ export const GIFT_GUIDE_SETS: GiftGuideSet[] = [
   {
     id: 'host-set',
     name: 'Host Set',
-    priceLabel: 'About $88',
-    description: 'Easy housewarming gift for the friend who always pours a drink and sets the table right.',
+    priceLabel: 'About $105',
+    description: 'Easy housewarming gift for the friend who sets the table right and slows the room down.',
     items: [
-      { productId: 'oakmoss-amber-candle', label: 'Oakmoss & Amber Candle ($40.00)' },
-      { productId: 'ceramic-mug', label: 'Ceramic Mug ($22.99)' },
-      { productId: 'stoneware-coaster-set', label: 'Stoneware Coaster Set ($24.99)' },
+      { productId: 'oakmoss-and-amber-candle', label: 'Oakmoss and Amber Candle ($40)' },
+      { productId: 'tea-towel', label: 'Tea Towel ($25)' },
+      { productId: 'lumbar-pillow', label: 'Lumbar Pillow ($40)' },
     ],
     image: '/src/assets/images/budderfly_home_clean_1797933888706.jpg',
-    imageAlt: 'Sunlit living room coffee table featuring the frosted wooden-wick candle, wheat sand leaf pillow, and striped cream blanket',
+    imageAlt: 'Sunlit living room featuring the frosted wooden-wick Oakmoss and Amber Candle, wheat sand leaf pillow, and striped cream blanket',
   },
   {
     id: 'estate-set',
     name: 'Estate Set',
-    priceLabel: 'About $125',
-    description: 'A warm sofa refresh made for slow Sundays, good movies, and afternoon naps.',
+    priceLabel: 'About $100',
+    description: 'A calm couch refresh made for slow Sundays, cold mornings, and afternoon naps.',
     items: [
-      { productId: 'sherpa-throw-blanket', label: 'Sherpa Throw Blanket ($74.99)' },
-      { productId: 'square-pillow-sand', label: 'Leaf Throw Pillow — Wheat Sand ($49.99)' },
+      { productId: 'sherpa-fleece-throw-blanket', label: 'Sherpa Fleece Throw Blanket 50x60 ($60)' },
+      { productId: 'leaf-throw-pillow-wheat-sand', label: 'Leaf Throw Pillow 18x18 ($40)' },
     ],
     image: '/src/assets/images/budderfly_home_clean_1797933888706.jpg',
-    imageAlt: 'Cream linen sofa dressed with the wheat sand 18×18 leaf throw pillow and forest-and-gold striped cream blanket',
+    imageAlt: 'Cream linen sofa styled with the wheat sand 18×18 leaf throw pillow and forest-and-gold striped cream throw blanket',
   },
   {
     id: 'greenhouse-set',
     name: 'Greenhouse Set',
-    priceLabel: 'About $110–$124',
-    description: 'For the person tending herbs on the windowsill, weekend grilling, and backyard dinners.',
+    priceLabel: 'About $105',
+    description: 'For the person tending herbs on the windowsill, cooking dinner, and backing local growers.',
     items: [
-      { productId: 'embroidered-apron', label: 'Embroidered Apron ($44.99)' },
-      { productId: 'farmers-tea-towel', label: 'Farmers Tea Towel ($24.99)' },
-      { productId: 'plant-manager-tee', label: 'Plant Manager Tee ($39.99–$43.99)' },
+      { productId: 'organic-cotton-apron', label: 'Organic Cotton Apron ($45)' },
+      { productId: 'tea-towel', label: 'Tea Towel ($25)' },
+      { productId: 'plant-manager-tee', label: 'Plant Manager Tee ($35)' },
     ],
     image: '/src/assets/images/v2_home_kitchen_1797919352810.jpg',
-    imageAlt: 'Black woman smiling in a sunlit kitchen wearing a natural cotton canvas apron with small green leaf emblem',
+    imageAlt: 'Black woman smiling in a sunlit kitchen wearing the Organic Cotton Apron with small green leaf emblem',
   },
 ];
 
@@ -464,25 +468,25 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-sizing',
     question: 'How do your clothes fit?',
     answer:
-      'Most of our clothing is unisex with a classic, male-driven cut. A few pieces—like the Embroidered Leaf Polo and Embroidered Leaf Quarter-Zip—use a men’s classic fit, worn by anybody. Between sizes? Size up for a relaxed fit. Check the Size Guide on any listing for exact measurements.',
+      'Most of our clothing is unisex with a classic, male-driven cut. For men’s-cut pieces like the Embroidered Leaf Polo and Embroidered Leaf Quarter-Zip Pullover, we call them a classic fit, worn by anybody. Between sizes? Size up for a relaxed fit. Check the Size Guide on any listing for measurements.',
   },
   {
-    id: 'faq-beanie',
-    question: 'Does the Organic Leaf Beanie run small?',
+    id: 'faq-materials',
+    question: 'How do you label fabrics and printing?',
     answer:
-      'Yes, our Organic Leaf Beanie fits snug. If you like extra room or wear braids, locs, or thicker hair, consider sizing up or trying our cuffed Budderfly Knit Beanie.',
+      'We label every piece plainly. Only organic cotton pieces are marked organic. The duck cloth work jacket is cotton duck cloth, not organic. Printed crew socks and the monogram scarf are printed, while embroidered socks, scarves, hats, polos, and tees are stitched.',
   },
   {
     id: 'faq-etsy',
     question: 'Why do I check out on Etsy?',
     answer:
-      'You browse everything right here, pick your colors and sizes, and then click Buy on Etsy to check out securely on Etsy in a new tab. Etsy handles payments, receipts, and order tracking.',
+      'You browse everything right here, check colors and sizes, and click Buy on Etsy to go straight to that item’s Etsy listing in a new tab. Etsy handles payments, receipts, and order tracking.',
   },
   {
     id: 'faq-store',
     question: 'Do you have a physical store?',
     answer:
-      'No, we are online-first. Budderfly Collection is based in Playa del Rey, California and ships nationwide across the U.S.',
+      'No, we are online-first. Budderfly Collection is based in Los Angeles, California and ships across the U.S.',
   },
   {
     id: 'faq-newsletter',

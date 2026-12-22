@@ -1,4 +1,5 @@
-import { SITE_CONFIG, buildEtsyUrl } from '../config/siteConfig';
+import { SITE_CONFIG } from '../config/siteConfig';
+import { getProductEtsyUrl } from '../data/etsyLinks';
 import type { FaqItem, Product } from '../types/store';
 
 interface MetaOptions {
@@ -86,8 +87,9 @@ export function buildHomeJsonLd(): Record<string, unknown>[] {
       name: SITE_CONFIG.brandName,
       alternateName: SITE_CONFIG.tagline,
       url: `${SITE_CONFIG.siteUrl}/`,
+      logo: `${SITE_CONFIG.siteUrl}/assets/optimized/budderfly-logo.png`,
       description:
-        'Budderfly Collection is a Black-owned fashion and home brand founded by Eric Thomas. Based in Playa del Rey, California. Ships nationwide.',
+        'Budderfly Collection is a Black-owned fashion and home brand founded by Eric Thomas. Based in Los Angeles, California. Ships across the U.S.',
       foundingDate: String(SITE_CONFIG.foundedYear),
       founder: {
         '@type': 'Person',
@@ -132,7 +134,7 @@ export function buildCategoryJsonLd(categoryName: string, categoryPath: string):
 }
 
 export function buildProductJsonLd(product: Product): Record<string, unknown>[] {
-  const etsyUrl = buildEtsyUrl(product.slug, product.etsyShareSaveUrl);
+  const etsyUrl = getProductEtsyUrl(product);
   const absoluteImage = product.images[0]?.src.startsWith('http')
     ? product.images[0].src
     : `${SITE_CONFIG.siteUrl}${product.images[0]?.src || '/assets/optimized/ralph-hero-lg.webp'}`;
@@ -175,7 +177,7 @@ export function buildProductJsonLd(product: Product): Record<string, unknown>[] 
       offers: {
         '@type': 'Offer',
         priceCurrency: 'USD',
-        price: product.price.toFixed(2),
+        price: Number.isInteger(product.price) ? String(product.price) : product.price.toFixed(2),
         availability: 'https://schema.org/InStock',
         url: etsyUrl,
       },

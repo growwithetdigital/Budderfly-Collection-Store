@@ -62,7 +62,8 @@ const WISHLIST_STORAGE_KEY = 'budderfly_wishlist_v1';
 const CATEGORY_SLUGS = new Set<CategoryFilter>([
   'tees',
   'hoodies-fleece',
-  'polo-knitwear',
+  'polo-staples',
+  'jackets-layers',
   'headwear',
   'home',
   'accessories',
@@ -225,7 +226,7 @@ export default function App() {
         title: `${label} | Budderfly Collection`,
         description:
           catMeta?.description ??
-          'Browse tees, hoodies, polos, knitwear, headwear, home goods, and accessories from Budderfly Collection. Take a look.',
+          'Browse tees, hoodies, polos, jackets, headwear, home goods, and accessories from Budderfly Collection. Order directly on Etsy. Take a look.',
         path,
         jsonLd: buildCategoryJsonLd(label, path),
       });
@@ -235,7 +236,7 @@ export default function App() {
     applySeoMeta({
       title: 'Budderfly Collection — Homegrown Couture',
       description:
-        'Black-owned fashion and home brand from Playa del Rey, CA. Everyday clothes, knitwear, headwear, and home goods with one small leaf. Take a look.',
+        'Black-owned fashion and home brand from Los Angeles, California. Botanical clothing, embroidered dad hats, polos, and home goods on Etsy. Take a look.',
       path: '/',
       jsonLd: buildHomeJsonLd(),
     });

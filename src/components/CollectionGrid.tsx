@@ -30,17 +30,14 @@ interface CollectionGridProps {
 }
 
 const SANCTUARY_IDS = new Set([
-  'elephant-sanctuary-hoodie',
-  'lion-sanctuary-hoodie',
-  'panther-sanctuary-hoodie',
-  'rhino-sanctuary-hoodie',
-  'chimp-sanctuary-hoodie',
+  'surreal-smoke-chimp-hoodie',
+  'surreal-smoke-hoodie',
+  'surreal-smoke-lion-hoodie',
+  'surreal-smoke-panther-hoodie',
+  'surreal-smoke-rhino-hoodie',
 ]);
 
-const ELEPHANT_SHOP_IDS = new Set([
-  'elephant-ambassador-tee',
-  'elephant-sanctuary-hoodie',
-]);
+const ELEPHANT_SHOP_IDS = new Set(['surreal-smoke-hoodie']);
 
 export function CollectionGrid({
   products,

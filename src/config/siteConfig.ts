@@ -1,13 +1,14 @@
 /**
  * Single Source of Truth — Budderfly Collection Site Config
  * ---------------------------------------------------------
- * Fill in the REPLACE_ME_* values below when ready:
- *   - etsyStoreUrl: your full Etsy shop URL (e.g. 'https://www.etsy.com/shop/BudderflyCollection')
- *   - kitFormUrl:   your Kit (ConvertKit) form POST URL for The Collector's Dispatch
- *   - ga4Id:        your Google Analytics 4 Measurement ID (e.g. 'G-XXXXXXXXXX')
+ * Per-product live Etsy listing URLs (`etsyUrl`) and empty
+ * `etsyShareSaveUrl` fields live in `src/data/etsyLinks.ts` and
+ * on each product in `src/data/catalog.ts`.
  *
- * To link an individual product directly to its Etsy listing later,
- * paste its Share & Save URL inside `src/data/etsyLinks.ts`.
+ * Placeholders still needing live values:
+ *   - etsyStoreUrl: fallback shop URL if a product has no direct URL
+ *   - kitFormUrl:   Kit (ConvertKit) form POST URL for The Collector's Dispatch
+ *   - ga4Id:        Google Analytics 4 Measurement ID (e.g. 'G-XXXXXXXXXX')
  */
 
 export const SITE_CONFIG = {
@@ -15,8 +16,8 @@ export const SITE_CONFIG = {
   tagline: 'Homegrown Couture',
   founderName: 'Eric Thomas',
   foundedYear: 2020,
-  areaServed: 'Playa del Rey, California',
-  siteUrl: 'https://budderfly-collection-store.vercel.app',
+  areaServed: 'Los Angeles, California',
+  siteUrl: 'https://budderflycollection.com',
   supportEmail: 'concierge@budderflycollection.com',
   socialHandle: '@budderflycollection_',
 
@@ -35,10 +36,9 @@ export const SITE_CONFIG = {
     'Checkout is secure on Etsy. Everything is made to order. We tell you exactly what each piece is made of.',
   betweenSizesNote: 'Between sizes? Size up for a relaxed fit.',
   shippingSummary:
-    'Free U.S. shipping on orders $200+. Under $200, shipping is calculated at checkout.',
-  footerTagline: 'Black-owned · Playa del Rey, California · Checkout securely on Etsy',
-  giftGuideShippingLine:
-    'Orders $200 and up ship free in the U.S. Build a set, or don’t — either way, thank you.',
+    'Free U.S. shipping on orders $200+. Under $200, shipping is charged and calculated at checkout.',
+  footerTagline: 'Los Angeles, California · Checkout securely on Etsy',
+  giftGuideShippingLine: 'Orders $200 and up ship free in the U.S.',
 
   socialLinks: [
     { name: 'Instagram', url: 'https://www.instagram.com/budderflycollection_' },
@@ -56,11 +56,11 @@ export function isConfiguredValue(value: string): boolean {
 }
 
 /**
- * Builds an Etsy URL with campaign UTMs merged cleanly.
- * Uses the product's Share & Save URL when filled in; otherwise uses ETSY_STORE_URL.
+ * Builds an Etsy URL with campaign UTMs merged cleanly without altering
+ * the listing ID or slug portion.
  */
-export function buildEtsyUrl(productSlug: string, shareSaveUrl?: string): string {
-  const base = (shareSaveUrl && shareSaveUrl.trim()) || SITE_CONFIG.etsyStoreUrl;
+export function buildEtsyUrl(productSlug: string, preferredUrl?: string): string {
+  const base = (preferredUrl && preferredUrl.trim()) || SITE_CONFIG.etsyStoreUrl;
   const safeSlug = encodeURIComponent(productSlug || 'store');
   const utmQuery = `utm_source=budderfly-website&utm_medium=referral&utm_campaign=launch&utm_content=${safeSlug}`;
 

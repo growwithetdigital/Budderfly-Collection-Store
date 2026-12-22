@@ -274,6 +274,9 @@ export function ProductDetailModal({
                   {product.originNote}
                 </p>
                 <p className="pt-1 text-[#1B4332]">{SITE_CONFIG.trustBlock}</p>
+                <p className="pt-1 font-serif italic text-sm text-[#102017]">
+                  {SITE_CONFIG.houseLine}
+                </p>
               </div>
             </div>
           </div>

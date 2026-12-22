@@ -134,7 +134,7 @@ export function PrivacyModal({ isOpen, onClose }: PrivacyModalProps) {
               Client Privacy Concierge
             </p>
             <p className="mt-0.5">
-              Questions: concierge@budderflycollection.com · Playa del Rey, California
+              Questions: concierge@budderflycollection.com · Los Angeles, California
             </p>
           </div>
           <button

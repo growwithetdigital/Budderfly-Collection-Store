@@ -27,22 +27,22 @@ const PERSON_GROUPS: { id: GiftPersonGroup; label: string; note: string }[] = [
   {
     id: 'the-host',
     label: 'The Host',
-    note: 'Candles, mugs, coasters, polos, and porch-ready gifts.',
+    note: 'Candles, tea towels, aprons, polos, and porch-ready gifts.',
   },
   {
     id: 'the-collector',
     label: 'The Collector',
-    note: 'Sanctuary hoodies, knitwear, and embroidered pieces.',
+    note: 'Sanctuary hoodies, duck cloth jackets, and embroidered pieces.',
   },
   {
     id: 'housewarming',
     label: 'Housewarming',
-    note: 'Pillows, throws, tapestries, aprons, and framed prints.',
+    note: 'Leaf pillows, sherpa throw blanket, canvas art, candle, apron, and tea towel.',
   },
   {
     id: 'for-anybody',
     label: 'For Anybody',
-    note: 'Dad hats, tees, journals, and socks that fit right in.',
+    note: 'Dad hats, tees, scarves, and socks that fit right in.',
   },
 ];
 

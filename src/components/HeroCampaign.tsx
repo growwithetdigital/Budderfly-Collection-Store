@@ -681,10 +681,17 @@ export function HeroCampaign({
             </button>
             <button
               type="button"
-              onClick={() => onOpenSection('polo-knitwear')}
+              onClick={() => onOpenSection('polo-staples')}
               className="min-h-[36px] whitespace-nowrap border-b border-white/70 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
             >
-              Polo &amp; Knitwear
+              Polo &amp; Staples
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenSection('jackets-layers')}
+              className="min-h-[36px] whitespace-nowrap border-b border-white/70 pb-0.5 text-[11px] font-medium tracking-[0.15em] text-white/95 uppercase transition-colors hover:border-white cursor-pointer"
+            >
+              Jackets &amp; Layers
             </button>
             <button
               type="button"

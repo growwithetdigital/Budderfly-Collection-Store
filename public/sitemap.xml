@@ -1,388 +1,125 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/</loc>
+    <loc>https://budderflycollection.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/gift-guide</loc>
+    <loc>https://budderflycollection.com/gift-guide</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/faq</loc>
+    <loc>https://budderflycollection.com/faq</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/collection</loc>
+    <loc>https://budderflycollection.com/collection</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees</loc>
+    <loc>https://budderflycollection.com/tees</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece</loc>
+    <loc>https://budderflycollection.com/hoodies-fleece</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/polo-knitwear</loc>
+    <loc>https://budderflycollection.com/polo-staples</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/headwear</loc>
+    <loc>https://budderflycollection.com/jackets-layers</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/home</loc>
+    <loc>https://budderflycollection.com/headwear</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories</loc>
+    <loc>https://budderflycollection.com/home</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/sanctuary</loc>
+    <loc>https://budderflycollection.com/accessories</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/elephant-shop</loc>
+    <loc>https://budderflycollection.com/sanctuary</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/plant-manager-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/support-your-local-farmers-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/plant-based-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/love-botanical-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/homegrown-couture-crest-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/morning-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/evening-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/elephant-ambassador-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/retro-wave-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/embroidered-leaf-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/organic-leaf-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/organic-cotton-mineral-dye-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/budderfly-graphic-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/leaf-script-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/classic-budderfly-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/tees/botanical-crest-tee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/elephant-sanctuary-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/love-botanical-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/lion-sanctuary-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/panther-sanctuary-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/rhino-sanctuary-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/chimp-sanctuary-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/organic-cotton-mineral-dye-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/organic-sweatshirt-leaf-cuff</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/organic-hoodie-leaf-cuff</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/organic-zip-thru-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/heavyweight-jogger-pants</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/budderfly-cursive-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/leaf-monogram-crewneck</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/botanical-dial-pullover</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/espresso-crest-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/hoodies-fleece/classic-budderfly-hoodie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/polo-knitwear/embroidered-leaf-polo</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/polo-knitwear/embroidered-leaf-quarter-zip</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/polo-knitwear/knitted-leaf-sweater</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/polo-knitwear/knitted-leaf-cardigan</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/polo-knitwear/knitted-leaf-sweater-vest</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/headwear/embroidered-leaf-dad-hat</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/headwear/organic-leaf-dad-hat</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/headwear/organic-leaf-beanie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/headwear/organic-bucket-hat</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/headwear/plant-based-trucker-hat</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/headwear/botanical-snapback-cap</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/headwear/budderfly-knit-beanie</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/lumbar-pillow-wheat</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/square-pillow-sand</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/sherpa-throw-blanket</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/woven-leaf-tapestry</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/framed-poster-12x16</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/oakmoss-amber-candle</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/botanical-soy-candle</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/embroidered-apron</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/organic-apron</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/farmers-tea-towel</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/ceramic-mug</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/home/stoneware-coaster-set</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories/estate-canvas-tote</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories/hardcover-journal</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories/leaf-logo-crew-socks-cream</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories/leaf-monogram-crew-socks-forest</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories/embroidered-leaf-socks</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories/leaf-monogram-scarf</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories/embroidered-leaf-scarf</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories/leaf-monogram-swim-trunks</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://budderfly-collection-store.vercel.app/accessories/knitted-leaf-pet-sweater</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
+    <loc>https://budderflycollection.com/elephant-shop</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Tees (16) -->
+  <url><loc>https://budderflycollection.com/tees/plant-manager-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/support-your-local-farmers-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/plant-based-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/love-botanical-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/botanical-evening-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/botanical-morning-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/cultivate-botanical-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/embroidered-leaf-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/enjoy-budderfly-script-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/golden-hour-botanical-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/grow-botanical-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/hi-botanical-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/organic-cotton-t-shirt</loc></url>
+  <url><loc>https://budderflycollection.com/tees/plant-wellness-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/recycle-botanical-tee</loc></url>
+  <url><loc>https://budderflycollection.com/tees/retro-wave-botanical-tee</loc></url>
+  <!-- Hoodies & Fleece (11 incl. 5 Sanctuary) -->
+  <url><loc>https://budderflycollection.com/hoodies-fleece/love-botanical-hoodie</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/surreal-smoke-hoodie</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/enjoy-budderfly-hoodie</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/golden-hour-pullover</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/heavyweight-jogger-pants</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/organic-cotton-hoodie</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/organic-zip-hoodie</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/surreal-smoke-chimp-hoodie</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/surreal-smoke-lion-hoodie</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/surreal-smoke-panther-hoodie</loc></url>
+  <url><loc>https://budderflycollection.com/hoodies-fleece/surreal-smoke-rhino-hoodie</loc></url>
+  <!-- Polo & Staples (1) -->
+  <url><loc>https://budderflycollection.com/polo-staples/embroidered-leaf-polo</loc></url>
+  <!-- Jackets & Layers (2) -->
+  <url><loc>https://budderflycollection.com/jackets-layers/embroidered-leaf-duck-cloth-work-jacket</loc></url>
+  <url><loc>https://budderflycollection.com/jackets-layers/embroidered-leaf-quarter-zip-pullover</loc></url>
+  <!-- Headwear (7) -->
+  <url><loc>https://budderflycollection.com/headwear/embroidered-leaf-classic-dad-hat</loc></url>
+  <url><loc>https://budderflycollection.com/headwear/classic-cuffed-beanie</loc></url>
+  <url><loc>https://budderflycollection.com/headwear/embroidered-leaf-bucket-hat</loc></url>
+  <url><loc>https://budderflycollection.com/headwear/embroidered-leaf-corduroy-hat</loc></url>
+  <url><loc>https://budderflycollection.com/headwear/plant-based-trucker-cap</loc></url>
+  <url><loc>https://budderflycollection.com/headwear/plant-manager-trucker-cap</loc></url>
+  <url><loc>https://budderflycollection.com/headwear/two-tone-baseball-cap</loc></url>
+  <!-- Home (7) -->
+  <url><loc>https://budderflycollection.com/home/canvas-wall-art-18x24</loc></url>
+  <url><loc>https://budderflycollection.com/home/leaf-throw-pillow-wheat-sand</loc></url>
+  <url><loc>https://budderflycollection.com/home/lumbar-pillow</loc></url>
+  <url><loc>https://budderflycollection.com/home/oakmoss-and-amber-candle</loc></url>
+  <url><loc>https://budderflycollection.com/home/sherpa-fleece-throw-blanket</loc></url>
+  <url><loc>https://budderflycollection.com/home/tea-towel</loc></url>
+  <url><loc>https://budderflycollection.com/home/organic-cotton-apron</loc></url>
+  <!-- Accessories (6) -->
+  <url><loc>https://budderflycollection.com/accessories/embroidered-leaf-scarf</loc></url>
+  <url><loc>https://budderflycollection.com/accessories/embroidered-leaf-socks</loc></url>
+  <url><loc>https://budderflycollection.com/accessories/knitted-leaf-pet-sweater</loc></url>
+  <url><loc>https://budderflycollection.com/accessories/leaf-logo-crew-socks</loc></url>
+  <url><loc>https://budderflycollection.com/accessories/leaf-monogram-crew-socks</loc></url>
+  <url><loc>https://budderflycollection.com/accessories/leaf-monogram-scarf</loc></url>
 </urlset>

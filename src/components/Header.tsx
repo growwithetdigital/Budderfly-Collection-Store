@@ -19,8 +19,10 @@ interface HeaderProps {
 const NAV_CATEGORIES: { id: CategoryFilter; label: string }[] = [
   { id: 'tees', label: 'Tees' },
   { id: 'hoodies-fleece', label: 'Hoodies & Fleece' },
-  { id: 'polo-knitwear', label: 'Polo & Knitwear' },
+  { id: 'polo-staples', label: 'Polo & Staples' },
+  { id: 'jackets-layers', label: 'Jackets & Layers' },
   { id: 'headwear', label: 'Headwear' },
+  { id: 'sanctuary', label: 'Sanctuary' },
   { id: 'home', label: 'Home' },
   { id: 'accessories', label: 'Accessories' },
 ];
@@ -100,7 +102,7 @@ export function Header({
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-4 text-[10.5px] font-medium tracking-[0.12em] uppercase xl:flex xl:gap-5"
+            className="hidden items-center gap-3 text-[10px] font-medium tracking-[0.1em] uppercase xl:flex xl:gap-4"
           >
             {NAV_CATEGORIES.map((item) => (
               <button
