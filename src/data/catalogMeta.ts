@@ -88,7 +88,7 @@ export const CATEGORY_DEFINITIONS: {
     path: '/sanctuary',
     headline: 'The Sanctuary Series',
     description:
-      'Original gray-wash elephant, lion, panther, rhino, and chimp hoodies paired with one small green leaf. Made to order through Etsy. Take a look.',
+      'Original gray-wash elephant, lion, panther, and chimp hoodies paired with one small green leaf. Made to order through Etsy. Take a look.',
   },
   {
     id: 'elephant-shop',
@@ -260,7 +260,7 @@ export const WILDLIFE_COLLECTION = {
   eyebrow: 'Original Artwork · Sanctuary Hoodies',
   headline: 'The Sanctuary Hoodie Series',
   subtitle:
-    'Elephant, Lion, Panther, Rhino, and Chimp hoodies featuring gray-wash wildlife artwork paired with one small green leaf.',
+    'Elephant, Lion, Panther, and Chimp hoodies featuring gray-wash wildlife artwork paired with one small green leaf.',
   sanctuaryEcoNote:
     'Inspired by real wildlife and made to order through Etsy so nothing sits unsold in a warehouse.',
   bannerImage: {
@@ -393,9 +393,9 @@ export const SEASONAL_CAROUSEL = [
     category: 'headwear' as const,
     season: 'all' as const,
     image: {
-      src: '/src/assets/images/editorial_dad_hat_1797943873695.jpg',
-      srcSm: '/src/assets/images/editorial_dad_hat_1797943873695.jpg',
-      alt: 'Smiling Black male model on a coastal terrace wearing khaki Embroidered Leaf Classic Dad Hat with small stitched green leaf',
+      src: '/assets/optimized/beanie-charcoal-model-lg.webp',
+      srcSm: '/assets/optimized/beanie-charcoal-model-sm.webp',
+      alt: 'Black male model wearing dark grey Classic Cuffed Beanie with cream crewneck and sweatpants',
       focalPosition: 'center 16%',
     },
   },

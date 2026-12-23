@@ -1062,34 +1062,6 @@ export const PRODUCTS: Product[] = [
     },
     complementaryIds: ['surreal-smoke-hoodie', 'classic-cuffed-beanie'],
   }),
-  p({
-    slug: 'surreal-smoke-rhino-hoodie',
-    sku: 'BC-HF-027',
-    name: 'Surreal Smoke Rhino Hoodie',
-    subtitle: 'Sanctuary Series · XS–3XL',
-    category: 'sanctuary',
-    season: 'fall-winter',
-    seasonLabel: 'Sanctuary Series',
-    toneFamily: 'espresso-onyx',
-    price: 65,
-    giftGroups: ['the-collector'],
-    description:
-      'Sanctuary artwork in gray wash with the green leaf. Made to order, worn plainly.',
-    seoDescription:
-      'Surreal Smoke Rhino Hoodie by Budderfly Collection. Gray-wash rhino artwork with our green leaf, made to order on Etsy in Black or White. Take a look.',
-    fabricSpec: 'See Etsy listing for exact fleece blend and care details',
-    materialNote: 'Offered in Black and White only. Sizes XS through 3XL.',
-    colors: c('Black', 'White'),
-    sizes: SIZES_XS_3XL,
-    images: [
-      ext('https://images.printify.com/mockup/6b29632c71d166d35c0a9b8d/62261/99231/surreal-smoke-rhino-hoodie-botanical-rhinoceros-graphic-hoodie-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Rhino Hoodie in Black — exact Budderfly Collection design as sold on Etsy')],
-    colorImages: {
-      'Black': ext('https://images.printify.com/mockup/6b29632c71d166d35c0a9b8d/62261/99231/surreal-smoke-rhino-hoodie-botanical-rhinoceros-graphic-hoodie-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Rhino Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
-      'White': ext('https://images.printify.com/mockup/6b29632c71d166d35c0a9b8d/68053/99231/surreal-smoke-rhino-hoodie-botanical-rhinoceros-graphic-hoodie-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Rhino Hoodie in White — exact Budderfly Collection design as sold on Etsy'),
-    },
-    complementaryIds: ['surreal-smoke-hoodie', 'surreal-smoke-chimp-hoodie'],
-  }),
-
   // =========================================================
   // 3. POLO & STAPLES (1 live Etsy listing — NO green polo!)
   // =========================================================
@@ -1525,14 +1497,21 @@ export const PRODUCTS: Product[] = [
     giftGroups: ['for-anybody'],
     description: 'Headwear with the small green leaf. Clean, classic, and ready every day.',
     seoDescription:
-      'Two Tone Baseball Cap by Budderfly Collection. Structured cap with our small green leaf across seven earth tones on Etsy. Take a look.',
+      'Two Tone Baseball Cap by Budderfly Collection. Structured cap with our small green leaf, offered in six two-tone colorways on Etsy. Take a look.',
     fabricSpec: 'See Etsy listing for exact cap material',
-    materialNote: 'Offered in Black, Forest, Midnight, Natural, Walnut, Light Grey, and Army. One size.',
-    colors: c('Black', 'Forest', 'Midnight', 'Natural', 'Walnut', 'Light Grey', 'Army'),
+    materialNote: 'Offered in Black / Natural, Forest / Walnut, Midnight / Light Grey, Natural / Army, Natural / Forest, and Natural / Walnut. One size.',
+    colors: c('Black / Natural', 'Forest / Walnut', 'Midnight / Light Grey', 'Natural / Army', 'Natural / Forest', 'Natural / Walnut'),
     images: [
-      v2('editorial_two_tone_cap_1797943872642.jpg', 'Black woman on a coastal bluff wearing natural and forest green Two Tone Baseball Cap with small stitched green leaf', 'center 18%'),
       ext('https://images.printify.com/mockup/6a97b6ca2d69a74c0d0cd518/251806/142896/two-tone-baseball-cap-vintage-snapback-hat-minimalist-streetwear-headwear-cultivator-style-hat-retro-plant-dad-cap.jpg?camera_label=front', 'Two Tone Baseball Cap in Natural / Forest — exact Budderfly Collection design as sold on Etsy'),
     ],
+    colorImages: {
+      'Black / Natural': ext('https://images.printify.com/mockup/6a97b6ca2d69a74c0d0cd518/251796/142896/two-tone-baseball-cap-vintage-snapback-hat-minimalist-streetwear-headwear-cultivator-style-hat-retro-plant-dad-cap.jpg?camera_label=front', 'Two Tone Baseball Cap in Black / Natural — exact Budderfly Collection design as sold on Etsy'),
+      'Forest / Walnut': ext('https://images.printify.com/mockup/6a97b6ca2d69a74c0d0cd518/251797/142896/two-tone-baseball-cap-vintage-snapback-hat-minimalist-streetwear-headwear-cultivator-style-hat-retro-plant-dad-cap.jpg?camera_label=front', 'Two Tone Baseball Cap in Forest / Walnut — exact Budderfly Collection design as sold on Etsy'),
+      'Midnight / Light Grey': ext('https://images.printify.com/mockup/6a97b6ca2d69a74c0d0cd518/251801/142896/two-tone-baseball-cap-vintage-snapback-hat-minimalist-streetwear-headwear-cultivator-style-hat-retro-plant-dad-cap.jpg?camera_label=front', 'Two Tone Baseball Cap in Midnight / Light Grey — exact Budderfly Collection design as sold on Etsy'),
+      'Natural / Army': ext('https://images.printify.com/mockup/6a97b6ca2d69a74c0d0cd518/251802/142896/two-tone-baseball-cap-vintage-snapback-hat-minimalist-streetwear-headwear-cultivator-style-hat-retro-plant-dad-cap.jpg?camera_label=front', 'Two Tone Baseball Cap in Natural / Army — exact Budderfly Collection design as sold on Etsy'),
+      'Natural / Forest': ext('https://images.printify.com/mockup/6a97b6ca2d69a74c0d0cd518/251806/142896/two-tone-baseball-cap-vintage-snapback-hat-minimalist-streetwear-headwear-cultivator-style-hat-retro-plant-dad-cap.jpg?camera_label=front', 'Two Tone Baseball Cap in Natural / Forest — exact Budderfly Collection design as sold on Etsy'),
+      'Natural / Walnut': ext('https://images.printify.com/mockup/6a97b6ca2d69a74c0d0cd518/251809/142896/two-tone-baseball-cap-vintage-snapback-hat-minimalist-streetwear-headwear-cultivator-style-hat-retro-plant-dad-cap.jpg?camera_label=front', 'Two Tone Baseball Cap in Natural / Walnut — exact Budderfly Collection design as sold on Etsy'),
+    },
     complementaryIds: ['embroidered-leaf-tee', 'embroidered-leaf-polo'],
   }),
 
@@ -1709,9 +1688,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Made to order. Size: 50″ × 60″.',
     colors: c('Ivory'),
     images: [
-      jpg('home-sherpa-throw.jpg', 'Sherpa Fleece Throw Blanket 50x60 — professional campaign mockup'),
       ext('https://images.printify.com/mockup/6b2a08c69833383d980cae21/41656/439/sherpa-fleece-throw-blanket-50x60-ivory-botanical-leaf-blanket-forest-stripe-quiet-luxury-home-gift.jpg?camera_label=front', 'Sherpa Fleece Throw Blanket 50x60 in 50" × 60" — exact Budderfly Collection design as sold on Etsy'),
-      v2('budderfly_home_clean_1797933888706.jpg', 'Budderfly Collection at home — wheat leaf pillow, ivory throw and candle in a lived-in room'),
     ],
     complementaryIds: ['leaf-throw-pillow-wheat-sand', 'oakmoss-and-amber-candle'],
   }),
