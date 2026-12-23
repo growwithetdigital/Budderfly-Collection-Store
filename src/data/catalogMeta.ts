@@ -393,9 +393,9 @@ export const SEASONAL_CAROUSEL = [
     category: 'headwear' as const,
     season: 'all' as const,
     image: {
-      src: '/assets/optimized/beanie-charcoal-model-lg.webp',
-      srcSm: '/assets/optimized/beanie-charcoal-model-sm.webp',
-      alt: 'Black male model wearing dark grey Classic Cuffed Beanie with cream crewneck and sweatpants',
+      src: '/src/assets/images/editorial_dad_hat_1797943873695.jpg',
+      srcSm: '/src/assets/images/editorial_dad_hat_1797943873695.jpg',
+      alt: 'Smiling Black male model on a coastal terrace wearing khaki Embroidered Leaf Classic Dad Hat with small stitched green leaf',
       focalPosition: 'center 16%',
     },
   },
@@ -454,8 +454,8 @@ export const GIFT_GUIDE_SETS: GiftGuideSet[] = [
       { productId: 'tea-towel', label: 'Tea Towel ($25)' },
       { productId: 'plant-manager-tee', label: 'Plant Manager Tee ($35)' },
     ],
-    image: '/src/assets/images/v2_home_kitchen_1797919352810.jpg',
-    imageAlt: 'Black woman smiling in a sunlit kitchen wearing the Organic Cotton Apron with small green leaf emblem',
+    image: '/assets/optimized/home-organic-apron.jpg',
+    imageAlt: 'Black man cooking in a sunlit kitchen wearing the cream Organic Cotton Apron with the green Budderfly leaf crest',
   },
 ];
 
