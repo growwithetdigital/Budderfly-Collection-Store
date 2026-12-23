@@ -89,13 +89,13 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
 
   // Sanctuary / Elephant Shop (5)
   'surreal-smoke-chimp-hoodie':
-    'https://www.etsy.com/listing/4646150176/surreal-smoke-chimp-hoodie-botanical-ape',
+    'https://www.etsy.com/listing/4646803309/surreal-smoke-chimp-hoodie-botanical-ape',
   'surreal-smoke-hoodie':
-    'https://www.etsy.com/listing/4646157749/surreal-smoke-hoodie-botanical-elephant',
+    'https://www.etsy.com/listing/4646795322/surreal-smoke-hoodie-botanical-elephant',
   'surreal-smoke-lion-hoodie':
-    'https://www.etsy.com/listing/4646158795/surreal-smoke-lion-hoodie-botanical-lion',
+    'https://www.etsy.com/listing/4646795372/surreal-smoke-lion-hoodie-botanical-lion',
   'surreal-smoke-panther-hoodie':
-    'https://www.etsy.com/listing/4646150222/surreal-smoke-panther-hoodie-botanical',
+    'https://www.etsy.com/listing/4646795442/surreal-smoke-panther-hoodie-botanical',
 
   // Home (12)
   'canvas-wall-art-18x24':

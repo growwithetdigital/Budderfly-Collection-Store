@@ -814,16 +814,16 @@ export const PRODUCTS: Product[] = [
     seoDescription:
       'Surreal Smoke elephant hoodie by Budderfly Collection. Gray-wash elephant artwork with one green leaf by the trunk, made to order on Etsy. Take a look.',
     fabricSpec: 'See Etsy listing for exact fleece blend and care details',
-    materialNote: 'Offered in Black and White only. Sizes XS through 3XL.',
-    colors: c('Black', 'White'),
+    materialNote: 'Offered in Black and Heather Grey. Sizes XS through 3XL. Each colour is its own Etsy listing — this page buys the Black hoodie; Heather Grey has its own listing in our Etsy shop.',
+    colors: c('Black', 'Heather Grey'),
     sizes: SIZES_XS_3XL,
     images: [
       v2('sanctuary_elephant_hoodie_1797944629081.jpg', 'Black female model on a coastal bluff wearing black Surreal Smoke Hoodie with unframed gray-wash elephant artwork and one green leaf', 'center 14%'),
-      ext('https://images.printify.com/mockup/6b29634e71d166d35c0a9ba6/62261/99231/surreal-smoke-hoodie-botanical-elephant-sweatshirt-quiet-luxury-animal-graphic-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2b5a7b515e0d77880352fa/62261/99231/surreal-smoke-hoodie-botanical-elephant-blk-sweatshirt-quiet-luxury-animal-graphic-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
     ],
     colorImages: {
-      'Black': ext('https://images.printify.com/mockup/6b29634e71d166d35c0a9ba6/62261/99231/surreal-smoke-hoodie-botanical-elephant-sweatshirt-quiet-luxury-animal-graphic-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
-      'White': ext('https://images.printify.com/mockup/6b29634e71d166d35c0a9ba6/68053/99231/surreal-smoke-hoodie-botanical-elephant-sweatshirt-quiet-luxury-animal-graphic-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Hoodie in White — exact Budderfly Collection design as sold on Etsy'),
+      'Black': ext('https://images.printify.com/mockup/6b2b5a7b515e0d77880352fa/62261/99231/surreal-smoke-hoodie-botanical-elephant-blk-sweatshirt-quiet-luxury-animal-graphic-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
+      'Heather Grey': ext('https://images.printify.com/mockup/6b29634e71d166d35c0a9ba6/62275/99231/surreal-smoke-hoodie-botanical-elephant-gry-sweatshirt-quiet-luxury-animal-graphic-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Hoodie in Heather Grey — exact Budderfly Collection design as sold on Etsy'),
     },
     complementaryIds: ['classic-cuffed-beanie', 'surreal-smoke-panther-hoodie'],
   }),
@@ -991,18 +991,18 @@ export const PRODUCTS: Product[] = [
     description:
       'Sanctuary artwork in gray wash with the green leaf. Made to order, worn plainly.',
     seoDescription:
-      'Surreal Smoke Chimp Hoodie by Budderfly Collection. Gray-wash chimp artwork with our green leaf, made to order on Etsy in Black or White. Take a look.',
+      'Surreal Smoke Chimp Hoodie by Budderfly Collection. Gray-wash chimp artwork with our green leaf, made to order on Etsy in Black or Heather Grey. Take a look.',
     fabricSpec: 'See Etsy listing for exact fleece blend and care details',
-    materialNote: 'Offered in Black and White only. Sizes XS through 3XL.',
-    colors: c('Black', 'White'),
+    materialNote: 'Offered in Black and Heather Grey only. Sizes XS through 3XL.',
+    colors: c('Black', 'Heather Grey'),
     sizes: SIZES_XS_3XL,
     images: [
       v2('sanctuary_chimp_hoodie_1797944630499.jpg', 'Black male model on a coastal terrace wearing black Surreal Smoke Chimp Hoodie with unframed gray-wash chimp artwork and one green leaf', 'center 14%'),
-      ext('https://images.printify.com/mockup/6b29632e2dc4bf650a094dc0/62261/99231/surreal-smoke-chimp-hoodie-botanical-ape-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Chimp Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2b5d685a000d0c0803f797/62261/99231/surreal-smoke-chimp-hoodie-botanical-ape-graphic-gray-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Chimp Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
     ],
     colorImages: {
-      'Black': ext('https://images.printify.com/mockup/6b29632e2dc4bf650a094dc0/62261/99231/surreal-smoke-chimp-hoodie-botanical-ape-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Chimp Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
-      'White': ext('https://images.printify.com/mockup/6b29632e2dc4bf650a094dc0/68053/99231/surreal-smoke-chimp-hoodie-botanical-ape-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Chimp Hoodie in White — exact Budderfly Collection design as sold on Etsy'),
+      'Black': ext('https://images.printify.com/mockup/6b2b5d685a000d0c0803f797/62261/99231/surreal-smoke-chimp-hoodie-botanical-ape-graphic-gray-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Chimp Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
+      'Heather Grey': ext('https://images.printify.com/mockup/6b2b5d685a000d0c0803f797/62275/99231/surreal-smoke-chimp-hoodie-botanical-ape-graphic-gray-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Chimp Hoodie in Heather Grey — exact Budderfly Collection design as sold on Etsy'),
     },
     complementaryIds: ['surreal-smoke-hoodie', 'classic-cuffed-beanie'],
   }),
@@ -1020,16 +1020,17 @@ export const PRODUCTS: Product[] = [
     description:
       'Sanctuary artwork in gray wash with the green leaf. Made to order, worn plainly.',
     seoDescription:
-      'Surreal Smoke Lion Hoodie by Budderfly Collection. Gray-wash lion artwork with our green leaf, made to order on Etsy in Black or White. Take a look.',
+      'Surreal Smoke Lion Hoodie by Budderfly Collection. Gray-wash lion artwork with our green leaf, made to order on Etsy in Black or Heather Grey. Take a look.',
     fabricSpec: 'See Etsy listing for exact fleece blend and care details',
-    materialNote: 'Offered in Black and White only. Sizes XS through 3XL.',
-    colors: c('Black', 'White'),
+    materialNote: 'Offered in Black and Heather Grey only. Sizes XS through 3XL.',
+    colors: c('Black', 'Heather Grey'),
     sizes: SIZES_XS_3XL,
     images: [
-      ext('https://images.printify.com/mockup/6b29632a3c7dec4ff70afe42/62261/99231/surreal-smoke-lion-hoodie-botanical-lion-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Lion Hoodie in Black — exact Budderfly Collection design as sold on Etsy')],
+      ext('https://images.printify.com/mockup/6b2b588c5a000d0c0803f3c4/62261/99231/surreal-smoke-lion-hoodie-botanical-lion-graphic-blk-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Lion Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2b588c5a000d0c0803f3c4/62275/99231/surreal-smoke-lion-hoodie-botanical-lion-graphic-blk-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Lion Hoodie in Heather Grey — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
-      'Black': ext('https://images.printify.com/mockup/6b29632a3c7dec4ff70afe42/62261/99231/surreal-smoke-lion-hoodie-botanical-lion-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Lion Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
-      'White': ext('https://images.printify.com/mockup/6b29632a3c7dec4ff70afe42/68053/99231/surreal-smoke-lion-hoodie-botanical-lion-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Lion Hoodie in White — exact Budderfly Collection design as sold on Etsy'),
+      'Black': ext('https://images.printify.com/mockup/6b2b588c5a000d0c0803f3c4/62261/99231/surreal-smoke-lion-hoodie-botanical-lion-graphic-blk-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Lion Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
+      'Heather Grey': ext('https://images.printify.com/mockup/6b2b588c5a000d0c0803f3c4/62275/99231/surreal-smoke-lion-hoodie-botanical-lion-graphic-blk-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Lion Hoodie in Heather Grey — exact Budderfly Collection design as sold on Etsy'),
     },
     complementaryIds: ['surreal-smoke-hoodie', 'surreal-smoke-panther-hoodie'],
   }),
@@ -1047,18 +1048,18 @@ export const PRODUCTS: Product[] = [
     description:
       'Sanctuary artwork in gray wash with the green leaf. Made to order, worn plainly.',
     seoDescription:
-      'Surreal Smoke Panther Hoodie by Budderfly Collection. Gray-wash panther artwork with our green leaf, made to order on Etsy in Black or White. Take a look.',
+      'Surreal Smoke Panther Hoodie by Budderfly Collection. Gray-wash panther artwork with our green leaf, made to order on Etsy in Black or Heather Grey. Take a look.',
     fabricSpec: 'See Etsy listing for exact fleece blend and care details',
-    materialNote: 'Offered in Black and White only. Sizes XS through 3XL.',
-    colors: c('Black', 'White'),
+    materialNote: 'Offered in Black and Heather Grey only. Sizes XS through 3XL.',
+    colors: c('Black', 'Heather Grey'),
     sizes: SIZES_XS_3XL,
     images: [
-      v2('sanctuary_panther_hoodie_1797944633640.jpg', 'Black female model on a coastal bluff wearing white Surreal Smoke Panther Hoodie with unframed gray-wash panther artwork and one green leaf', 'center 14%'),
-      ext('https://images.printify.com/mockup/6b29632dbc23082e1b0d2479/62261/99231/surreal-smoke-panther-hoodie-botanical-cat-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Panther Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2b55e9f9de63237b0de61f/62261/99231/surreal-smoke-panther-hoodie-botanical-gry-cat-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Panther Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
+      ext('https://images.printify.com/mockup/6b2b55e9f9de63237b0de61f/62275/99231/surreal-smoke-panther-hoodie-botanical-gry-cat-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Panther Hoodie in Heather Grey — exact Budderfly Collection design as sold on Etsy'),
     ],
     colorImages: {
-      'Black': ext('https://images.printify.com/mockup/6b29632dbc23082e1b0d2479/62261/99231/surreal-smoke-panther-hoodie-botanical-cat-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Panther Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
-      'White': ext('https://images.printify.com/mockup/6b29632dbc23082e1b0d2479/68053/99231/surreal-smoke-panther-hoodie-botanical-cat-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Panther Hoodie in White — exact Budderfly Collection design as sold on Etsy'),
+      'Black': ext('https://images.printify.com/mockup/6b2b55e9f9de63237b0de61f/62261/99231/surreal-smoke-panther-hoodie-botanical-gry-cat-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Panther Hoodie in Black — exact Budderfly Collection design as sold on Etsy'),
+      'Heather Grey': ext('https://images.printify.com/mockup/6b2b55e9f9de63237b0de61f/62275/99231/surreal-smoke-panther-hoodie-botanical-gry-cat-graphic-sweatshirt-quiet-luxury-animal-pullover-elevated-stoner-apparel-homegrown-couture.jpg?camera_label=front', 'Surreal Smoke Panther Hoodie in Heather Grey — exact Budderfly Collection design as sold on Etsy'),
     },
     complementaryIds: ['surreal-smoke-hoodie', 'classic-cuffed-beanie'],
   }),
