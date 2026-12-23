@@ -564,7 +564,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Made to order. Offered in eight colorways, sizes S through 3XL.',
     colors: STANDARD_TEE_COLORS,
     sizes: TEE_SIZES_S_3XL,
-    images: [jpg('tees-golden-hour.jpg', 'Golden Hour Botanical Tee — professional campaign mockup'), ext('https://images.printify.com/mockup/6b29633542392e2ef50c376a/66485/102044/golden-hour-botanical-tee-roman-numeral-dial-graphic-quiet-luxury-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Golden Hour Botanical Tee in Mustard — exact Budderfly Collection design as sold on Etsy')],
+    images: [jpg('tees-golden-hour-earth.jpg', 'Black male model on a coastal terrace at sunset wearing athletic heather gray Golden Hour Botanical Tee with cream clock dial and green leaf'), ext('https://images.printify.com/mockup/6b29633542392e2ef50c376a/66485/102044/golden-hour-botanical-tee-roman-numeral-dial-graphic-quiet-luxury-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Golden Hour Botanical Tee in Mustard — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
       'Athletic Heather': ext('https://images.printify.com/mockup/6b29633542392e2ef50c376a/18078/102044/golden-hour-botanical-tee-roman-numeral-dial-graphic-quiet-luxury-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Golden Hour Botanical Tee in Athletic Heather — exact Budderfly Collection design as sold on Etsy'),
       'Natural': ext('https://images.printify.com/mockup/6b29633542392e2ef50c376a/18391/102044/golden-hour-botanical-tee-roman-numeral-dial-graphic-quiet-luxury-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Golden Hour Botanical Tee in Natural — exact Budderfly Collection design as sold on Etsy'),
@@ -626,7 +626,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Made to order. Offered in eight colorways, sizes S through 3XL.',
     colors: STANDARD_TEE_COLORS,
     sizes: TEE_SIZES_S_3XL,
-    images: [jpg('tees-hi.jpg', 'Hi Botanical Tee — professional campaign mockup'), ext('https://images.printify.com/mockup/6b29633c5d61e12cab0f3d9a/18438/102044/hi-botanical-tee-minimalist-typography-quiet-luxury-plant-lover-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Hi Botanical Tee in Pink — exact Budderfly Collection design as sold on Etsy')],
+    images: [jpg('tees-hi-earth.jpg', 'Black woman at a café terrace wearing natural ivory Hi Botanical Tee with dark green HI lettering and green leaf'), ext('https://images.printify.com/mockup/6b29633c5d61e12cab0f3d9a/18438/102044/hi-botanical-tee-minimalist-typography-quiet-luxury-plant-lover-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Hi Botanical Tee in Pink — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
       'Athletic Heather': ext('https://images.printify.com/mockup/6b29633c5d61e12cab0f3d9a/18078/102044/hi-botanical-tee-minimalist-typography-quiet-luxury-plant-lover-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Hi Botanical Tee in Athletic Heather — exact Budderfly Collection design as sold on Etsy'),
       'Natural': ext('https://images.printify.com/mockup/6b29633c5d61e12cab0f3d9a/18391/102044/hi-botanical-tee-minimalist-typography-quiet-luxury-plant-lover-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Hi Botanical Tee in Natural — exact Budderfly Collection design as sold on Etsy'),
@@ -1162,6 +1162,7 @@ export const PRODUCTS: Product[] = [
     colors: c('Stone', 'White/Light Stone', 'Navy/Light Stone', 'Black/Light Stone', 'Light Blue/Light Stone', 'Steel Grey/Light Stone', 'Burgundy/Light Stone', 'Purple/Light Stone'),
     sizes: SIZES_XS_6XL,
     images: [
+      jpg('polo-button-down-editorial.jpg', 'Embroidered Leaf Button-Down Shirt in White — Black model on a stone terrace, small green leaf embroidered above the chest pocket'),
       ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121477/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Stone — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121481/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in White/Light Stone — exact Budderfly Collection design as sold on Etsy'),
     ],
@@ -1286,6 +1287,7 @@ export const PRODUCTS: Product[] = [
     colors: c('Deep Black', 'Townsend Green'),
     sizes: SIZES_XS_4XL,
     images: [
+      jpg('jackets-quilted-editorial.jpg', 'Embroidered Leaf Quilted Jacket in Deep Black — Black model on an estate terrace at golden hour, small green leaf embroidered on the chest'),
       ext('https://images.printify.com/mockup/6b2ad3bfad8015ce61013298/121263/150972/embroidered-leaf-quilted-jacket-mens-full-zip-diamond-quilt-evening-layer-heritage-estate-style.jpg?camera_label=front', 'Embroidered Leaf Quilted Jacket in Deep Black — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2ad3bfad8015ce61013298/121264/150972/embroidered-leaf-quilted-jacket-mens-full-zip-diamond-quilt-evening-layer-heritage-estate-style.jpg?camera_label=front', 'Embroidered Leaf Quilted Jacket in Townsend Green — exact Budderfly Collection design as sold on Etsy'),
     ],
@@ -1592,6 +1594,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Made to order. Ready to hang.',
     colors: c('Custom'),
     images: [ext('https://images.printify.com/mockup/6b2ae0e24df75fab58028207/82239/53166/the-painter-canvas-wall-art-24x24-starry-night-portrait-cannabis-leaf-painting-stretched-canvas-ai-inspired-art.jpg?camera_label=front', 'The Painter Canvas Wall Art 24x24 in 24\u2033 x 24\u2033 / 0.75 in \u2014 exact Budderfly Collection design as sold on Etsy'), ext('https://images.printify.com/mockup/6b2ae0e24df75fab58028207/82239/108143/the-painter-canvas-wall-art-24x24-starry-night-portrait-cannabis-leaf-painting-stretched-canvas-ai-inspired-art.jpg?camera_label=context-1', 'The Painter Canvas Wall Art 24x24 hanging on a wall \u2014 exact Budderfly Collection design as sold on Etsy')],
+      jpg('home-painter-canvas-room.jpg', 'The Painter Canvas Wall Art 24x24 — the Van Gogh-style portrait canvas hanging above a cognac leather sofa in a warm living room'),
     complementaryIds: ['canvas-wall-art-18x24', 'oakmoss-and-amber-candle'],
   }),
   p({
@@ -1616,6 +1619,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Made to order. Ready to hang.',
     colors: c('Custom'),
     images: [ext('https://images.printify.com/mockup/6b2ae05c7e9d6258f70ee7cc/82239/53166/starry-night-botanical-canvas-wall-art-24x24-cannabis-plant-painting-stretched-canvas-ai-inspired-art-home-gift.jpg?camera_label=front',
+      jpg('home-starry-night-canvas-room.jpg', 'Starry Night Botanical Canvas Wall Art 24x24 — the starry-night cannabis canvas hanging in a forest-green reading corner'),
  'Starry Night Canvas Wall Art 24x24 in 24\u2033 x 24\u2033 / 0.75 in \u2014 exact Budderfly Collection design as sold on Etsy'), ext('https://images.printify.com/mockup/6b2ae05c7e9d6258f70ee7cc/82239/108143/starry-night-botanical-canvas-wall-art-24x24-cannabis-plant-painting-stretched-canvas-ai-inspired-art-home-gift.jpg?camera_label=context-1',
  'Starry Night Canvas Wall Art 24x24 hanging on a wall \u2014 exact Budderfly Collection design as sold on Etsy')],
     complementaryIds: ['the-painter-canvas-wall-art-24x24', 'canvas-wall-art-18x24'],
