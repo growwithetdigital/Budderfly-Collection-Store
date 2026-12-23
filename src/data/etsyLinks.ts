@@ -96,8 +96,6 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646158795/surreal-smoke-lion-hoodie-botanical-lion',
   'surreal-smoke-panther-hoodie':
     'https://www.etsy.com/listing/4646150222/surreal-smoke-panther-hoodie-botanical',
-  'surreal-smoke-rhino-hoodie':
-    'https://www.etsy.com/listing/4646150258/surreal-smoke-rhino-hoodie-botanical',
 
   // Home (12)
   'canvas-wall-art-18x24':
@@ -204,7 +202,6 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'surreal-smoke-hoodie': '',
   'surreal-smoke-lion-hoodie': '',
   'surreal-smoke-panther-hoodie': '',
-  'surreal-smoke-rhino-hoodie': '',
   'canvas-wall-art-18x24': '',
   'the-painter-canvas-wall-art-24x24': '',
   'starry-night-canvas-wall-art-24x24': '',
