@@ -65,11 +65,13 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
   'embroidered-leaf-button-down-shirt':
     'https://www.etsy.com/listing/4646588155/embroidered-leaf-button-down-shirt-mens',
 
-  // Jackets & Layers (2)
+  // Jackets & Layers (3)
   'embroidered-leaf-duck-cloth-work-jacket':
     'https://www.etsy.com/listing/4646156339/embroidered-leaf-duck-cloth-work-jacket',
   'embroidered-leaf-quarter-zip-pullover':
     'https://www.etsy.com/listing/4646157075/embroidered-leaf-quarter-zip-pullover',
+  'embroidered-leaf-quilted-jacket':
+    'https://www.etsy.com/listing/4646632999/embroidered-leaf-quilted-jacket-mens',
 
   // Headwear (7)
   'classic-cuffed-beanie':
@@ -125,7 +127,7 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
   'embroidered-leaf-beach-throw':
     'https://www.etsy.com/listing/4646579900/embroidered-leaf-beach-throw-striped',
 
-  // Accessories (7)
+  // Accessories (16)
   'embroidered-leaf-scarf':
     'https://www.etsy.com/listing/4646148800/embroidered-leaf-scarf-heritage-prep',
   'embroidered-leaf-socks': 'https://www.etsy.com/listing/4646156599',
@@ -140,6 +142,24 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646547128/leaf-monogram-scarf-forest-green',
   'estate-tote-bag':
     'https://www.etsy.com/listing/4646160492/estate-tote-bag-botanical-leaf-crest',
+  'leaf-monogram-tie-cream':
+    'https://www.etsy.com/listing/4646632837/leaf-monogram-tie-mens-necktie-green',
+  'leaf-monogram-tie-gold-on-forest':
+    'https://www.etsy.com/listing/4646632767/leaf-monogram-tie-mens-necktie-gold-leaf',
+  'leaf-monogram-tie-khaki-tan':
+    'https://www.etsy.com/listing/4646632695/leaf-monogram-tie-khaki-tan-mens-necktie',
+  'leaf-monogram-tie-olive':
+    'https://www.etsy.com/listing/4646631043/leaf-monogram-tie-olive-mens-necktie',
+  'leaf-monogram-tie-espresso':
+    'https://www.etsy.com/listing/4646621998/leaf-monogram-tie-espresso-brown-mens',
+  'leaf-monogram-tie-navy':
+    'https://www.etsy.com/listing/4646621930/leaf-monogram-tie-navy-mens-necktie',
+  'leaf-monogram-tie-black':
+    'https://www.etsy.com/listing/4646630807/leaf-monogram-tie-black-mens-necktie',
+  'leaf-monogram-tie-antique-gold':
+    'https://www.etsy.com/listing/4646630713/leaf-monogram-tie-antique-gold-mens',
+  'leaf-monogram-tie-forest':
+    'https://www.etsy.com/listing/4646621696/leaf-monogram-tie-forest-green-mens',
 };
 
 /**
@@ -172,6 +192,7 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'embroidered-leaf-button-down-shirt': '',
   'embroidered-leaf-duck-cloth-work-jacket': '',
   'embroidered-leaf-quarter-zip-pullover': '',
+  'embroidered-leaf-quilted-jacket': '',
   'classic-cuffed-beanie': '',
   'embroidered-leaf-bucket-hat': '',
   'embroidered-leaf-classic-dad-hat': '',
@@ -206,6 +227,15 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'leaf-monogram-scarf': '',
   'leaf-monogram-scarf-forest-green': '',
   'estate-tote-bag': '',
+  'leaf-monogram-tie-cream': '',
+  'leaf-monogram-tie-gold-on-forest': '',
+  'leaf-monogram-tie-khaki-tan': '',
+  'leaf-monogram-tie-olive': '',
+  'leaf-monogram-tie-espresso': '',
+  'leaf-monogram-tie-navy': '',
+  'leaf-monogram-tie-black': '',
+  'leaf-monogram-tie-antique-gold': '',
+  'leaf-monogram-tie-forest': '',
 };
 
 export function getProductEtsyUrl(product: {
