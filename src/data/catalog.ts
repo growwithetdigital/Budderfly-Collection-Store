@@ -322,7 +322,10 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Made to order. Offered in eight colorways, sizes S through 3XL.',
     colors: STANDARD_TEE_COLORS,
     sizes: TEE_SIZES_S_3XL,
-    images: [jpg('plant-based-tee.jpg', 'Plant Based Tee — professional campaign mockup'), ext('https://images.printify.com/mockup/6b2963423c7dec4ff70afe48/18078/102044/plant-based-tee-botanical-leaf-graphic-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Plant Based Tee in Athletic Heather — exact Budderfly Collection design as sold on Etsy')],
+    images: [
+      opt('21_ed053098', 'Model seated before dark ivy with pink roses wearing white Plant Based Tee with green leaf mark', 'center'),
+      ext('https://images.printify.com/mockup/6b2963423c7dec4ff70afe48/18078/102044/plant-based-tee-botanical-leaf-graphic-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Plant Based Tee in Athletic Heather — exact Budderfly Collection design as sold on Etsy'),
+    ],
     colorImages: {
       'Athletic Heather': ext('https://images.printify.com/mockup/6b2963423c7dec4ff70afe48/18078/102044/plant-based-tee-botanical-leaf-graphic-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Plant Based Tee in Athletic Heather — exact Budderfly Collection design as sold on Etsy'),
       'Natural': ext('https://images.printify.com/mockup/6b2963423c7dec4ff70afe48/18391/102044/plant-based-tee-botanical-leaf-graphic-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Plant Based Tee in Natural — exact Budderfly Collection design as sold on Etsy'),
@@ -717,7 +720,10 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Made to order. Offered in eight colorways, sizes S through 3XL.',
     colors: STANDARD_TEE_COLORS,
     sizes: TEE_SIZES_S_3XL,
-    images: [ ext('https://images.printify.com/mockup/6b2963457a3548ea2d017ff0/38770/102044/recycle-botanical-tee-eco-leaf-graphic-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Recycle Botanical Tee in Heather Ice Blue — exact Budderfly Collection design as sold on Etsy')],
+    images: [
+      opt('18_8f891399', 'Man leaning on a rail in front of sunlit foliage wearing white Recycle Botanical Tee with green leaf mark', 'center 20%'),
+      ext('https://images.printify.com/mockup/6b2963457a3548ea2d017ff0/38770/102044/recycle-botanical-tee-eco-leaf-graphic-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Recycle Botanical Tee in Heather Ice Blue — exact Budderfly Collection design as sold on Etsy'),
+    ],
     colorImages: {
       'Athletic Heather': ext('https://images.printify.com/mockup/6b2963457a3548ea2d017ff0/18078/102044/recycle-botanical-tee-eco-leaf-graphic-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Recycle Botanical Tee in Athletic Heather — exact Budderfly Collection design as sold on Etsy'),
       'Natural': ext('https://images.printify.com/mockup/6b2963457a3548ea2d017ff0/18391/102044/recycle-botanical-tee-eco-leaf-graphic-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Recycle Botanical Tee in Natural — exact Budderfly Collection design as sold on Etsy'),
@@ -785,7 +791,7 @@ export const PRODUCTS: Product[] = [
     colors: c('Heather Grey', 'Army Green', 'Pale Pink', 'White'),
     sizes: SIZES_XS_3XL,
     images: [
-      v2('editorial_love_hoodie_1797943872099.jpg', 'Black woman with box braids on a coastal bluff wearing white LOVE Botanical Hoodie with green leaf mark', 'center 14%'),
+      opt('17_c64bbd95', 'Man in front of a stone wall wearing white LOVE Botanical Hoodie with green leaf mark', 'center 25%'),
       ext('https://images.printify.com/mockup/6b29634c2dc4bf650a094ddb/68028/99231/love-botanical-hoodie-leaf-letter-graphic-quiet-luxury-pullover-gift-for-nature-lovers.jpg?camera_label=front', 'LOVE Botanical Hoodie in Army Green — exact Budderfly Collection design as sold on Etsy'),
     ],
     colorImages: {
