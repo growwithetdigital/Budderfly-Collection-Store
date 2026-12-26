@@ -89,7 +89,7 @@ function answerGeneralQuestion(input: string): { text: string; recommendations?:
 
   if (q.includes('gift') || q.includes('present') || q.includes('group') || q.includes('host')) {
     const giftPicks = PRODUCTS.filter((p) =>
-      ['embroidered-leaf-classic-dad-hat', 'tea-towel', 'oakmoss-and-amber-candle'].includes(p.id)
+      ['embroidered-leaf-classic-dad-hat', 'oakmoss-and-amber-candle'].includes(p.id)
     );
     return {
       text: 'Easy gifts under $50 with no size stress: the Embroidered Leaf Classic Dad Hat ($40), Oakmoss and Amber Candle ($40), or Tea Towel ($25). Free U.S. shipping on all orders.',

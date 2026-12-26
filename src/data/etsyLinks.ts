@@ -98,8 +98,6 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646795442/surreal-smoke-panther-hoodie-botanical',
 
   // Home (12)
-  'canvas-wall-art-18x24':
-    'https://www.etsy.com/listing/4646148128/canvas-wall-art-18x24-botanical-leaf',
   'the-painter-canvas-wall-art-24x24':
     'https://www.etsy.com/listing/4646510677/the-painter-canvas-wall-art-24x24-starry',
   'starry-night-canvas-wall-art-24x24':
@@ -111,8 +109,6 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646156447/oakmoss-and-amber-candle-frosted-glass',
   'sherpa-fleece-throw-blanket':
     'https://www.etsy.com/listing/4646156779/sherpa-fleece-throw-blanket-50x60-ivory',
-  'tea-towel':
-    'https://www.etsy.com/listing/4646148218/tea-towel-support-your-local-farmers',
   'organic-cotton-apron': 'https://www.etsy.com/listing/4646148876',
   'bath-sheet-towel':
     'https://www.etsy.com/listing/4646588443/bath-sheet-towel-oversized-cotton-terry',
@@ -122,8 +118,6 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646579602/face-towel-washcloth-13x13-single',
   'beach-towel':
     'https://www.etsy.com/listing/4646579760/beach-towel-single-botanical-leaf-corner',
-  'embroidered-leaf-beach-throw':
-    'https://www.etsy.com/listing/4646579900/embroidered-leaf-beach-throw-striped',
 
   // Accessories (16)
   'embroidered-leaf-scarf':
@@ -144,20 +138,8 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646632837/leaf-monogram-tie-mens-necktie-green',
   'leaf-monogram-tie-gold-on-forest':
     'https://www.etsy.com/listing/4646632767/leaf-monogram-tie-mens-necktie-gold-leaf',
-  'leaf-monogram-tie-khaki-tan':
-    'https://www.etsy.com/listing/4646632695/leaf-monogram-tie-khaki-tan-mens-necktie',
-  'leaf-monogram-tie-olive':
-    'https://www.etsy.com/listing/4646631043/leaf-monogram-tie-olive-mens-necktie',
-  'leaf-monogram-tie-espresso':
-    'https://www.etsy.com/listing/4646621998/leaf-monogram-tie-espresso-brown-mens',
-  'leaf-monogram-tie-navy':
-    'https://www.etsy.com/listing/4646621930/leaf-monogram-tie-navy-mens-necktie',
-  'leaf-monogram-tie-black':
-    'https://www.etsy.com/listing/4646630807/leaf-monogram-tie-black-mens-necktie',
   'leaf-monogram-tie-antique-gold':
     'https://www.etsy.com/listing/4646630713/leaf-monogram-tie-antique-gold-mens',
-  'leaf-monogram-tie-forest':
-    'https://www.etsy.com/listing/4646621696/leaf-monogram-tie-forest-green-mens',
 };
 
 /**
@@ -202,20 +184,17 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'surreal-smoke-hoodie': '',
   'surreal-smoke-lion-hoodie': '',
   'surreal-smoke-panther-hoodie': '',
-  'canvas-wall-art-18x24': '',
   'the-painter-canvas-wall-art-24x24': '',
   'starry-night-canvas-wall-art-24x24': '',
   'leaf-throw-pillow-wheat-sand': '',
   'lumbar-pillow': '',
   'oakmoss-and-amber-candle': '',
   'sherpa-fleece-throw-blanket': '',
-  'tea-towel': '',
   'organic-cotton-apron': '',
   'bath-sheet-towel': '',
   'hand-towel': '',
   'face-towel-washcloth': '',
   'beach-towel': '',
-  'embroidered-leaf-beach-throw': '',
   'embroidered-leaf-scarf': '',
   'embroidered-leaf-socks': '',
   'knitted-leaf-pet-sweater': '',
@@ -226,13 +205,7 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'estate-tote-bag': '',
   'leaf-monogram-tie-cream': '',
   'leaf-monogram-tie-gold-on-forest': '',
-  'leaf-monogram-tie-khaki-tan': '',
-  'leaf-monogram-tie-olive': '',
-  'leaf-monogram-tie-espresso': '',
-  'leaf-monogram-tie-navy': '',
-  'leaf-monogram-tie-black': '',
   'leaf-monogram-tie-antique-gold': '',
-  'leaf-monogram-tie-forest': '',
 };
 
 export function getProductEtsyUrl(product: {

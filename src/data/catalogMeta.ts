@@ -448,7 +448,6 @@ export const GIFT_GUIDE_SETS: GiftGuideSet[] = [
     description: 'Easy housewarming gift for the friend who sets the table right and slows the room down.',
     items: [
       { productId: 'oakmoss-and-amber-candle', label: 'Oakmoss and Amber Candle ($40)' },
-      { productId: 'tea-towel', label: 'Tea Towel ($25)' },
       { productId: 'lumbar-pillow', label: 'Lumbar Pillow ($40)' },
     ],
     image: '/src/assets/images/budderfly_home_clean_1797933888706.jpg',
@@ -473,7 +472,6 @@ export const GIFT_GUIDE_SETS: GiftGuideSet[] = [
     description: 'For the person tending herbs on the windowsill, cooking dinner, and backing local growers.',
     items: [
       { productId: 'organic-cotton-apron', label: 'Organic Cotton Apron ($45)' },
-      { productId: 'tea-towel', label: 'Tea Towel ($25)' },
       { productId: 'plant-manager-tee', label: 'Plant Manager Tee ($35)' },
     ],
     image: '/assets/optimized/home-organic-apron.jpg',
