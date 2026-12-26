@@ -1374,17 +1374,18 @@ export const PRODUCTS: Product[] = [
     tag: 'Organic Cotton',
     sizes: ['See Etsy listing'],
     fitLabel: 'Bucket hat fit',
-    fitNote: 'See Etsy listing for current colors and sizing (black is not offered).',
+    fitNote: 'See Etsy listing for current colors and sizing.',
     giftGroups: ['the-plant-manager', 'for-anybody'],
     description:
       'An organic cotton bucket hat with the embroidered leaf. Shade, done simply.',
     seoDescription:
       'Embroidered Leaf Bucket Hat in organic cotton by Budderfly Collection. Simple shade with our stitched green leaf, made to order on Etsy. Take a look.',
     fabricSpec: 'Organic cotton with embroidered green leaf',
-    materialNote: 'Organic cotton. Embroidered leaf. Black variant is not offered; see Etsy listing for current colors.',
-    colors: c('Dill', 'Slate Blue', 'Stone', 'Bio White'),
-    images: [jpg('headwear-bucket-hat.jpg', 'Embroidered Leaf Bucket Hat — Organic Cotton — professional campaign mockup'), ext('https://files.cdn.printful.com/files/96a/96aa46dd5d33750c942f8290fc203b38_preview.png', 'Embroidered Leaf Bucket Hat — Organic Cotton in Dill — exact Budderfly Collection design as sold on Etsy')],
+    materialNote: 'Organic cotton. Embroidered leaf. See Etsy listing for current colors.',
+    colors: c('Black', 'Dill', 'Slate Blue', 'Stone', 'Bio White'),
+    images: [jpg('headwear-bucket-hat-black.jpg', 'Embroidered Leaf Bucket Hat in Black with small stitched green leaf — model campaign mockup'), ext('https://files.cdn.printful.com/files/96a/96aa46dd5d33750c942f8290fc203b38_preview.png', 'Embroidered Leaf Bucket Hat — Organic Cotton in Dill — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
+      'Black': jpg('headwear-bucket-hat-black.jpg', 'Embroidered Leaf Bucket Hat in Black with small stitched green leaf — model campaign mockup'),
       'Dill': ext('https://files.cdn.printful.com/files/96a/96aa46dd5d33750c942f8290fc203b38_preview.png', 'Embroidered Leaf Bucket Hat — Organic Cotton in Dill — exact Budderfly Collection design as sold on Etsy'),
       'Slate Blue': ext('https://files.cdn.printful.com/files/716/7166cda5c776bdd2c7f414ea7098cb07_preview.png', 'Embroidered Leaf Bucket Hat — Organic Cotton in Slate Blue — exact Budderfly Collection design as sold on Etsy'),
       'Stone': ext('https://files.cdn.printful.com/files/468/468d2093f322974131732d0e1ad580fd_preview.png', 'Embroidered Leaf Bucket Hat — Organic Cotton in Stone — exact Budderfly Collection design as sold on Etsy'),
@@ -1879,7 +1880,7 @@ export const PRODUCTS: Product[] = [
     fabricSpec: 'Crew socks with embroidered leaf (not printed)',
     materialNote: 'Embroidered — NOT printed. See Etsy listing for current colors and sizes.',
     colors: c('White', 'Black', 'Heather Grey'),
-    images: [jpg('accessories-embroidered-leaf-socks.jpg', 'Embroidered Leaf Socks — professional campaign mockup'), ext('https://files.cdn.printful.com/files/d06/d0607b1788db02e51ea5dcc7438a180d_preview.png', 'Embroidered Leaf Socks in White — exact Budderfly Collection design as sold on Etsy')],
+    images: [ext('https://files.cdn.printful.com/files/d06/d0607b1788db02e51ea5dcc7438a180d_preview.png', 'Embroidered Leaf Socks in White — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
       'White': ext('https://files.cdn.printful.com/files/d06/d0607b1788db02e51ea5dcc7438a180d_preview.png', 'Embroidered Leaf Socks in White — exact Budderfly Collection design as sold on Etsy'),
       'Black': ext('https://files.cdn.printful.com/files/1ea/1ea2a060d6b0ff5e0d1aa9c72b0fbbcf_preview.png', 'Embroidered Leaf Socks in Black — exact Budderfly Collection design as sold on Etsy'),
