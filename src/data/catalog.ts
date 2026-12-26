@@ -1310,8 +1310,7 @@ export const PRODUCTS: Product[] = [
       'Cranberry'
     ),
     images: [
-      v2('editorial_dad_hat_1797943873695.jpg', 'Smiling Black male model on a coastal terrace wearing khaki Embroidered Leaf Classic Dad Hat with small stitched green leaf', 'center 16%'),
-      jpg('eric-supplied-dad-hat-greenhouse.jpg', 'Embroidered Leaf Classic Dad Hat — professional campaign mockup'),
+      jpg('eric-supplied-dad-hat-greenhouse-model.jpg', 'Male model in a greenhouse wearing the white Embroidered Leaf Classic Dad Hat with a small stitched green leaf', 'center 16%'),
       ext('https://images.printify.com/mockup/6aee7072a19c6caea308a125/105375/102307/embroidered-leaf-classic-dad-hat-minimalist-botanical-baseball-cap-quiet-luxury-stoner-hat-discreet-cannabis-cap-budderfly-couture.jpg?camera_label=front', 'Embroidered Leaf Classic Dad Hat in Khaki — exact Budderfly Collection design as sold on Etsy'),
     ],
     colorImages: {
