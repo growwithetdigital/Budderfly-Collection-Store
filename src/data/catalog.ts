@@ -2033,7 +2033,7 @@ export const PRODUCTS: Product[] = [
     fabricSpec: '100% cotton canvas (not certified organic)',
     materialNote: 'Natural, one size. Leaf crest printed front and back.',
     colors: c('Natural'),
-    images: [jpg('accessories-estate-tote.jpg', 'Estate Tote Bag — professional campaign mockup'), ext('https://images.printify.com/mockup/6b2a641452710fa9b60e7374/310524/168889/estate-tote-bag-botanical-leaf-crest-canvas-tote-farmers-market-bag-botanical-gift.jpg?camera_label=front', 'Estate Tote Bag in Natural — exact Budderfly Collection leaf crest canvas tote as sold on Etsy')],
+    images: [jpg('accessories-estate-tote-bag-only.jpg', 'Estate Tote Bag in Natural canvas with green leaf crest — bag-only product mockup')],
     complementaryIds: ['support-your-local-farmers-tee'],
   }),
   p({
