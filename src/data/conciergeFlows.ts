@@ -485,7 +485,7 @@ export function resolveFlowResult(
       },
       hoodies: {
         cut: 'Hoodies and Sanctuary Wildlife hoodies have a relaxed unisex fit made for layering over a tee.',
-        range: 'Sanctuary Series hoodies come in XS–3XL in Black and White only. Other pullover hoodies check exact sizes on each listing — Organic Zip Hoodie sizes are listed directly on Etsy.',
+        range: 'The Sanctuary Series elephant hoodie comes in XS–3XL in Black and Heather Grey. For other pullover hoodies check exact sizes on each listing — Organic Zip Hoodie sizes are listed directly on Etsy.',
         category: 'sanctuary',
         guideTab: 'fleece',
         sampleId: 'love-botanical-hoodie',
@@ -616,7 +616,7 @@ export function resolveFlowResult(
   if (topic === 'sanctuary') {
     const sampleSanctuary = PRODUCTS.filter((p) => p.category === 'sanctuary').slice(0, 3);
     return {
-      text: 'The Sanctuary Series (Elephant, Chimp, Lion, Panther, and Rhino) is offered strictly as hoodies ($65) in Black and White only, sizes XS–3XL.',
+      text: 'The Sanctuary Series features the Surreal Smoke elephant hoodie ($65) in Black and Heather Grey, sizes XS–3XL.',
       products: sampleSanctuary,
       suggestedActions: [{ type: 'section', category: 'sanctuary', label: 'View Sanctuary Series' }],
       choices: [
@@ -716,7 +716,7 @@ export function matchPrestoredPrompt(rawInput: string): ConciergeReplyPayload {
   if (/(hoodie|fleece|sweatshirt|pullover|jogger)/.test(q)) {
     const items = PRODUCTS.filter((p) => p.category === 'hoodies-fleece').slice(0, 3);
     return {
-      text: 'Our Hoodies & Fleece collection runs $65–$90. For surreal wildlife hoodies, check the Sanctuary Series (Black & White only, XS–3XL).',
+      text: 'Our Hoodies & Fleece collection runs $65–$90. For surreal wildlife artwork, check the Sanctuary Series elephant hoodie (Black & Heather Grey, XS–3XL).',
       products: items,
       suggestedActions: [{ type: 'section', category: 'hoodies-fleece', label: 'Hoodies & Fleece' }],
       choices: [

@@ -36,7 +36,9 @@ export function trackEtsyClick(productSlug: string, price: number): void {
   });
 }
 
-export function trackDispatchSignup(source: 'footer' | 'popup' | 'hero' = 'footer'): void {
+export function trackDispatchSignup(
+  source: 'footer' | 'popup' | 'hero' | 'section_card' = 'footer'
+): void {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   window.gtag('event', 'dispatch_signup', {
     signup_source: source,

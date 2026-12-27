@@ -11,6 +11,7 @@ import {
 } from '../types/store';
 import { trackEtsyClick } from '../utils/analytics';
 import { MotionCard3D } from './MotionCard3D';
+import { NewsletterCtaCard } from './NewsletterCtaCard';
 import { ResilientImage } from './ResilientImage';
 
 interface CollectionGridProps {
@@ -28,6 +29,16 @@ interface CollectionGridProps {
 }
 
 const ELEPHANT_SHOP_IDS = new Set(['surreal-smoke-hoodie']);
+const EMBROIDERED_APPAREL_IDS = new Set([
+  'embroidered-leaf-tee',
+  'heavyweight-jogger-pants',
+  'organic-zip-hoodie',
+  'embroidered-leaf-polo',
+  'embroidered-leaf-button-down-shirt',
+  'embroidered-leaf-duck-cloth-work-jacket',
+  'embroidered-leaf-quarter-zip-pullover',
+  'embroidered-leaf-quilted-jacket',
+]);
 
 export function CollectionGrid({
   products,
@@ -52,7 +63,9 @@ export function CollectionGrid({
             ? item.category === 'sanctuary'
             : activeCategory === 'elephant-shop'
               ? ELEPHANT_SHOP_IDS.has(item.id)
-              : item.category === activeCategory;
+              : activeCategory === 'polo-staples'
+                ? item.category === 'polo-staples' || EMBROIDERED_APPAREL_IDS.has(item.id)
+                : item.category === activeCategory;
       const matchesQuery =
         !query ||
         item.name.toLowerCase().includes(query) ||
@@ -346,6 +359,8 @@ export function CollectionGrid({
                 </motion.article>
               );
             })}
+
+            <NewsletterCtaCard sectionLabel={headingMeta.label} />
           </div>
         )}
       </div>

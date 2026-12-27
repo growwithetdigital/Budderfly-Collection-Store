@@ -87,15 +87,9 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
   'two-tone-baseball-cap':
     'https://www.etsy.com/listing/4646159981/two-tone-baseball-cap-vintage-snapback',
 
-  // Sanctuary / Elephant Shop (5)
-  'surreal-smoke-chimp-hoodie':
-    'https://www.etsy.com/listing/4646803309/surreal-smoke-chimp-hoodie-botanical-ape',
+  // Sanctuary / Elephant Shop (1)
   'surreal-smoke-hoodie':
     'https://www.etsy.com/listing/4646795322/surreal-smoke-hoodie-botanical-elephant',
-  'surreal-smoke-lion-hoodie':
-    'https://www.etsy.com/listing/4646795372/surreal-smoke-lion-hoodie-botanical-lion',
-  'surreal-smoke-panther-hoodie':
-    'https://www.etsy.com/listing/4646795442/surreal-smoke-panther-hoodie-botanical',
 
   // Home (12)
   'the-painter-canvas-wall-art-24x24':
@@ -180,10 +174,7 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'plant-based-trucker-cap': '',
   'plant-manager-trucker-cap': '',
   'two-tone-baseball-cap': '',
-  'surreal-smoke-chimp-hoodie': '',
   'surreal-smoke-hoodie': '',
-  'surreal-smoke-lion-hoodie': '',
-  'surreal-smoke-panther-hoodie': '',
   'the-painter-canvas-wall-art-24x24': '',
   'starry-night-canvas-wall-art-24x24': '',
   'leaf-throw-pillow-wheat-sand': '',
