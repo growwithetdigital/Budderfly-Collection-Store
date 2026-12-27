@@ -90,15 +90,28 @@ export function AboutFounderSection({
             </p>
 
             <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-start">
-              <div className="aspect-[4/5] w-36 shrink-0 overflow-hidden bg-[#EFEDE8] sm:w-40">
-                <ResilientImage
-                  src={FOUNDER_PROFILE.image.src}
-                  srcSm={FOUNDER_PROFILE.image.srcSm}
-                  sizes="(max-width: 640px) 144px, 160px"
-                  alt={FOUNDER_PROFILE.image.alt}
-                  focalPosition={FOUNDER_PROFILE.image.focalPosition}
-                  className="h-full w-full"
-                  title={FOUNDER_PROFILE.name}
+              <div className="flex shrink-0 flex-col items-center gap-5 sm:w-40">
+                <div className="aspect-[4/5] w-36 overflow-hidden bg-[#EFEDE8] sm:w-40">
+                  <ResilientImage
+                    src={FOUNDER_PROFILE.image.src}
+                    srcSm={FOUNDER_PROFILE.image.srcSm}
+                    sizes="(max-width: 640px) 144px, 160px"
+                    alt={FOUNDER_PROFILE.image.alt}
+                    focalPosition={FOUNDER_PROFILE.image.focalPosition}
+                    className="h-full w-full"
+                    title={FOUNDER_PROFILE.name}
+                  />
+                </div>
+
+                <img
+                  src="/src/assets/images/budderfly_noble_seal_hc_1798381146190.jpg"
+                  alt="Budderfly Collection noble crest seal featuring the five-leaf butterfly emblem inside a deep forest green shield framed by gold laurel branches, coronet, and Homegrown Couture scroll"
+                  width={160}
+                  height={160}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="h-auto w-36 object-contain mix-blend-multiply select-none sm:w-40"
                 />
               </div>
 

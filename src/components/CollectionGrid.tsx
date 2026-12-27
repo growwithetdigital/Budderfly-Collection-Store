@@ -333,7 +333,11 @@ export function CollectionGrid({
                               key={color.name}
                               title={color.name}
                               className="h-3 w-3 shrink-0 border border-black/20"
-                              style={{ backgroundColor: color.hex }}
+                              style={{
+                                background: color.secondaryHex
+                                  ? `linear-gradient(135deg, ${color.hex} 50%, ${color.secondaryHex} 50%)`
+                                  : color.hex,
+                              }}
                             />
                           ))}
                           <span className="ml-1 truncate text-[11px] text-[#141414]/60">

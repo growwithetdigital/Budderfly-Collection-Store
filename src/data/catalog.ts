@@ -158,10 +158,37 @@ const HEX: Record<string, string> = {
   'Khaki Tan': '#C7AD7F',
   'Espresso Brown': '#3A2A1E',
   'Antique Gold': '#B99049',
+  'Natural Raw': '#EDE7D9',
+  'Khaki Green': '#6E7458',
+  'French Navy': '#1E2C42',
+  Dill: '#69886E',
+  'Slate Blue': '#79B4DC',
+  'Bio White': '#F5F3EE',
+  Camel: '#9E7245',
+  'Oxford Navy': '#1D2842',
+  'Dark Olive': '#34422D',
+  Rope: '#C9B89A',
+};
+
+const TWO_TONE_HEX: Record<string, [string, string]> = {
+  'Black / Natural': ['#141414', '#ECE5D5'],
+  'Forest / Walnut': ['#1F3A2B', '#5E4635'],
+  'Midnight / Light Grey': ['#1E2738', '#C2C5C7'],
+  'Natural / Army': ['#ECE5D5', '#4F5740'],
+  'Natural / Forest': ['#ECE5D5', '#1F3A2B'],
+  'Natural / Walnut': ['#ECE5D5', '#5E4635'],
+  'Red / Blue': ['#9E2A2B', '#23448A'],
+  'Forest Green / White': ['#1F3A2B', '#FFFFFF'],
 };
 
 const c = (...names: string[]): ProductColor[] =>
-  names.map((name) => ({ name, hex: HEX[name] ?? '#D8CEBA' }));
+  names.map((name) => {
+    const pair = TWO_TONE_HEX[name];
+    if (pair) {
+      return { name, hex: pair[0], secondaryHex: pair[1] };
+    }
+    return { name, hex: HEX[name] ?? '#D8CEBA' };
+  });
 
 const STANDARD_TEE_COLORS = c(
   'Athletic Heather',
@@ -1351,20 +1378,19 @@ export const PRODUCTS: Product[] = [
     giftGroups: ['the-plant-manager', 'for-anybody'],
     description: 'Headwear with the small green leaf. Clean, classic, and ready every day.',
     seoDescription:
-      'Plant Based Trucker Cap by Budderfly Collection. Clean everyday cap in eight colors, made to order on Etsy. An easy gardener gift. Take a look.',
+      'Plant Based Trucker Cap by Budderfly Collection. Clean everyday cap in seven colors, made to order on Etsy. An easy gardener gift. Take a look.',
     fabricSpec: 'See Etsy listing for exact front panel and mesh specs',
-    materialNote: 'Offered in Black, Green, Pink, Blue, Dark Green, Dark Navy, Royal, and Red. One size.',
-    colors: c('Black', 'Green', 'Pink', 'Blue', 'Dark Green', 'Dark Navy', 'Royal', 'Red'),
+    materialNote: 'Offered in Black, Green, Pink, Dark Green, Dark Navy, Royal, and Red / Blue. One size.',
+    colors: c('Black', 'Green', 'Pink', 'Dark Green', 'Dark Navy', 'Royal', 'Red / Blue'),
     images: [ ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/104275/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Dark Green — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
       'Black': ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/84650/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Black — exact Budderfly Collection design as sold on Etsy'),
       'Green': ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/84651/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Green — exact Budderfly Collection design as sold on Etsy'),
       'Pink': ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/84652/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Pink — exact Budderfly Collection design as sold on Etsy'),
-      'Blue': ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/84653/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Blue — exact Budderfly Collection design as sold on Etsy'),
       'Dark Green': ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/104275/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Dark Green — exact Budderfly Collection design as sold on Etsy'),
       'Dark Navy': ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/104276/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Dark Navy — exact Budderfly Collection design as sold on Etsy'),
       'Royal': ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/104277/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Royal — exact Budderfly Collection design as sold on Etsy'),
-      'Red': ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/84653/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Red — exact Budderfly Collection design as sold on Etsy'),
+      'Red / Blue': ext('https://images.printify.com/mockup/6addc0c7961864b80104aa60/84653/110578/plant-based-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Based Trucker Cap in Red / Blue — exact Budderfly Collection design as sold on Etsy'),
     },
     complementaryIds: ['plant-based-tee', 'support-your-local-farmers-tee'],
   }),
@@ -1384,20 +1410,19 @@ export const PRODUCTS: Product[] = [
     giftGroups: ['the-plant-manager', 'for-anybody'],
     description: 'Headwear with the small green leaf. Clean, classic, and ready every day.',
     seoDescription:
-      'Plant Manager Trucker Cap by Budderfly Collection. Classic trucker hat in eight colors, made to order on Etsy. A great plant lover gift. Take a look.',
+      'Plant Manager Trucker Cap by Budderfly Collection. Classic trucker hat in seven colors, made to order on Etsy. A great plant lover gift. Take a look.',
     fabricSpec: 'See Etsy listing for exact front panel and mesh specs',
-    materialNote: 'Offered in Black, Green, Pink, Blue, Dark Green, Dark Navy, Royal, and Red. One size.',
-    colors: c('Black', 'Green', 'Pink', 'Blue', 'Dark Green', 'Dark Navy', 'Royal', 'Red'),
+    materialNote: 'Offered in Black, Green, Pink, Dark Green, Dark Navy, Royal, and Red / Blue. One size.',
+    colors: c('Black', 'Green', 'Pink', 'Dark Green', 'Dark Navy', 'Royal', 'Red / Blue'),
     images: [ ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/104275/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Dark Green — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
       'Black': ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/84650/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Black — exact Budderfly Collection design as sold on Etsy'),
       'Green': ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/84651/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Green — exact Budderfly Collection design as sold on Etsy'),
       'Pink': ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/84652/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Pink — exact Budderfly Collection design as sold on Etsy'),
-      'Blue': ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/84653/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Blue — exact Budderfly Collection design as sold on Etsy'),
       'Dark Green': ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/104275/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Dark Green — exact Budderfly Collection design as sold on Etsy'),
       'Dark Navy': ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/104276/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Dark Navy — exact Budderfly Collection design as sold on Etsy'),
       'Royal': ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/104277/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Royal — exact Budderfly Collection design as sold on Etsy'),
-      'Red': ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/84653/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Red — exact Budderfly Collection design as sold on Etsy'),
+      'Red / Blue': ext('https://images.printify.com/mockup/6af0b4355a7173e14f0abb60/84653/110578/plant-manager-trucker-cap-organic-cannabis-hat-botanical-mesh-snapback-sustainable-streetwear-headwear.jpg?camera_label=front', 'Plant Manager Trucker Cap in Red / Blue — exact Budderfly Collection design as sold on Etsy'),
     },
     complementaryIds: ['plant-manager-tee', 'organic-cotton-apron'],
   }),
@@ -1755,19 +1780,18 @@ export const PRODUCTS: Product[] = [
     tag: 'Embroidered',
     sizes: ['61" × 8"'],
     fitLabel: '61″ × 8″ scarf',
-    fitNote: 'Forest Green or White.',
+    fitNote: 'Forest Green / White striped knit scarf.',
     giftGroups: ['the-collector', 'the-host', 'for-anybody'],
     description:
       'A scarf with the full green leaf, nothing cut off. Warm, simple, and easy to wear.',
     seoDescription:
-      'Embroidered Leaf Scarf (61x8) by Budderfly Collection. Stitched full green leaf in Forest Green or White, made to order on Etsy. Take a look.',
+      'Embroidered Leaf Scarf (61x8) by Budderfly Collection. Stitched full green leaf in Forest Green / White, made to order on Etsy. Take a look.',
     fabricSpec: 'Embroidered scarf, 61″ × 8″; see Etsy listing for fiber blend',
-    materialNote: 'Embroidered full green leaf. Offered in Forest Green and White.',
-    colors: c('Forest Green', 'White'),
-    images: [ ext('https://images.printify.com/mockup/6b297039aa57696160005d7e/244696/124244/embroidered-leaf-scarf-heritage-prep-knit-scarf-quiet-luxury-winter-scarf-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Scarf in Forest Green/ White — exact Budderfly Collection design as sold on Etsy')],
+    materialNote: 'Embroidered full green leaf. Offered in Forest Green / White.',
+    colors: c('Forest Green / White'),
+    images: [ ext('https://images.printify.com/mockup/6b297039aa57696160005d7e/244696/124244/embroidered-leaf-scarf-heritage-prep-knit-scarf-quiet-luxury-winter-scarf-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Scarf in Forest Green / White — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
-      'Forest Green': ext('https://images.printify.com/mockup/6b297039aa57696160005d7e/244696/124244/embroidered-leaf-scarf-heritage-prep-knit-scarf-quiet-luxury-winter-scarf-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Scarf in Forest Green — exact Budderfly Collection design as sold on Etsy'),
-      'White': ext('https://images.printify.com/mockup/6b297039aa57696160005d7e/244696/124244/embroidered-leaf-scarf-heritage-prep-knit-scarf-quiet-luxury-winter-scarf-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Scarf in White — exact Budderfly Collection design as sold on Etsy'),
+      'Forest Green / White': ext('https://images.printify.com/mockup/6b297039aa57696160005d7e/244696/124244/embroidered-leaf-scarf-heritage-prep-knit-scarf-quiet-luxury-winter-scarf-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Scarf in Forest Green / White — exact Budderfly Collection design as sold on Etsy'),
     },
     complementaryIds: ['classic-cuffed-beanie', 'embroidered-leaf-socks'],
   }),
@@ -1898,7 +1922,10 @@ export const PRODUCTS: Product[] = [
     fabricSpec: 'Printed scarf, 27″ × 71″ (not embroidered)',
     materialNote: 'Printed pattern — NOT embroidered. Size: 27″ × 71″.',
     colors: c('Mustard Gold'),
-    images: [ ext('https://images.printify.com/mockup/6b297027c5a7945a4d01b482/100848/93994/leaf-monogram-scarf-mustard-gold-botanical-repeat-scarf-quiet-luxury-wrap-botanical-gift.jpg?camera_label=flat', 'Leaf Monogram Scarf in 27" × 71 in — exact Budderfly Collection design as sold on Etsy')],
+    images: [
+      v2('gold_scarf_blazer_tie_1798380161613.jpg', 'Leaf Monogram Scarf in Mustard Gold styled like a tie with a crisp white shirt and navy wool blazer in a wood-paneled study', 'center 15%'),
+      ext('https://images.printify.com/mockup/6b297027c5a7945a4d01b482/100848/93994/leaf-monogram-scarf-mustard-gold-botanical-repeat-scarf-quiet-luxury-wrap-botanical-gift.jpg?camera_label=flat', 'Leaf Monogram Scarf in 27" × 71 in — exact Budderfly Collection design as sold on Etsy'),
+    ],
     complementaryIds: ['embroidered-leaf-scarf', 'classic-cuffed-beanie'],
   }),
   p({
@@ -1974,6 +2001,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Printed pattern — NOT woven, NOT embroidered. One size. Dry clean only.',
     colors: c('Cream'),
     images: [
+      v2('tie_cream_rl_1798380160232.jpg', 'Leaf Monogram Tie — Cream worn by a Latina woman in a forest green wool blazer and white button-down shirt in a wood-paneled estate library', 'center 15%'),
       ext('https://images.printify.com/mockup/6b2aff8bcc5638be84053b18/63353/99323/leaf-monogram-tie-mens-necktie-green-leaf-on-cream-all-over-print-heritage-prep.jpg?camera_label=person-front', 'Leaf Monogram Tie — Cream worn — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2aff8bcc5638be84053b18/63353/99207/leaf-monogram-tie-mens-necktie-green-leaf-on-cream-all-over-print-heritage-prep.jpg?camera_label=front', 'Leaf Monogram Tie — Cream front — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2aff8bcc5638be84053b18/63353/99322/leaf-monogram-tie-mens-necktie-green-leaf-on-cream-all-over-print-heritage-prep.jpg?camera_label=context', 'Leaf Monogram Tie — Cream styled — exact Budderfly Collection design as sold on Etsy'),
@@ -2003,6 +2031,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Printed pattern — NOT woven, NOT embroidered. One size. Dry clean only.',
     colors: c('Forest Green'),
     images: [
+      v2('tie_gold_on_forest_rl_1798380159980.jpg', 'Leaf Monogram Tie — Gold on Forest worn by a Black man in a navy wool blazer and white oxford shirt in a mahogany library', 'center 15%'),
       ext('https://images.printify.com/mockup/6b2aff8d01ae9f783d0fd7c4/63353/99323/leaf-monogram-tie-mens-necktie-gold-leaf-on-forest-green-all-over-print-prep-tie.jpg?camera_label=person-front', 'Leaf Monogram Tie — Gold on Forest worn — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2aff8d01ae9f783d0fd7c4/63353/99207/leaf-monogram-tie-mens-necktie-gold-leaf-on-forest-green-all-over-print-prep-tie.jpg?camera_label=front', 'Leaf Monogram Tie — Gold on Forest front — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2aff8d01ae9f783d0fd7c4/63353/99322/leaf-monogram-tie-mens-necktie-gold-leaf-on-forest-green-all-over-print-prep-tie.jpg?camera_label=context', 'Leaf Monogram Tie — Gold on Forest styled — exact Budderfly Collection design as sold on Etsy'),
@@ -2032,6 +2061,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Printed pattern — NOT woven, NOT embroidered. One size. Dry clean only.',
     colors: c('Antique Gold'),
     images: [
+      v2('tie_antique_gold_rl_1798380162768.jpg', 'Leaf Monogram Tie — Antique Gold worn by an Indian man in a navy herringbone blazer and white dress shirt in a wood-paneled study', 'center 15%'),
       ext('https://images.printify.com/mockup/6b2b0360798393d11e0a6a0c/63353/99323/leaf-monogram-tie-antique-gold-mens-necktie-green-leaf-all-over-print-heritage-prep.jpg?camera_label=person-front', 'Leaf Monogram Tie — Antique Gold worn — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2b0360798393d11e0a6a0c/63353/99207/leaf-monogram-tie-antique-gold-mens-necktie-green-leaf-all-over-print-heritage-prep.jpg?camera_label=front', 'Leaf Monogram Tie — Antique Gold front — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2b0360798393d11e0a6a0c/63353/99322/leaf-monogram-tie-antique-gold-mens-necktie-green-leaf-all-over-print-heritage-prep.jpg?camera_label=context', 'Leaf Monogram Tie — Antique Gold styled — exact Budderfly Collection design as sold on Etsy'),

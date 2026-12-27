@@ -35,6 +35,7 @@ export interface ProductMedia {
 export interface ProductColor {
   name: string;
   hex: string;
+  secondaryHex?: string;
 }
 
 export interface Product {

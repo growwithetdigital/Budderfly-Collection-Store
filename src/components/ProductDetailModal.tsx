@@ -190,7 +190,11 @@ export function ProductDetailModal({
                             ? 'border-[#14281D] ring-1 ring-[#14281D] ring-offset-2 ring-offset-[#FAF8F4]'
                             : 'border-[#141414]/25 hover:border-[#141414]'
                         }`}
-                        style={{ backgroundColor: color.hex }}
+                        style={{
+                          background: color.secondaryHex
+                            ? `linear-gradient(135deg, ${color.hex} 50%, ${color.secondaryHex} 50%)`
+                            : color.hex,
+                        }}
                       />
                     ))}
                   </div>
