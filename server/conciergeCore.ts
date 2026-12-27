@@ -42,7 +42,7 @@ function buildCatalogDigest(): string {
     const colors = p.colors.map((c) => c.name).join(', ');
     const sizes = p.sizes.join(', ');
     return [
-      `- ID: ${p.id} | SKU: ${p.sku} | Name: ${p.name} | Price: ${formatProductPrice(p)} USD`,
+      `- ID: ${p.id} | SKU: ${p.sku} | Name: ${p.name} | Price: ${p.comingSoon ? 'Coming Soon (Elephant Shop preview)' : `${formatProductPrice(p)} USD`}`,
       `  Category: ${p.category} (${p.categoryLabel}) | Organic: ${p.isOrganic ? 'Yes' : 'No'}`,
       `  Colors: ${colors} | Sizes: ${sizes}`,
       `  Material: ${p.fabricSpec} | Note: ${p.materialNote}`,
@@ -79,10 +79,10 @@ ${organicPillars}
 Pages & Navigation:
 - Home: campaign lookbook, full-bleed category cards (Tees, Hoodies & Fleece, Polo & Staples, Headwear, Accessories, Budderfly at Home), Elephant Shop & Chronicles, Sanctuary wildlife series, and Gift Guide shortcut. No prices appear on the home page.
 - Collection: 7 categories — Tees (tees), Hoodies & Fleece (hoodies-fleece), Polo & Staples (polo-staples), Jackets & Layers (jackets-layers), Headwear (headwear), Budderfly at Home (home), and Accessories (accessories), plus Sanctuary (sanctuary) and Elephant Shop (elephant-shop).
-- Gift Guide: Under $50, Under $100, The Estate (Over $100), shop-by-person, and paired sets.
+- Gift Guide: 10 curated gifts — 2 home goods, 2 accessories, 2 headwear, 2 tees, and 2 hoodies & fleece.
 - FAQ: plain answers on shipping, made-to-order timing, sizing, materials, and Etsy checkout.
 - Size Chart & Fit Guide: Tees/Polos/Layers, Hoodies/Fleece, and Headwear/Care tabs with in/cm toggle.
-- Elephant World: short film and lore for the unnamed plush elephant mascot.
+- Elephant World: interactive slideshow of the unnamed mascot elephant in different settings wearing Budderfly merch, plus lore and Coming Soon previews in The Elephant Shop.
 - Newsletter: "The Collector's Dispatch" (every two weeks, no spam, no discount codes).
 - Social: ${STORE_CONFIG.brand.socialHandle}.
 

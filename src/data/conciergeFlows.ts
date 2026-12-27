@@ -357,7 +357,7 @@ export function resolveFlowResult(
           ? ['home', 'accessories']
           : [style as ProductCategory];
 
-    const pool = PRODUCTS.filter((p) => styleCategories.includes(p.category));
+    const pool = PRODUCTS.filter((p) => !p.comingSoon && styleCategories.includes(p.category));
     const scored = pool
       .map((product) => {
         let score = 0;
@@ -427,7 +427,7 @@ export function resolveFlowResult(
     const budget = answers.budget || 'any';
     const vibe = answers.vibe || 'any';
 
-    const scored = PRODUCTS.map((product) => {
+    const scored = PRODUCTS.filter((product) => !product.comingSoon).map((product) => {
       let score = 0;
       if (product.giftGroups?.includes(recipient)) score += 4;
       if (budget === 'under-50' && product.price < 50) score += 3.5;
@@ -714,7 +714,7 @@ export function matchPrestoredPrompt(rawInput: string): ConciergeReplyPayload {
     };
   }
   if (/(hoodie|fleece|sweatshirt|pullover|jogger)/.test(q)) {
-    const items = PRODUCTS.filter((p) => p.category === 'hoodies-fleece').slice(0, 3);
+    const items = PRODUCTS.filter((p) => !p.comingSoon && p.category === 'hoodies-fleece').slice(0, 3);
     return {
       text: 'Our Hoodies & Fleece collection runs $65–$90. For surreal wildlife artwork, check the Sanctuary Series elephant hoodie (Black & Heather Grey, XS–3XL).',
       products: items,

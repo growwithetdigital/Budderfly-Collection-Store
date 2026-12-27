@@ -1,4 +1,4 @@
-import { ArrowRight, Pause, Play, X } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { ELEPHANT_MASCOT_WORLD, FOUNDER_PROFILE } from '../data/catalog';
@@ -52,7 +52,7 @@ export function ElephantWorldModal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-0 backdrop-blur-xs sm:p-5"
       role="dialog"
       aria-modal="true"
-      aria-label="The Budderfly Elephant Chronicles Short Film & Studio Journal"
+      aria-label="The Budderfly Elephant Chronicles Slideshow & Studio Journal"
       onClick={onClose}
     >
       <motion.div
@@ -122,28 +122,50 @@ export function ElephantWorldModal({
               </span>
             </div>
 
-            {/* Scene Controls Top-Left */}
-            <div className="absolute top-4 left-4 flex items-center gap-2.5 sm:top-6 sm:left-8">
+            {/* Slideshow Controls Top-Left */}
+            <div className="absolute top-4 left-4 flex items-center gap-2 sm:top-6 sm:left-8">
               <button
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
-                aria-label={isPlaying ? 'Pause short film' : 'Play short film'}
-                className="inline-flex items-center gap-2 border border-white/30 bg-black/55 px-3.5 py-2 text-[10px] font-medium tracking-[0.16em] text-white uppercase backdrop-blur-xs transition-colors hover:border-white"
+                aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
+                className="inline-flex cursor-pointer items-center gap-2 border border-white/30 bg-black/55 px-3.5 py-2 text-[10px] font-medium tracking-[0.16em] text-white uppercase backdrop-blur-xs transition-colors hover:border-white"
               >
                 {isPlaying ? (
                   <>
                     <Pause className="h-3 w-3" aria-hidden="true" />
-                    <span>Pause Film</span>
+                    <span>Pause</span>
                   </>
                 ) : (
                   <>
                     <Play className="h-3 w-3" aria-hidden="true" />
-                    <span>Play Film</span>
+                    <span>Auto-Play</span>
                   </>
                 )}
               </button>
-              <span className="text-[10px] tracking-[0.16em] text-white/75 uppercase tabular-nums">
-                Scene 0{sceneIndex + 1} / 0{scenes.length}
+              <button
+                type="button"
+                onClick={() => {
+                  setSceneIndex((prev) => (prev - 1 + scenes.length) % scenes.length);
+                  setIsPlaying(false);
+                }}
+                aria-label="Previous slide"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/30 bg-black/55 text-white backdrop-blur-xs transition-colors hover:border-white"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSceneIndex((prev) => (prev + 1) % scenes.length);
+                  setIsPlaying(false);
+                }}
+                aria-label="Next slide"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/30 bg-black/55 text-white backdrop-blur-xs transition-colors hover:border-white"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <span className="ml-1 text-[10px] tracking-[0.16em] text-white/80 uppercase tabular-nums">
+                {String(sceneIndex + 1).padStart(2, '0')} / {String(scenes.length).padStart(2, '0')}
               </span>
             </div>
 
@@ -169,9 +191,9 @@ export function ElephantWorldModal({
                       onClose();
                       onOpenProductById(activeScene.productId);
                     }}
-                    className="inline-flex min-h-[40px] items-center gap-2 border border-white bg-white px-5 py-2 text-[10px] font-semibold tracking-[0.16em] text-[#102017] uppercase transition-colors hover:bg-[#EFECE5]"
+                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 border border-white bg-white px-5 py-2 text-[10px] font-semibold tracking-[0.16em] text-[#102017] uppercase transition-colors hover:bg-[#EFECE5]"
                   >
-                    <span>Shop Scene Look</span>
+                    <span>{'ctaLabel' in activeScene && activeScene.ctaLabel ? activeScene.ctaLabel : 'Shop This Look'}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                   <button
@@ -180,15 +202,15 @@ export function ElephantWorldModal({
                       onClose();
                       onOpenElephantShop();
                     }}
-                    className="border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.16em] text-white uppercase hover:opacity-75"
+                    className="cursor-pointer border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.16em] text-white uppercase hover:opacity-75"
                   >
-                    Shop Elephant Tee
+                    Open Elephant Shop
                   </button>
                 </div>
               </div>
 
-              {/* Scene Selector Strip */}
-              <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {/* Slideshow Selector Strip */}
+              <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
                 {scenes.map((scene, idx) => {
                   const active = idx === sceneIndex;
                   return (
@@ -199,13 +221,13 @@ export function ElephantWorldModal({
                         setSceneIndex(idx);
                         setIsPlaying(false);
                       }}
-                      className={`border-t-2 pt-2 text-left transition-colors ${
+                      className={`cursor-pointer border-t-2 pt-2 text-left transition-colors ${
                         active
                           ? 'border-[#C5A567] text-white'
-                          : 'border-white/20 text-white/55 hover:border-white/50 hover:text-white/85'
+                          : 'border-white/25 text-white/60 hover:border-white/60 hover:text-white/90'
                       }`}
                     >
-                      <span className="block truncate text-[10px] font-medium tracking-[0.14em] uppercase">
+                      <span className="block truncate text-[10px] font-medium tracking-[0.12em] uppercase">
                         0{idx + 1}. {scene.title}
                       </span>
                     </button>

@@ -53,6 +53,8 @@ export interface Product {
   tag?: string;
   isInauguralCore?: boolean;
   isOrganic?: boolean;
+  comingSoon?: boolean;
+  isElephantShop?: boolean;
   description: string;
   seoDescription: string;
   fabricSpec: string;

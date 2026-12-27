@@ -54,7 +54,7 @@ export function ProductDetailModal({
   const activeColor = product.colors[selectedColorIndex] ?? product.colors[0] ?? null;
   const activeImage = colorFlat ?? (product.images[activeImageIndex] || product.images[0]);
   const productEtsyUrl = getProductEtsyUrl(product);
-  const priceLabel = formatProductPrice(product);
+  const priceLabel = product.comingSoon ? 'Coming Soon' : formatProductPrice(product);
   const complementary = getComplementaryProducts(product.complementaryIds, [product.id], 3);
 
   return (
@@ -248,24 +248,31 @@ export function ProductDetailModal({
                 <p className="mt-2 text-xs text-[#555]">{product.fitNote}</p>
               </div>
 
-              {/* Buy on Etsy */}
+              {/* Buy on Etsy or Coming Soon */}
               <div className="mt-7">
-                <div className="flex gap-3">
-                  <a
-                    href={productEtsyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEtsyClick(product.slug, product.price)}
-                    className="flex min-h-[50px] flex-1 items-center justify-center gap-2.5 border border-[#C5A567] bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-white uppercase shadow-sm transition-all hover:border-[#E9D19C] hover:bg-[#1B3527] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
-                  >
-                    <span>Buy on Etsy — {priceLabel}</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#E9D19C]" aria-hidden="true" />
-                  </a>
-
-                </div>
+                {product.comingSoon ? (
+                  <div className="flex min-h-[50px] items-center justify-center border border-[#C5A567] bg-[#102017]/95 px-6 py-3 text-center text-xs font-semibold tracking-[0.16em] text-[#E9D19C] uppercase">
+                    Coming Soon · Elephant Shop Preview
+                  </div>
+                ) : (
+                  <div className="flex gap-3">
+                    <a
+                      href={productEtsyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEtsyClick(product.slug, product.price)}
+                      className="flex min-h-[50px] flex-1 items-center justify-center gap-2.5 border border-[#C5A567] bg-[#102017] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-white uppercase shadow-sm transition-all hover:border-[#E9D19C] hover:bg-[#1B3527] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102017]"
+                    >
+                      <span>Buy on Etsy — {priceLabel}</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-[#E9D19C]" aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
 
                 <p className="mt-2.5 text-[11px] leading-relaxed text-[#141414]/70">
-                  {SITE_CONFIG.shippingSummary}
+                  {product.comingSoon
+                    ? 'This mockup previews an upcoming Elephant Shop release. Subscribe to the newsletter for drop-day updates.'
+                    : SITE_CONFIG.shippingSummary}
                 </p>
               </div>
 
@@ -332,18 +339,28 @@ export function ProductDetailModal({
                       {comp.name}
                     </button>
                     <p className="mt-0.5 text-xs font-medium text-[#141414] tabular-nums">
-                      {formatProductPrice(comp)}
+                      {comp.comingSoon ? 'Coming Soon' : formatProductPrice(comp)}
                     </p>
-                    <a
-                      href={compEtsyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackEtsyClick(comp.slug, comp.price)}
-                      className="mt-2.5 inline-flex min-h-[34px] items-center gap-1.5 border border-[#C5A567]/75 bg-[#102017] px-3 py-1 text-[10px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[#1B3527]"
-                    >
-                      <span>Buy on Etsy</span>
-                      <ExternalLink className="h-2.5 w-2.5 text-[#E9D19C]" aria-hidden="true" />
-                    </a>
+                    {comp.comingSoon ? (
+                      <button
+                        type="button"
+                        onClick={() => onSelectProduct(comp)}
+                        className="mt-2.5 inline-flex min-h-[34px] items-center border border-[#C5A567]/75 bg-[#102017]/90 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] text-[#E9D19C] uppercase transition-colors hover:bg-[#1B3527] cursor-pointer"
+                      >
+                        Preview
+                      </button>
+                    ) : (
+                      <a
+                        href={compEtsyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEtsyClick(comp.slug, comp.price)}
+                        className="mt-2.5 inline-flex min-h-[34px] items-center gap-1.5 border border-[#C5A567]/75 bg-[#102017] px-3 py-1 text-[10px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+                      >
+                        <span>Buy on Etsy</span>
+                        <ExternalLink className="h-2.5 w-2.5 text-[#E9D19C]" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               );

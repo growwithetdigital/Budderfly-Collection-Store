@@ -99,7 +99,7 @@ export function MascotElephantSection({
             <button
               type="button"
               onClick={onOpenElephantWorld}
-              aria-label="Watch The Budderfly Elephant Chronicles film and read journal"
+              aria-label="Open The Budderfly Elephant Chronicles slideshow and journal"
               className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <ResilientImage
@@ -145,7 +145,7 @@ export function MascotElephantSection({
                 onClick={onOpenElephantWorld}
                 className="min-h-[32px] border-b border-white pb-0.5 text-[10px] font-medium tracking-[0.18em] text-white uppercase transition-opacity hover:opacity-75"
               >
-                Watch The Film &amp; Read Journal
+                View Slideshow &amp; Read Journal
               </button>
             </div>
           </div>

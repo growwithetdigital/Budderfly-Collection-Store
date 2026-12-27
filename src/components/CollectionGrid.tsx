@@ -58,14 +58,15 @@ export function CollectionGrid({
     const list = products.filter((item) => {
       const matchesCat =
         activeCategory === 'all'
-          ? true
+          ? !item.comingSoon
           : activeCategory === 'sanctuary'
-            ? item.category === 'sanctuary'
+            ? item.category === 'sanctuary' && !item.comingSoon
             : activeCategory === 'elephant-shop'
-              ? ELEPHANT_SHOP_IDS.has(item.id)
+              ? ELEPHANT_SHOP_IDS.has(item.id) || Boolean(item.isElephantShop)
               : activeCategory === 'polo-staples'
-                ? item.category === 'polo-staples' || EMBROIDERED_APPAREL_IDS.has(item.id)
-                : item.category === activeCategory;
+                ? !item.comingSoon &&
+                  (item.category === 'polo-staples' || EMBROIDERED_APPAREL_IDS.has(item.id))
+                : item.category === activeCategory && !item.comingSoon;
       const matchesQuery =
         !query ||
         item.name.toLowerCase().includes(query) ||
@@ -224,7 +225,7 @@ export function CollectionGrid({
             {filteredProducts.map((product, index) => {
               const primaryImage = product.images[0];
               const etsyUrl = getProductEtsyUrl(product);
-              const priceLabel = formatProductPrice(product);
+              const priceLabel = product.comingSoon ? 'Coming Soon' : formatProductPrice(product);
 
               return (
                 <motion.article
@@ -261,24 +262,36 @@ export function CollectionGrid({
                         </button>
 
 
+                        {product.comingSoon && (
+                          <div className="pointer-events-none absolute top-3 left-3 border border-[#C5A567]/60 bg-[#102017]/92 px-3 py-1 text-[9px] font-semibold tracking-[0.2em] text-[#E9D19C] uppercase backdrop-blur-xs">
+                            Coming Soon
+                          </div>
+                        )}
+
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 grid-cols-2 divide-x divide-black/10 border-t border-black/10 bg-white/95 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 lg:grid">
                           <button
                             type="button"
                             onClick={() => onSelectProduct(product)}
                             className="min-h-[44px] px-3 py-2 text-[10px] font-medium tracking-[0.14em] text-[#141414] uppercase transition-colors hover:bg-[#F5F4F0] cursor-pointer"
                           >
-                            Details
+                            {product.comingSoon ? 'Preview' : 'Details'}
                           </button>
-                          <a
-                            href={etsyUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => trackEtsyClick(product.slug, product.price)}
-                            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 bg-[#102017] px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527]"
-                          >
-                            <span>Buy on Etsy</span>
-                            <ExternalLink className="h-3 w-3 text-[#E9D19C]" aria-hidden="true" />
-                          </a>
+                          {product.comingSoon ? (
+                            <span className="inline-flex min-h-[44px] items-center justify-center bg-[#102017]/90 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-[#E9D19C] uppercase">
+                              Coming Soon
+                            </span>
+                          ) : (
+                            <a
+                              href={etsyUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => trackEtsyClick(product.slug, product.price)}
+                              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 bg-[#102017] px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#1B3527]"
+                            >
+                              <span>Buy on Etsy</span>
+                              <ExternalLink className="h-3 w-3 text-[#E9D19C]" aria-hidden="true" />
+                            </a>
+                          )}
                         </div>
                       </div>
                     </MotionCard3D>
@@ -342,18 +355,24 @@ export function CollectionGrid({
                         onClick={() => onSelectProduct(product)}
                         className="min-h-[36px] border-b border-[#141414]/35 pb-0.5 text-[10px] font-medium tracking-[0.14em] text-[#141414] uppercase transition-colors hover:border-[#141414] cursor-pointer"
                       >
-                        Details
+                        {product.comingSoon ? 'Preview' : 'Details'}
                       </button>
-                      <a
-                        href={etsyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => trackEtsyClick(product.slug, product.price)}
-                        className="inline-flex min-h-[36px] items-center gap-1 border-b border-[#C5A567] pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:text-[#9A7B3E]"
-                      >
-                        <span>Buy on Etsy</span>
-                        <ExternalLink className="h-2.5 w-2.5 text-[#9A7B3E]" aria-hidden="true" />
-                      </a>
+                      {product.comingSoon ? (
+                        <span className="inline-flex min-h-[36px] items-center border-b border-[#C5A567]/60 pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#9A7B3E] uppercase">
+                          Coming Soon
+                        </span>
+                      ) : (
+                        <a
+                          href={etsyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => trackEtsyClick(product.slug, product.price)}
+                          className="inline-flex min-h-[36px] items-center gap-1 border-b border-[#C5A567] pb-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#102017] uppercase transition-colors hover:text-[#9A7B3E]"
+                        >
+                          <span>Buy on Etsy</span>
+                          <ExternalLink className="h-2.5 w-2.5 text-[#9A7B3E]" aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.article>
