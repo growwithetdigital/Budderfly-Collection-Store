@@ -1484,7 +1484,7 @@ export const PRODUCTS: Product[] = [
     fabricSpec: 'Wrapped square canvas print, 24\u2033 \u00d7 24\u2033, 0.75\u2033 depth',
     materialNote: 'Made to order. Ready to hang.',
     colors: c('Custom'),
-    images: [jpg('home-painter-canvas-room.jpg', 'The Painter Canvas Wall Art 24x24 — the Van Gogh-style portrait canvas hanging above a cognac leather sofa in a warm living room'), ext('https://images.printify.com/mockup/6b2ae0e24df75fab58028207/82239/53166/the-painter-canvas-wall-art-24x24-starry-night-portrait-cannabis-leaf-painting-stretched-canvas-ai-inspired-art.jpg?camera_label=front', 'The Painter Canvas Wall Art 24x24 in 24\u2033 x 24\u2033 / 0.75 in \u2014 exact Budderfly Collection design as sold on Etsy'), ext('https://images.printify.com/mockup/6b2ae0e24df75fab58028207/82239/108143/the-painter-canvas-wall-art-24x24-starry-night-portrait-cannabis-leaf-painting-stretched-canvas-ai-inspired-art.jpg?camera_label=context-1', 'The Painter Canvas Wall Art 24x24 hanging on a wall \u2014 exact Budderfly Collection design as sold on Etsy')],
+    images: [v2('painter_canvas_24x24_scaled_1798384045893.jpg', 'The Painter Canvas Wall Art 24x24 — accurately scaled 24×24 portrait canvas hanging above a cognac leather sofa in a warm living room', 'center 35%'), ext('https://images.printify.com/mockup/6b2ae0e24df75fab58028207/82239/53166/the-painter-canvas-wall-art-24x24-starry-night-portrait-cannabis-leaf-painting-stretched-canvas-ai-inspired-art.jpg?camera_label=front', 'The Painter Canvas Wall Art 24x24 in 24\u2033 x 24\u2033 / 0.75 in \u2014 exact Budderfly Collection design as sold on Etsy'), ext('https://images.printify.com/mockup/6b2ae0e24df75fab58028207/82239/108143/the-painter-canvas-wall-art-24x24-starry-night-portrait-cannabis-leaf-painting-stretched-canvas-ai-inspired-art.jpg?camera_label=context-1', 'The Painter Canvas Wall Art 24x24 hanging on a wall \u2014 exact Budderfly Collection design as sold on Etsy')],
     complementaryIds: ['oakmoss-and-amber-candle'],
   }),
   p({
@@ -1508,7 +1508,7 @@ export const PRODUCTS: Product[] = [
     fabricSpec: 'Wrapped square canvas print, 24\u2033 \u00d7 24\u2033, 0.75\u2033 depth',
     materialNote: 'Made to order. Ready to hang.',
     colors: c('Custom'),
-    images: [jpg('home-starry-night-canvas-room.jpg', 'Starry Night Botanical Canvas Wall Art 24x24 — the starry-night cannabis canvas hanging in a forest-green reading corner'), ext('https://images.printify.com/mockup/6b2ae05c7e9d6258f70ee7cc/82239/53166/starry-night-botanical-canvas-wall-art-24x24-cannabis-plant-painting-stretched-canvas-ai-inspired-art-home-gift.jpg?camera_label=front',
+    images: [v2('starry_night_canvas_24x24_scaled_1798384047120.jpg', 'Starry Night Botanical Canvas Wall Art 24x24 — accurately scaled 24×24 canvas hanging in a forest-green reading corner above an ivory armchair', 'center 35%'), ext('https://images.printify.com/mockup/6b2ae05c7e9d6258f70ee7cc/82239/53166/starry-night-botanical-canvas-wall-art-24x24-cannabis-plant-painting-stretched-canvas-ai-inspired-art-home-gift.jpg?camera_label=front',
  'Starry Night Canvas Wall Art 24x24 in 24\u2033 x 24\u2033 / 0.75 in \u2014 exact Budderfly Collection design as sold on Etsy'), ext('https://images.printify.com/mockup/6b2ae05c7e9d6258f70ee7cc/82239/108143/starry-night-botanical-canvas-wall-art-24x24-cannabis-plant-painting-stretched-canvas-ai-inspired-art-home-gift.jpg?camera_label=context-1',
  'Starry Night Canvas Wall Art 24x24 hanging on a wall \u2014 exact Budderfly Collection design as sold on Etsy')],
     complementaryIds: ['the-painter-canvas-wall-art-24x24'],
@@ -1702,7 +1702,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Printed leaf (not embroidered). Offered in White and Navy. One size: 11″ × 18″. Part of the Budderfly towel set.',
     colors: c('White', 'Navy'),
     images: [
-      jpg('home-hand-towel.jpg', 'Hand Towel — professional campaign mockup'),
+      v2('hand_towel_logo_matched_1798384048831.jpg', 'Hand Towel in White with green leaf logo placed cleanly above the woven hem band to match the bath sheet towel', 'center 35%'),
       ext('https://images.printify.com/mockup/6b2ae562bfc9ab52b30b538e/250889/168454/hand-towel-cotton-terry-fingertip-towel-11x18-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Hand Towel in White — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2ae562bfc9ab52b30b538e/250887/168454/hand-towel-cotton-terry-fingertip-towel-11x18-single-botanical-leaf-quiet-luxury-bathroom.jpg?camera_label=bottom-center', 'Hand Towel in Navy — exact Budderfly Collection design as sold on Etsy'),
     ],
@@ -1758,7 +1758,7 @@ export const PRODUCTS: Product[] = [
     materialNote: 'Printed leaf (not embroidered). White. The 30″ × 60″ is $55; the 36″ × 72″ is $65 on Etsy.',
     colors: c('White'),
     images: [
-      jpg('home-beach-towel.jpg', 'Beach Towel — professional campaign mockup'),
+      v2('beach_towel_solid_bottom_center_1798384048430.jpg', 'Beach Towel in solid white with no stripes and green leaf logo centered at the bottom edge', 'center 55%'),
       ext('https://images.printify.com/mockup/6b2ae5657ed02a3d170f170b/44444/1013/beach-towel-single-botanical-leaf-corner-quiet-luxury-cotton-back-beach-towel.jpg?camera_label=front', 'Beach Towel in 30″ × 60″ — exact Budderfly Collection design as sold on Etsy'),
       ext('https://images.printify.com/mockup/6b2ae5657ed02a3d170f170b/44445/1014/beach-towel-single-botanical-leaf-corner-quiet-luxury-cotton-back-beach-towel.jpg?camera_label=front', 'Beach Towel in 36″ × 72″ — exact Budderfly Collection design as sold on Etsy'),
     ],
@@ -1976,7 +1976,7 @@ export const PRODUCTS: Product[] = [
     fabricSpec: '100% cotton canvas (not certified organic)',
     materialNote: 'Natural, one size. Leaf crest printed front and back.',
     colors: c('Natural'),
-    images: [jpg('accessories-estate-tote-bag-only.jpg', 'Estate Tote Bag in Natural canvas with green leaf crest — bag-only product mockup')],
+    images: [v2('estate_tote_homegrown_logo_1798384448232.jpg', 'Estate Tote Bag in Natural canvas featuring the Budderfly leaf emblem and homegrown couture wordmark printed cleanly on the bag', 'center 35%')],
     complementaryIds: ['support-your-local-farmers-tee'],
   }),
   p({
