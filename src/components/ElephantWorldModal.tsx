@@ -39,7 +39,7 @@ export function ElephantWorldModal({
     if (!isOpen || !isPlaying || prefersReducedMotion) return;
     const timer = window.setInterval(() => {
       setSceneIndex((prev) => (prev + 1) % scenes.length);
-    }, 5200);
+    }, 9500);
     return () => window.clearInterval(timer);
   }, [isOpen, isPlaying, prefersReducedMotion, scenes.length]);
 
@@ -95,7 +95,7 @@ export function ElephantWorldModal({
                 initial={{ opacity: 0.2, scale: 1.06 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0.2 }}
-                transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                 className="h-full w-full will-change-transform"
               >
                 <img

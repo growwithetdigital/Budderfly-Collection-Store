@@ -209,8 +209,8 @@ export const ELEPHANT_MASCOT_WORLD = {
       title: 'Morning Papers & Good Tailoring',
       narration:
         'A quiet morning with The Chronicle, wearing the navy-and-green plaid jacket paired with our botanical green leaf neckwear.',
-      image: '/src/assets/images/mascot_elephant_shop_1797020286681.jpg',
-      imageSm: '/src/assets/images/mascot_elephant_shop_1797020286681.jpg',
+      image: '/src/assets/images/mascot_elephant_library_plush_1798385585967.jpg',
+      imageSm: '/src/assets/images/mascot_elephant_library_plush_1798385585967.jpg',
       productId: 'leaf-monogram-tie-gold-on-forest',
       ctaLabel: 'Shop Leaf Tie',
     },
@@ -220,8 +220,8 @@ export const ELEPHANT_MASCOT_WORLD = {
       title: 'Mountain Lake Sunset',
       narration:
         'Taking the long way home past the pines at golden hour, dressed in olive tweed, cream button-down, and forest green leaf scarf.',
-      image: '/src/assets/images/mascot_elephant_chronicles_1797020288098.jpg',
-      imageSm: '/src/assets/images/mascot_elephant_chronicles_1797020288098.jpg',
+      image: '/src/assets/images/mascot_elephant_dock_plush_1798385583517.jpg',
+      imageSm: '/src/assets/images/mascot_elephant_dock_plush_1798385583517.jpg',
       productId: 'embroidered-leaf-button-down-shirt',
       ctaLabel: 'Shop Button-Down',
     },
