@@ -125,7 +125,6 @@ export const QUIZ_FLOWS: Record<FlowId, QuizFlowDefinition> = {
           { id: 'sz-xs-m', label: 'XS – M', setKey: 'sizePref', setValue: 'xs-m' },
           { id: 'sz-l-xl', label: 'L – XL', setKey: 'sizePref', setValue: 'l-xl' },
           { id: 'sz-2xl', label: '2XL – 3XL', setKey: 'sizePref', setValue: '2xl-3xl' },
-          { id: 'sz-4xl', label: '4XL – 6XL', setKey: 'sizePref', setValue: '4xl-plus' },
           { id: 'sz-any', label: 'One size / home item', setKey: 'sizePref', setValue: 'any' },
         ],
       },
@@ -301,9 +300,6 @@ function matchesSizePref(product: Product, sizePref: string): boolean {
   if (sizePref === '2xl-3xl') {
     return product.sizes.some((s) => ['2XL', '3XL', 'XXL', 'XXXL'].includes(s.toUpperCase()));
   }
-  if (sizePref === '4xl-plus') {
-    return product.sizes.some((s) => ['4XL', '5XL', '6XL'].includes(s.toUpperCase()));
-  }
   return true;
 }
 
@@ -392,12 +388,7 @@ export function resolveFlowResult(
               ? 'For crisp light tones,'
               : 'For warm standout tones,';
 
-    const sizeNote =
-      sizePref === '4xl-plus'
-        ? ' Note: pieces like the Embroidered Leaf Tee and Script Tee go up to 5XL, and the Duck Cloth Work Jacket goes up to 6XL.'
-        : sizePref === 'any'
-          ? ''
-          : ` ${SITE_CONFIG.betweenSizesNote}`;
+    const sizeNote = sizePref === 'any' ? '' : ` ${SITE_CONFIG.betweenSizesNote}`;
 
     const summaryLines = picks.map(
       (p) => `- ${p.name} — ${describeColorsShort(p)}`
@@ -487,7 +478,7 @@ export function resolveFlowResult(
     > = {
       tees: {
         cut: 'All our tees have a unisex, classic cut. Easy through the shoulders without feeling boxy.',
-        range: 'Most tees run S–3XL. The Embroidered Leaf Tee and Budderfly Script Tee go XS–5XL, the Organic Cotton T-Shirt runs XS–4XL, and the Retro Wave Tee runs S–4XL.',
+        range: 'Tees run up to 3XL (most S–3XL, and select styles like the Embroidered Leaf Tee, Script Tee, and Organic Cotton T-Shirt run XS–3XL).',
         category: 'tees',
         guideTab: 'tops',
         sampleId: 'plant-manager-tee',
@@ -501,14 +492,14 @@ export function resolveFlowResult(
       },
       'polo-qzip': {
         cut: 'Both the Embroidered Leaf Polo and Embroidered Leaf Quarter-Zip Pullover have a men’s-cut, classic fit, worn by anybody.',
-        range: 'The Embroidered Leaf Polo runs S–3XL (7 colors: Black, Navy, Steel Grey, Stone, White, Red, Cool Grey). The Quarter-Zip Pullover runs XS–4XL.',
+        range: 'The Embroidered Leaf Polo runs S–3XL (7 colors: Black, Navy, Steel Grey, Stone, White, Red, Cool Grey). The Quarter-Zip Pullover runs XS–3XL.',
         category: 'polo-staples',
         guideTab: 'tops',
         sampleId: 'embroidered-leaf-polo',
       },
       'jacket-joggers': {
         cut: 'The Embroidered Leaf Duck Cloth Work Jacket is built with sturdy cotton duck cloth (not organic) and a classic workwear silhouette meant to layer over a hoodie. Heavyweight Jogger Pants follow a relaxed fleece cut.',
-        range: 'Embroidered Leaf Duck Cloth Work Jacket runs XS–6XL. Check Etsy directly for exact Heavyweight Jogger Pants sizes and colors.',
+        range: 'Embroidered Leaf Duck Cloth Work Jacket runs XS–3XL. Check Etsy directly for exact Heavyweight Jogger Pants sizes and colors.',
         category: 'jackets-layers',
         guideTab: 'fleece',
         sampleId: 'embroidered-leaf-duck-cloth-work-jacket',
@@ -584,7 +575,7 @@ export function resolveFlowResult(
     ].filter((p): p is Product => Boolean(p));
 
     return {
-      text: 'We only label pieces organic when they really are. Current organic cotton items include:\n- Organic Cotton T-Shirt (XS–4XL)\n- Organic Cotton Hoodie & Organic Zip Hoodie\n- Embroidered Leaf Bucket Hat — Organic Cotton\n- Organic Cotton Apron (Red)',
+      text: 'We only label pieces organic when they really are. Current organic cotton items include:\n- Organic Cotton T-Shirt (XS–3XL)\n- Organic Cotton Hoodie & Organic Zip Hoodie\n- Embroidered Leaf Bucket Hat — Organic Cotton\n- Organic Cotton Apron (Red)',
       products: organicItems,
       choices: [
         { id: 'more-mat', label: 'Another fabric detail', action: 'start-flow', flowId: 'materials' },
@@ -610,7 +601,7 @@ export function resolveFlowResult(
   if (topic === 'jacket') {
     const jacket = getProductById('embroidered-leaf-duck-cloth-work-jacket');
     return {
-      text: 'The Embroidered Leaf Duck Cloth Work Jacket ($150) is heavyweight cotton duck cloth — durable and structured, and not labeled organic. Runs XS–6XL with a classic workwear cut.',
+      text: 'The Embroidered Leaf Duck Cloth Work Jacket ($150) is heavyweight cotton duck cloth — durable and structured, and not labeled organic. Runs XS–3XL with a classic workwear cut.',
       products: jacket ? [jacket] : undefined,
       suggestedActions: [{ type: 'section', category: 'jackets-layers', label: 'Shop Jackets & Layers' }],
       choices: [
@@ -716,7 +707,7 @@ export function matchPrestoredPrompt(rawInput: string): ConciergeReplyPayload {
       getProductById('embroidered-leaf-quarter-zip-pullover'),
     ].filter((p): p is Product => Boolean(p));
     return {
-      text: 'The Embroidered Leaf Polo ($65, S–3XL, 7 colors: Black, Navy, Steel Grey, Stone, White, Red, Cool Grey) and Quarter-Zip Pullover ($85, XS–4XL) are both classic fit, worn by anybody.',
+      text: 'The Embroidered Leaf Polo ($65, S–3XL, 7 colors: Black, Navy, Steel Grey, Stone, White, Red, Cool Grey) and Quarter-Zip Pullover ($85, XS–3XL) are both classic fit, worn by anybody.',
       products: items,
       suggestedActions: [{ type: 'section', category: 'polo-staples', label: 'Shop Polo & Staples' }],
       choices: MAIN_MENU_CHOICES.slice(0, 3),
@@ -747,7 +738,7 @@ export function matchPrestoredPrompt(rawInput: string): ConciergeReplyPayload {
       getProductById('organic-cotton-t-shirt'),
     ].filter((p): p is Product => Boolean(p));
     return {
-      text: 'We have 16 tees ($35–$55). Most run S–3XL, while the Embroidered Leaf Tee and Script Tee go XS–5XL and the Organic Cotton T-Shirt runs XS–4XL.',
+      text: 'We have 16 tees ($35–$55), all running up to 3XL (S–3XL or XS–3XL depending on the shirt).',
       products: items,
       suggestedActions: [{ type: 'section', category: 'tees', label: 'Shop Tees' }],
       choices: [

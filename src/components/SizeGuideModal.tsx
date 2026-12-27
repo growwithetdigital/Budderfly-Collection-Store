@@ -26,7 +26,8 @@ const TOPS_ROWS: MeasurementRow[] = [
   { size: 'M', chestIn: [39, 41], lengthIn: 29, shoulderIn: 18.5 },
   { size: 'L', chestIn: [42, 44], lengthIn: 30, shoulderIn: 19.5 },
   { size: 'XL', chestIn: [45, 48], lengthIn: 31, shoulderIn: 20.5 },
-  { size: 'XXL', chestIn: [49, 52], lengthIn: 32, shoulderIn: 21.5 },
+  { size: '2XL', chestIn: [49, 52], lengthIn: 32, shoulderIn: 21.5 },
+  { size: '3XL', chestIn: [53, 56], lengthIn: 33, shoulderIn: 22.5 },
 ];
 
 const FLEECE_ROWS: MeasurementRow[] = [
@@ -35,7 +36,8 @@ const FLEECE_ROWS: MeasurementRow[] = [
   { size: 'M', chestIn: [41, 43], lengthIn: 28.5, shoulderIn: 20.5 },
   { size: 'L', chestIn: [44, 46], lengthIn: 29.5, shoulderIn: 21.5 },
   { size: 'XL', chestIn: [47, 50], lengthIn: 30.5, shoulderIn: 22.5 },
-  { size: 'XXL', chestIn: [51, 54], lengthIn: 31.5, shoulderIn: 23.5 },
+  { size: '2XL', chestIn: [51, 54], lengthIn: 31.5, shoulderIn: 23.5 },
+  { size: '3XL', chestIn: [55, 58], lengthIn: 32.5, shoulderIn: 24.5 },
 ];
 
 function toCm(inches: number): string {

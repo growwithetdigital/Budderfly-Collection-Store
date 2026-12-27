@@ -176,9 +176,6 @@ const STANDARD_TEE_COLORS = c(
 
 const TEE_SIZES_S_3XL = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
 const SIZES_XS_3XL = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
-const SIZES_XS_4XL = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
-const SIZES_XS_5XL = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
-const SIZES_XS_6XL = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'];
 
 type ProductInput = Omit<
   Product,
@@ -472,7 +469,7 @@ export const PRODUCTS: Product[] = [
     slug: 'embroidered-leaf-tee',
     sku: 'BC-TE-008',
     name: 'Embroidered Leaf Tee',
-    subtitle: 'Embroidered Chest Leaf · XS–5XL',
+    subtitle: 'Embroidered Chest Leaf · XS–3XL',
     category: 'tees',
     season: 'year-round',
     seasonLabel: 'Embroidered Tee',
@@ -482,9 +479,9 @@ export const PRODUCTS: Product[] = [
     giftGroups: ['for-anybody', 'the-plant-manager'],
     description: 'Clean type and the small green leaf. Simple on purpose, made to order.',
     seoDescription:
-      'Embroidered Leaf Tee by Budderfly Collection. Stitched small green leaf on the chest across 15 colors and sizes XS to 5XL. Order on Etsy. Take a look.',
+      'Embroidered Leaf Tee by Budderfly Collection. Stitched small green leaf on the chest across 15 colors and sizes XS to 3XL. Order on Etsy. Take a look.',
     fabricSpec: 'Embroidered green leaf detail; see Etsy listing for exact cotton spec',
-    materialNote: 'Embroidered leaf on chest. Offered in 15 colors and sizes XS through 5XL.',
+    materialNote: 'Embroidered leaf on chest. Offered in 15 colors and sizes XS through 3XL.',
     colors: c(
       'Asphalt',
       'Athletic Heather',
@@ -502,7 +499,7 @@ export const PRODUCTS: Product[] = [
       'Mustard',
       'Tan'
     ),
-    sizes: SIZES_XS_5XL,
+    sizes: SIZES_XS_3XL,
     images: [ ext('https://images.printify.com/mockup/6b29fb70e081b989a209171c/18102/102044/embroidered-leaf-tee-minimalist-botanical-crest-shirt-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front-2', 'Embroidered Leaf Tee in Black — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
       'Asphalt': ext('https://images.printify.com/mockup/6b29fb70e081b989a209171c/18070/102044/embroidered-leaf-tee-minimalist-botanical-crest-shirt-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front-2', 'Embroidered Leaf Tee in Asphalt — exact Budderfly Collection design as sold on Etsy'),
@@ -527,7 +524,7 @@ export const PRODUCTS: Product[] = [
     slug: 'enjoy-budderfly-script-tee',
     sku: 'BC-TE-009',
     name: 'Enjoy Budderfly Script Tee',
-    subtitle: 'Script Graphic Tee · XS–5XL',
+    subtitle: 'Script Graphic Tee · XS–3XL',
     category: 'tees',
     season: 'year-round',
     seasonLabel: 'Everyday Tee',
@@ -536,11 +533,11 @@ export const PRODUCTS: Product[] = [
     giftGroups: ['for-anybody'],
     description: 'Clean type and the small green leaf. Simple on purpose, made to order.',
     seoDescription:
-      'Enjoy Budderfly Script Tee by Budderfly Collection. Script lettering in Black, Olive, or Red, made to order on Etsy in sizes XS to 5XL. Take a look.',
+      'Enjoy Budderfly Script Tee by Budderfly Collection. Script lettering in Black, Olive, or Red, made to order on Etsy in sizes XS to 3XL. Take a look.',
     fabricSpec: 'See Etsy listing for exact fabric blend by color',
-    materialNote: 'Offered in Black, Olive, and Red only. Sizes XS through 5XL.',
+    materialNote: 'Offered in Black, Olive, and Red only. Sizes XS through 3XL.',
     colors: c('Black', 'Olive', 'Red'),
-    sizes: SIZES_XS_5XL,
+    sizes: SIZES_XS_3XL,
     images: [ ext('https://images.printify.com/mockup/6b2963247a3548ea2d017fde/18102/102044/enjoy-budderfly-script-tee-vintage-botanical-lettering-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Enjoy Budderfly Script Tee in Black — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
       'Black': ext('https://images.printify.com/mockup/6b2963247a3548ea2d017fde/18102/102044/enjoy-budderfly-script-tee-vintage-botanical-lettering-quiet-luxury-unisex-shirt-gift-for-plant-lovers.jpg?camera_label=front-2', 'Enjoy Budderfly Script Tee in Black — exact Budderfly Collection design as sold on Etsy'),
@@ -657,11 +654,11 @@ export const PRODUCTS: Product[] = [
     giftGroups: ['the-plant-manager', 'for-anybody'],
     description: 'Clean type and the small green leaf. Simple on purpose, made to order.',
     seoDescription:
-      'Organic Cotton T-Shirt by Budderfly Collection. Mineral-dyed organic cotton in four earth tones, made to order on Etsy in sizes XS to 4XL. Take a look.',
+      'Organic Cotton T-Shirt by Budderfly Collection. Mineral-dyed organic cotton in four earth tones, made to order on Etsy in sizes XS to 3XL. Take a look.',
     fabricSpec: 'Organic cotton (mineral-dyed finish)',
     materialNote: 'Organic cotton. Offered in Driftwood Grey, Golden Wheat, Lichen Green, and Saltwater Blue.',
     colors: c('Driftwood Grey', 'Golden Wheat', 'Lichen Green', 'Saltwater Blue'),
-    sizes: SIZES_XS_4XL,
+    sizes: SIZES_XS_3XL,
     images: [v2('edit_organic_tee_1798126716915.jpg', 'Black male model beside a sunlit limestone terrace wearing golden wheat Organic Cotton T-Shirt with black serif ORGANIC lettering and green leaf replacing the I'), ext('https://images.printify.com/mockup/6aefb13063570647801063cc/166736/121294/organic-cotton-t-shirt-mineral-dye-vintage-tee-minimalist-streetwear-shirt-eco-friendly-apparel-retro-botanical-shirt.jpg?camera_label=front', 'Organic Cotton T-Shirt in Lichen Green — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
       'Driftwood Grey': ext('https://images.printify.com/mockup/6aefb13063570647801063cc/166739/121294/organic-cotton-t-shirt-mineral-dye-vintage-tee-minimalist-streetwear-shirt-eco-friendly-apparel-retro-botanical-shirt.jpg?camera_label=front', 'Organic Cotton T-Shirt in Driftwood Grey — exact Budderfly Collection design as sold on Etsy'),
@@ -740,7 +737,7 @@ export const PRODUCTS: Product[] = [
     slug: 'retro-wave-botanical-tee',
     sku: 'BC-TE-016',
     name: 'Retro Wave Botanical Tee',
-    subtitle: 'Garment-Dyed Tee · S–4XL',
+    subtitle: 'Garment-Dyed Tee · S–3XL',
     category: 'tees',
     season: 'spring-summer',
     seasonLabel: 'Garment-Dyed',
@@ -749,11 +746,11 @@ export const PRODUCTS: Product[] = [
     giftGroups: ['the-collector', 'for-anybody'],
     description: 'Clean type and the small green leaf. Simple on purpose, made to order.',
     seoDescription:
-      'Retro Wave Botanical Tee by Budderfly Collection. Garment-dyed leaf tee in six colors, made to order on Etsy in sizes S through 4XL. Take a look.',
+      'Retro Wave Botanical Tee by Budderfly Collection. Garment-dyed leaf tee in six colors, made to order on Etsy in sizes S through 3XL. Take a look.',
     fabricSpec: 'Garment-dyed tee; see Etsy listing for exact fabric details',
-    materialNote: 'Offered in Black, White, Blue Spruce, Seafoam, Grey, and Orchid. Sizes S–4XL.',
+    materialNote: 'Offered in Black, White, Blue Spruce, Seafoam, Grey, and Orchid. Sizes S–3XL.',
     colors: c('Black', 'White', 'Blue Spruce', 'Seafoam', 'Grey', 'Orchid'),
-    sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
+    sizes: TEE_SIZES_S_3XL,
     images: [ ext('https://images.printify.com/mockup/6b296326aa576961600053d4/78973/98445/retro-wave-botanical-tee-garment-dyed-heavyweight-cotton-vintage-70s-leaf-shirt-gift-for-plant-lovers.jpg?camera_label=front', 'Retro Wave Botanical Tee in Grey — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
       'Black': ext('https://images.printify.com/mockup/6b296326aa576961600053d4/73200/98445/retro-wave-botanical-tee-garment-dyed-heavyweight-cotton-vintage-70s-leaf-shirt-gift-for-plant-lovers.jpg?camera_label=front', 'Retro Wave Botanical Tee in Black — exact Budderfly Collection design as sold on Etsy'),
@@ -936,11 +933,11 @@ export const PRODUCTS: Product[] = [
     description:
       'A clean hoodie with our design up front. Made to order and easy to live in.',
     seoDescription:
-      'Organic Cotton Hoodie by Budderfly Collection. Mineral-dyed organic cotton in four earth tones, made to order on Etsy in sizes XS to 4XL. Take a look.',
+      'Organic Cotton Hoodie by Budderfly Collection. Mineral-dyed organic cotton in four earth tones, made to order on Etsy in sizes XS to 3XL. Take a look.',
     fabricSpec: 'Organic cotton (mineral-dyed finish)',
     materialNote: 'Organic cotton. Offered in Driftwood Grey, Golden Wheat, Lichen Green, and Saltwater Blue.',
     colors: c('Driftwood Grey', 'Golden Wheat', 'Lichen Green', 'Saltwater Blue'),
-    sizes: SIZES_XS_4XL,
+    sizes: SIZES_XS_3XL,
     images: [
       ext('https://images.printify.com/mockup/6add86e6268f6fa1c3037439/167920/172634/organic-cotton-cannabis-hoodie-mineral-dye-botanical-sweatshirt-quiet-luxury-weed-hoodie-minimalist-eco-pullover-homegrown-couture.jpg?camera_label=front', 'Organic Cotton Hoodie in Lichen Green — exact Budderfly Collection design as sold on Etsy')],
     colorImages: {
@@ -1131,23 +1128,22 @@ export const PRODUCTS: Product[] = [
     seoDescription:
       'Embroidered Leaf Button-Down Shirt by Budderfly Collection. Classic long sleeve shirt with one small stitched green leaf above the pocket. Made to order on Etsy. Take a look.',
     fabricSpec: 'Embroidered green leaf above the left chest pocket; 55% cotton / 45% polyester easy-care fabric',
-    materialNote: 'Embroidered chest leaf. Offered in Stone, White/Light Stone, Navy/Light Stone, Black/Light Stone, Light Blue/Light Stone, Steel Grey/Light Stone, Burgundy/Light Stone, and Purple/Light Stone. Most colors run XS through 6XL; Stone runs S through 3XL.',
+    materialNote: 'Embroidered chest leaf. Offered in Stone, White/Light Stone, Navy/Light Stone, Black/Light Stone, Light Blue/Light Stone, Steel Grey/Light Stone, Burgundy/Light Stone, and Purple/Light Stone. Sizes run up to 3XL; Stone runs S through 3XL.',
     colors: c('Stone', 'White/Light Stone', 'Navy/Light Stone', 'Black/Light Stone', 'Light Blue/Light Stone', 'Steel Grey/Light Stone', 'Burgundy/Light Stone', 'Purple/Light Stone'),
-    sizes: SIZES_XS_6XL,
+    sizes: SIZES_XS_3XL,
     images: [
       jpg('polo-button-down-editorial.jpg', 'Embroidered Leaf Button-Down Shirt in White — Black model on a stone terrace, small green leaf embroidered above the chest pocket'),
-      ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121477/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Stone — exact Budderfly Collection design as sold on Etsy'),
-      ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121481/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in White/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+      v2('bd_flat_white_stone_1798363601339.jpg', 'Embroidered Leaf Button-Down Shirt in White/Light Stone — flat-lay studio photo with small green leaf embroidered above the chest pocket', 'center'),
     ],
     colorImages: {
-      'Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121477/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Stone — exact Budderfly Collection design as sold on Etsy'),
-      'White/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121481/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in White/Light Stone — exact Budderfly Collection design as sold on Etsy'),
-      'Navy/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121472/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Navy/Light Stone — exact Budderfly Collection design as sold on Etsy'),
-      'Black/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121465/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Black/Light Stone — exact Budderfly Collection design as sold on Etsy'),
-      'Light Blue/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121470/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Light Blue/Light Stone — exact Budderfly Collection design as sold on Etsy'),
-      'Steel Grey/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121476/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Steel Grey/Light Stone — exact Budderfly Collection design as sold on Etsy'),
-      'Burgundy/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121466/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Burgundy/Light Stone — exact Budderfly Collection design as sold on Etsy'),
-      'Purple/Light Stone': ext('https://images.printify.com/mockup/6b2ace09aefb9ea93a07f989/121473/110510/embroidered-leaf-button-down-shirt-mens-long-sleeve-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Button-Down Shirt in Purple/Light Stone — exact Budderfly Collection design as sold on Etsy'),
+      'Stone': v2('bd_flat_stone_1798363603183.jpg', 'Embroidered Leaf Button-Down Shirt in Stone — flat-lay studio photo with small green leaf embroidered above the chest pocket', 'center'),
+      'White/Light Stone': v2('bd_flat_white_stone_1798363601339.jpg', 'Embroidered Leaf Button-Down Shirt in White/Light Stone — flat-lay studio photo with small green leaf embroidered above the chest pocket', 'center'),
+      'Navy/Light Stone': v2('bd_flat_navy_stone_1798363604005.jpg', 'Embroidered Leaf Button-Down Shirt in Navy/Light Stone — flat-lay studio photo with small green leaf embroidered above the chest pocket', 'center'),
+      'Black/Light Stone': v2('bd_flat_black_stone_1798363604149.jpg', 'Embroidered Leaf Button-Down Shirt in Black/Light Stone — flat-lay studio photo with small green leaf embroidered above the chest pocket', 'center'),
+      'Light Blue/Light Stone': v2('bd_flat_lightblue_stone_1798363604790.jpg', 'Embroidered Leaf Button-Down Shirt in Light Blue/Light Stone — flat-lay studio photo with small green leaf embroidered above the chest pocket', 'center'),
+      'Steel Grey/Light Stone': v2('bd_flat_steelgrey_stone.jpg', 'Embroidered Leaf Button-Down Shirt in Steel Grey/Light Stone — flat-lay studio photo with small green leaf embroidered above the chest pocket', 'center'),
+      'Burgundy/Light Stone': v2('bd_flat_burgundy_stone.jpg', 'Embroidered Leaf Button-Down Shirt in Burgundy/Light Stone — flat-lay studio photo with small green leaf embroidered above the chest pocket', 'center'),
+      'Purple/Light Stone': v2('bd_flat_purple_stone.jpg', 'Embroidered Leaf Button-Down Shirt in Purple/Light Stone — flat-lay studio photo with small green leaf embroidered above the chest pocket', 'center'),
     },
     complementaryIds: ['embroidered-leaf-polo', 'embroidered-leaf-quarter-zip-pullover', 'embroidered-leaf-classic-dad-hat'],
     stylingNote: 'Button it up with chinos, or leave it open over a tee.',
@@ -1160,7 +1156,7 @@ export const PRODUCTS: Product[] = [
     slug: 'embroidered-leaf-duck-cloth-work-jacket',
     sku: 'BC-JL-029',
     name: 'Embroidered Leaf Duck Cloth Work Jacket',
-    subtitle: 'Cotton Duck Cloth · XS–6XL',
+    subtitle: 'Cotton Duck Cloth · XS–3XL',
     category: 'jackets-layers',
     season: 'fall-winter',
     seasonLabel: 'Jackets & Layers',
@@ -1171,11 +1167,11 @@ export const PRODUCTS: Product[] = [
     description:
       'A sturdy duck cloth work jacket with the leaf embroidered at the chest. Built for real days.',
     seoDescription:
-      'Embroidered Leaf Duck Cloth Work Jacket by Budderfly Collection. Cotton duck cloth with a stitched chest leaf, sizes XS to 6XL on Etsy. Take a look.',
+      'Embroidered Leaf Duck Cloth Work Jacket by Budderfly Collection. Cotton duck cloth with a stitched chest leaf, sizes XS to 3XL on Etsy. Take a look.',
     fabricSpec: 'Cotton duck cloth (not organic) with embroidered green leaf on chest',
-    materialNote: 'Cotton duck cloth — NOT organic. Embroidered leaf at chest. Sizes XS through 6XL.',
+    materialNote: 'Cotton duck cloth — NOT organic. Embroidered leaf at chest. Sizes XS through 3XL.',
     colors: c('Black', 'Charcoal', 'Duck Brown', 'Navy'),
-    sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'],
+    sizes: SIZES_XS_3XL,
     images: [
       v2('v2_duck_jacket_1797919290570.jpg', 'Black man wearing duck brown Embroidered Leaf Duck Cloth Work Jacket with small green leaf on chest', 'center 18%'),
       ext('https://images.printify.com/mockup/6b2a0b34ba5711e038031bb4/121887/110573/embroidered-leaf-duck-cloth-work-jacket-cotton-canvas-chore-jacket-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Duck Cloth Work Jacket in Duck Brown — exact Budderfly Collection design as sold on Etsy'),
@@ -1193,7 +1189,7 @@ export const PRODUCTS: Product[] = [
     slug: 'embroidered-leaf-quarter-zip-pullover',
     sku: 'BC-JL-030',
     name: 'Embroidered Leaf Quarter-Zip Pullover',
-    subtitle: 'Classic Fit · XS–4XL',
+    subtitle: 'Classic Fit · XS–3XL',
     category: 'jackets-layers',
     season: 'year-round',
     seasonLabel: 'Jackets & Layers',
@@ -1206,9 +1202,9 @@ export const PRODUCTS: Product[] = [
     description:
       'A clean quarter-zip with one embroidered leaf at the chest. Classic fit, worn by anybody.',
     seoDescription:
-      'Embroidered Leaf Quarter-Zip Pullover by Budderfly Collection. Classic fit, worn by anybody, with stitched green leaf in sizes XS to 4XL. Take a look.',
+      'Embroidered Leaf Quarter-Zip Pullover by Budderfly Collection. Classic fit, worn by anybody, with stitched green leaf in sizes XS to 3XL. Take a look.',
     fabricSpec: 'Embroidered green leaf on chest; see Etsy listing for exact fabric blend',
-    materialNote: 'Embroidered chest leaf. Classic fit, worn by anybody. Offered in 8 colors, sizes XS–4XL.',
+    materialNote: 'Embroidered chest leaf. Classic fit, worn by anybody. Offered in 8 colors, sizes XS–3XL.',
     colors: c(
       'Black',
       'Charcoal Grey Heather',
@@ -1219,7 +1215,7 @@ export const PRODUCTS: Product[] = [
       'White',
       'Charcoal Grey'
     ),
-    sizes: SIZES_XS_4XL,
+    sizes: SIZES_XS_3XL,
     images: [
       v2('editorial_quarter_zip_1797943871123.jpg', 'Black male model on a coastal bluff wearing true navy Embroidered Leaf Quarter-Zip Pullover with small stitched green leaf on the chest', 'center 14%'),
       ext('https://images.printify.com/mockup/6b29f53730c4c850520f1193/123754/126014/embroidered-leaf-quarter-zip-pullover-botanical-crest-heritage-prep-quiet-luxury-botanical-gift.jpg?camera_label=front', 'Embroidered Leaf Quarter-Zip Pullover in Forest Green — exact Budderfly Collection design as sold on Etsy'),
@@ -1241,7 +1237,7 @@ export const PRODUCTS: Product[] = [
     slug: 'embroidered-leaf-quilted-jacket',
     sku: 'BC-JL-031',
     name: 'Embroidered Leaf Quilted Jacket',
-    subtitle: 'Diamond-Quilt Full-Zip · XS–4XL',
+    subtitle: 'Diamond-Quilt Full-Zip · XS–3XL',
     category: 'jackets-layers',
     season: 'fall-winter',
     seasonLabel: 'Jackets & Layers',
@@ -1254,11 +1250,11 @@ export const PRODUCTS: Product[] = [
     description:
       'Our evening layer. A diamond-quilted full-zip jacket with our green leaf embroidered on the left chest — real thread, not a print. Country-estate polish without trying too hard.',
     seoDescription:
-      'Embroidered Leaf Quilted Jacket by Budderfly Collection. Diamond-quilted full-zip with a stitched chest leaf, in Deep Black or Townsend Green, sizes XS to 4XL on Etsy. Take a look.',
+      'Embroidered Leaf Quilted Jacket by Budderfly Collection. Diamond-quilted full-zip with a stitched chest leaf, in Deep Black or Townsend Green, sizes XS to 3XL on Etsy. Take a look.',
     fabricSpec: '100% nylon shell with a water-repellent finish; 100% polyester lining and insulation; leaf embroidered at left chest',
-    materialNote: 'Embroidered leaf — real thread, not a print. Offered in Deep Black and Townsend Green. Sizes XS–4XL.',
+    materialNote: 'Embroidered leaf — real thread, not a print. Offered in Deep Black and Townsend Green. Sizes XS–3XL.',
     colors: c('Deep Black', 'Townsend Green'),
-    sizes: SIZES_XS_4XL,
+    sizes: SIZES_XS_3XL,
     images: [
       jpg('jackets-quilted-editorial.jpg', 'Embroidered Leaf Quilted Jacket in Deep Black — Black model on an estate terrace at golden hour, small green leaf embroidered on the chest'),
       ext('https://images.printify.com/mockup/6b2ad3bfad8015ce61013298/121263/150972/embroidered-leaf-quilted-jacket-mens-full-zip-diamond-quilt-evening-layer-heritage-estate-style.jpg?camera_label=front', 'Embroidered Leaf Quilted Jacket in Deep Black — exact Budderfly Collection design as sold on Etsy'),
@@ -1310,7 +1306,7 @@ export const PRODUCTS: Product[] = [
       'Cranberry'
     ),
     images: [
-      jpg('eric-supplied-dad-hat-greenhouse-model.jpg', 'Male model in a greenhouse wearing the white Embroidered Leaf Classic Dad Hat with a small stitched green leaf', 'center 16%'),
+      v2('edit_dad_hat_no_text_1798363607488.jpg', 'Male model in a greenhouse wearing the white Embroidered Leaf Classic Dad Hat with a small stitched green leaf', 'center 16%'),
       ext('https://images.printify.com/mockup/6aee7072a19c6caea308a125/105375/102307/embroidered-leaf-classic-dad-hat-minimalist-botanical-baseball-cap-quiet-luxury-stoner-hat-discreet-cannabis-cap-budderfly-couture.jpg?camera_label=front', 'Embroidered Leaf Classic Dad Hat in Khaki — exact Budderfly Collection design as sold on Etsy'),
     ],
     colorImages: {
