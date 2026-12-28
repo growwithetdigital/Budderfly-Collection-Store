@@ -236,17 +236,6 @@ export const ELEPHANT_MASCOT_WORLD = {
       productId: 'elephant-mascot-library-tee',
       ctaLabel: 'Preview Tee',
     },
-    {
-      id: 'scene-hoodie-preview',
-      act: 'Slide 06 · Coming Soon Drop',
-      title: 'Embroidered Logo Hoodie Preview',
-      narration:
-        'A closer look at the upcoming forest green hoodie finished with our realistic stitched elephant mascot logo on the left chest.',
-      image: '/src/assets/images/elephant_emb_hoodie_1798378762732.jpg',
-      imageSm: '/src/assets/images/elephant_emb_hoodie_1798378762732.jpg',
-      productId: 'elephant-logo-embroidered-hoodie',
-      ctaLabel: 'Preview Hoodie',
-    },
   ],
   journalPosts: [
     {

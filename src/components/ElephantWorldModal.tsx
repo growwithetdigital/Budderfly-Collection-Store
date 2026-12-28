@@ -210,7 +210,7 @@ export function ElephantWorldModal({
               </div>
 
               {/* Slideshow Selector Strip */}
-              <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
                 {scenes.map((scene, idx) => {
                   const active = idx === sceneIndex;
                   return (
