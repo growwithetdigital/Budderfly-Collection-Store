@@ -34,6 +34,7 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646149410/love-botanical-tee-leaf-letter-graphic',
   'organic-cotton-t-shirt':
     'https://www.etsy.com/listing/4646150766/organic-cotton-t-shirt-mineral-dye',
+  'oversized-tie-dye-t-shirt': 'https://www.etsy.com/listing/4649687532/oversized-tie-dye-t-shirt',
   'plant-based-tee':
     'https://www.etsy.com/listing/4646158111/plant-based-tee-botanical-leaf-graphic',
   'plant-manager-tee':
@@ -128,6 +129,7 @@ export const ETSY_PRODUCT_URLS: Record<string, string> = {
     'https://www.etsy.com/listing/4646547128/leaf-monogram-scarf-forest-green',
   'estate-tote-bag':
     'https://www.etsy.com/listing/4646160492/estate-tote-bag-botanical-leaf-crest',
+  'organic-denim-tote-bag': 'https://www.etsy.com/listing/4649450621/organic-denim-tote-bag',
   'leaf-monogram-tie-cream':
     'https://www.etsy.com/listing/4646632837/leaf-monogram-tie-mens-necktie-green',
   'leaf-monogram-tie-gold-on-forest':
@@ -194,6 +196,8 @@ export const ETSY_SHARE_SAVE_URLS: Record<string, string> = {
   'leaf-monogram-scarf': '',
   'leaf-monogram-scarf-forest-green': '',
   'estate-tote-bag': '',
+  'oversized-tie-dye-t-shirt': '',
+  'organic-denim-tote-bag': '',
   'leaf-monogram-tie-cream': '',
   'leaf-monogram-tie-gold-on-forest': '',
   'leaf-monogram-tie-antique-gold': '',
