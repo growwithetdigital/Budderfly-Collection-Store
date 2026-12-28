@@ -51,8 +51,8 @@ const SOCIAL_PROFILES = [
   },
   {
     name: 'Pinterest',
-    href: 'https://www.pinterest.com/budderflycollection_/',
-    label: 'Budderfly Collection on Pinterest (@budderflycollection_)',
+    href: 'https://www.pinterest.com/budderflywear/',
+    label: 'Budderfly Collection on Pinterest (@budderflywear)',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
         <circle cx="12" cy="12" r="10" />
@@ -99,7 +99,7 @@ export function SocialLinks({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={social.label}
-            title={`${social.name} · @budderflycollection_`}
+            title={social.name === 'Pinterest' ? `${social.name} · @budderflywear` : `${social.name} · @budderflycollection_`}
             className={`inline-flex h-10 w-10 items-center justify-center border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
               isDark
                 ? 'border-white/20 bg-white/5 text-white/85 hover:border-[#C5A567] hover:bg-white/10 hover:text-white focus-visible:outline-[#C5A567]'

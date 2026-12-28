@@ -45,7 +45,7 @@ export const SITE_CONFIG = {
     { name: 'TikTok', url: 'https://www.tiktok.com/@budderflycollection_' },
     { name: 'YouTube', url: 'https://www.youtube.com/@budderflycollection_' },
     { name: 'X', url: 'https://x.com/budderflycollection_' },
-    { name: 'Pinterest', url: 'https://www.pinterest.com/budderflycollection_/' },
+    { name: 'Pinterest', url: 'https://www.pinterest.com/budderflywear/' },
     { name: 'Facebook', url: 'https://www.facebook.com/budderflycollection_' },
   ],
 } as const;
