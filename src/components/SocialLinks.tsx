@@ -63,8 +63,8 @@ const SOCIAL_PROFILES = [
   },
   {
     name: 'Facebook',
-    href: 'https://www.facebook.com/budderflycollection_',
-    label: 'Budderfly Collection on Facebook (@budderflycollection_)',
+    href: 'https://www.facebook.com/p/Budderfly-Collection-61595406820184/',
+    label: 'Budderfly Collection on Facebook',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -88,7 +88,7 @@ export function SocialLinks({
             isDark ? 'text-[#C5A567]' : 'text-[#9A7B3E]'
           }`}
         >
-          Follow @budderflycollection_
+          Follow Budderfly Collection
         </p>
       )}
       <div className={`${showHandleLabel ? 'mt-3' : ''} flex flex-wrap items-center gap-2.5`}>
@@ -99,7 +99,7 @@ export function SocialLinks({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={social.label}
-            title={social.name === 'Pinterest' ? `${social.name} · @budderflywear` : `${social.name} · @budderflycollection_`}
+            title={social.label.replace('Budderfly Collection on ', '')}
             className={`inline-flex h-10 w-10 items-center justify-center border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
               isDark
                 ? 'border-white/20 bg-white/5 text-white/85 hover:border-[#C5A567] hover:bg-white/10 hover:text-white focus-visible:outline-[#C5A567]'

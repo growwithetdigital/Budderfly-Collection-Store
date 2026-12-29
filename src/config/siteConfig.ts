@@ -46,7 +46,7 @@ export const SITE_CONFIG = {
     { name: 'YouTube', url: 'https://www.youtube.com/@budderflycollection_' },
     { name: 'X', url: 'https://x.com/budderflycollection_' },
     { name: 'Pinterest', url: 'https://www.pinterest.com/budderflywear/' },
-    { name: 'Facebook', url: 'https://www.facebook.com/budderflycollection_' },
+    { name: 'Facebook', url: 'https://www.facebook.com/p/Budderfly-Collection-61595406820184/' },
   ],
 } as const;
 
